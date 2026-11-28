@@ -1,3 +1,4 @@
+
 const menuToggle = document.getElementById("menuToggle");
 const mainNav = document.getElementById("mainNav");
 const backToTop = document.getElementById("backToTop");
@@ -152,6 +153,11 @@ languageToggle.addEventListener("click", () => {
   const newLanguage = currentLanguage === "de" ? "tr" : "de";
 
   setLanguage(newLanguage);
+
+  // Mobiles Menü nach dem Sprachwechsel schließen
+  mainNav.classList.remove("open");
+  menuToggle.setAttribute("aria-expanded", "false");
+  menuToggle.setAttribute("aria-label", "Menü öffnen");
 });
 
 // Gespeicherte Sprache beim Laden wiederherstellen
