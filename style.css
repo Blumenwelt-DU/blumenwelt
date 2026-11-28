@@ -183,3 +183,140 @@ img { display: block; max-width: 100%; }
   background: #8d7440;
   color: white;
 }
+
+
+/* ========================================
+   BLUMENWELT PRODUKTKATALOG
+======================================== */
+
+.products .product-card {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.catalog {
+  margin-top: 85px;
+  text-align: center;
+}
+
+.catalog-category {
+  padding: 55px 0;
+  scroll-margin-top: 110px;
+}
+
+.catalog-category + .catalog-category {
+  border-top: 1px solid rgba(9, 45, 36, 0.12);
+}
+
+.catalog-category h3 {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(28px, 4vw, 38px);
+  color: var(--green);
+  margin: 8px 0 35px;
+}
+
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  text-align: left;
+}
+
+.catalog-item {
+  background: #fff;
+  border: 1px solid rgba(9, 45, 36, 0.09);
+  overflow: hidden;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.catalog-item:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 35px rgba(9, 45, 36, 0.12);
+}
+
+.catalog-item img {
+  width: 100%;
+  aspect-ratio: 4 / 4.5;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.catalog-item:hover img {
+  transform: scale(1.04);
+}
+
+.catalog-info {
+  padding: 19px 18px 22px;
+}
+
+.catalog-info h4 {
+  font-family: "Playfair Display", serif;
+  color: var(--green);
+  font-size: 19px;
+  margin: 0 0 9px;
+}
+
+.catalog-info p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+  min-height: 44px;
+  margin: 0 0 15px;
+}
+
+.catalog-info strong {
+  display: block;
+  color: var(--green-2);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.catalog-note {
+  margin: 25px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  font-style: italic;
+}
+
+/* Tablet */
+@media (max-width: 1000px) {
+  .catalog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Smartphone */
+@media (max-width: 600px) {
+  .catalog {
+    margin-top: 45px;
+  }
+
+  .catalog-category {
+    padding: 38px 0;
+  }
+
+  .catalog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .catalog-info {
+    padding: 13px 11px 16px;
+  }
+
+  .catalog-info h4 {
+    font-size: 16px;
+  }
+
+  .catalog-info p {
+    font-size: 12px;
+    min-height: 65px;
+  }
+
+  .catalog-info strong {
+    font-size: 16px;
+  }
+}
