@@ -125,6 +125,15 @@ function setLanguage(language) {
     }
   });
 
+
+  // Produktkatalog Deutsch / Türkisch
+  document.querySelectorAll("[data-de][data-tr]").forEach((element) => {
+    element.textContent = element.getAttribute(
+      language === "tr" ? "data-tr" : "data-de"
+    );
+  });
+
+
   // Seitensprache einstellen
   document.documentElement.lang = language;
 
