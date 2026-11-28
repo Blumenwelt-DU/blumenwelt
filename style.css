@@ -166,12 +166,12 @@ img { display: block; max-width: 100%; }
 }
 
 .language-toggle {
-  border: 1px solid var(--green);
-  background: var(--green);
-  color: white;
+  border: 1px solid #8d7440;
+  background: transparent;
+  color: #8d7440;
   padding: 12px 19px;
   border-radius: 2px;
-  margin-left: 0;
+  margin-left: 12px;
   font-family: inherit;
   font-size: 12px;
   font-weight: 600;
@@ -180,7 +180,6 @@ img { display: block; max-width: 100%; }
 }
 
 .language-toggle:hover {
-  background: var(--green-3);
-  border-color: var(--green-3);
+  background: #8d7440;
   color: white;
 }
