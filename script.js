@@ -1,3 +1,4 @@
+
 const menuToggle = document.getElementById("menuToggle");
 const mainNav = document.getElementById("mainNav");
 const backToTop = document.getElementById("backToTop");
@@ -9,7 +10,8 @@ const languageToggle = document.getElementById("languageToggle");
 
 const translations = {
   de: {
-    ".brand-sub": "Geschenke <b>♥</b> Blumen <b>♥</b> Freude",
+    
+    ".brand-sub": "Geschenke ♥ Blumen ♥ Freude",
     ".main-nav a[href='#top']": "Startseite",
     ".main-nav a[href='#sortiment']": "Unser Sortiment",
     ".main-nav a[href='#anlaesse']": "Für jeden Anlass",
@@ -61,7 +63,8 @@ const translations = {
   },
 
   tr: {
-    ".brand-sub": "Hediyeler <b>♥</b> Çiçekler <b>♥</b> Mutluluk",
+   
+    ".brand-sub": "Hediyeler ♥ Çiçekler ♥ Mutluluk",
     ".main-nav a[href='#top']": "Ana Sayfa",
     ".main-nav a[href='#sortiment']": "Ürünlerimiz",
     ".main-nav a[href='#anlaesse']": "Her Duruma Uygun",
