@@ -27,14 +27,27 @@
   <main><section class="section" style="max-width:1400px;margin:auto;">
     <div class="section-heading"><div><div class="section-kicker" data-de="Grünes für Ihr Zuhause" data-tr="Eviniz İçin Yeşillik">Grünes für Ihr Zuhause</div><h2 style="font:600 clamp(30px,4vw,45px)/1.2 var(--serif);margin:15px 0;color:var(--green);" data-de="Blumen & Pflanzen" data-tr="Çiçekler ve Bitkiler">Blumen & Pflanzen</h2></div><a class="text-link" href="index.html#sortiment" data-de="← Zurück zum Sortiment" data-tr="← Ürünlerimize dön">← Zurück zum Sortiment</a></div>
     <p class="welcome-copy" style="margin:0 0 35px;" data-de="Bringen Sie frisches Grün und natürliche Schönheit in Ihr Zuhause – entdecken Sie unsere Auswahl an Pflanzen und blühenden Schönheiten." data-tr="Evinize taze yeşillik ve doğal güzellik katın – bitki ve çiçek seçeneklerimizi keşfedin.">Bringen Sie frisches Grün und natürliche Schönheit in Ihr Zuhause – entdecken Sie unsere Auswahl an Pflanzen und blühenden Schönheiten.</p>
-    <div class="catalog-grid">
-      <article class="catalog-item"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/White_Phalaenopsis_orchid.jpg?width=700" alt="Weiße Phalaenopsis-Orchidee" loading="lazy"><div class="catalog-info"><h4 data-de="Weiße Orchidee" data-tr="Beyaz Orkide">Weiße Orchidee</h4><p data-de="Elegante Blüten für Wohnzimmer und Büro." data-tr="Oturma odası ve ofis için zarif çiçekler.">Elegante Blüten für Wohnzimmer und Büro.</p><strong>24,90 €</strong></div></article>
-      <article class="catalog-item"><img src="https://images.unsplash.com/photo-1614594975525-e45190c55d0b?auto=format&fit=crop&w=700&q=85" alt="Monstera" loading="lazy"><div class="catalog-info"><h4 data-de="Monstera" data-tr="Monstera">Monstera</h4><p data-de="Dekorative Grünpflanze mit großen Blättern." data-tr="Büyük yapraklı dekoratif yeşil bitki.">Dekorative Grünpflanze mit großen Blättern.</p><strong>29,90 €</strong></div></article>
-      <article class="catalog-item"><img src="https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=700&q=85" alt="Grüne Zimmerpflanze" loading="lazy"><div class="catalog-info"><h4 data-de="Grüne Zimmerpflanze" data-tr="Yeşil Salon Bitkisi">Grüne Zimmerpflanze</h4><p data-de="Ein frischer Blickfang für Ihr Zuhause." data-tr="Eviniz için ferah ve dekoratif bir bitki.">Ein frischer Blickfang für Ihr Zuhause.</p><strong>9,90 €</strong></div></article>
-      <article class="catalog-item"><img src="https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=700&q=85" alt="Sukkulenten" loading="lazy"><div class="catalog-info"><h4 data-de="Sukkulenten-Mix" data-tr="Sukulent Karışımı">Sukkulenten-Mix</h4><p data-de="Kleine pflegeleichte Pflanzen als schöne Dekoration." data-tr="Dekoratif ve bakımı kolay küçük bitkiler.">Kleine pflegeleichte Pflanzen als schöne Dekoration.</p><strong>12,90 €</strong></div></article>
-    </div><p class="catalog-note" data-de="Beispielauswahl – Sortiment und Preise können variieren." data-tr="Örnek ürünlerdir – Ürünler ve fiyatlar değişiklik gösterebilir.">Beispielauswahl – Sortiment und Preise können variieren.</p>
+    
+  
+<div
+  class="catalog-grid"
+  id="produktGrid"
+  data-kategorie="Pflanzen">
+</div>
+
+<p
+  class="catalog-note"
+  id="produktStatus"
+  data-de="Produkte werden geladen..."
+  data-tr="Ürünler yükleniyor...">
+  Produkte werden geladen...
+</p>
+
+
   </section></main>
   <footer class="footer"><a class="footer-brand" href="index.html#top">BLUMENWELT <span>✿</span></a><p data-de="Geschenke ♥ Blumen ♥ Freude" data-tr="Hediyeler ♥ Çiçekler ♥ Mutluluk">Geschenke ♥ Blumen ♥ Freude</p><p class="footer-address">Dahlstraße 102 · 47169 Duisburg</p><div class="footer-bottom"><span>© <span id="year"></span> BLUMENWELT. Alle Rechte vorbehalten.</span><span data-de="Mit Liebe gestaltet." data-tr="Sevgiyle tasarlandı.">Mit Liebe gestaltet.</span></div><p class="legal-hint" data-de="Hinweis: Impressum und Datenschutzerklärung müssen vor Veröffentlichung ergänzt werden." data-tr="Bilgi: Yasal bildirim ve gizlilik politikası yayınlanmadan önce eklenmelidir.">Hinweis: Impressum und Datenschutzerklärung müssen vor Veröffentlichung ergänzt werden.</p></footer>
-  <button class="back-to-top" id="backToTop" aria-label="Nach oben">↑</button><script src="script.js"></script>
+  <button class="back-to-top" id="backToTop" aria-label="Nach oben">↑</button>
+  <script src="script.js"></script>
+  <script src="produkte.js"></script>
   <script>const titleObserver = new MutationObserver(() => { document.title = document.documentElement.lang === "tr" ? document.body.dataset.titleTr : document.body.dataset.titleDe; }); titleObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] }); document.title = document.documentElement.lang === "tr" ? document.body.dataset.titleTr : document.body.dataset.titleDe;</script>
 </body></html>
