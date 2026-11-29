@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BLUMENWELT – Administration</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background: #f8f5ed;
+            color: #20332b;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .admin-container {
+            width: 100%;
+            max-width: 430px;
+            background: white;
+            padding: 40px 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            text-align: center;
+            color: #092d24;
+            font-size: 30px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #68756d;
+            margin-bottom: 35px;
+        }
+
+        h2 {
+            font-size: 21px;
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            margin: 18px 0 7px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d8ded9;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 14px;
+            background: #092d24;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #174b3b;
+        }
+
+        #meldung {
+            margin-top: 18px;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .zurueck {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            color: #68756d;
+            text-decoration: none;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="admin-container">
+
+        <div class="logo">BLUMENWELT</div>
+        <div class="subtitle">Administration · Duisburg</div>
+
+        <form id="loginForm">
+
+            <h2>Admin-Login</h2>
+
+            <label for="username">Benutzername</label>
+            <input
+                type="text"
+                id="username"
+                autocomplete="username"
+                required
+            >
+
+            <label for="password">Passwort</label>
+            <input
+                type="password"
+                id="password"
+                autocomplete="current-password"
+                required
+            >
+
+            <button type="submit">Anmelden</button>
+
+            <p id="meldung" role="status"></p>
+
+        </form>
+
+        <a class="zurueck" href="index.html">
+            ← Zurück zur Website
+        </a>
+
+    </main>
+
+    <script src="admin.js"></script>
+
+</body>
+</html>
