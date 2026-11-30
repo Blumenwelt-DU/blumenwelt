@@ -162,6 +162,54 @@
             font-size: 14px;
         }
 
+
+
+#produktFormular label {
+    display: block;
+    margin: 18px 0 7px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+#produktFormular input:not([type="checkbox"]),
+#produktFormular select,
+#produktFormular textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d8ded9;
+    border-radius: 6px;
+    font-size: 15px;
+    font-family: inherit;
+}
+
+#produktFormular textarea {
+    resize: vertical;
+}
+
+#produktFormular input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    accent-color: #174b3b;
+}
+
+#produktFormular .aktiv-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.hinweis {
+    color: #68756d;
+    font-size: 12px;
+}
+
+#formularMeldung {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+
+
         @media (max-width: 650px) {
             header {
                 padding: 16px;
@@ -221,15 +269,89 @@
         <div id="produktListe" class="produkt-liste"></div>
     </section>
 
-    <section class="bereich">
-        <h3>Neues Produkt hinzufügen</h3>
+    
+<section class="bereich" id="produktFormularBereich">
 
-        <p>Hier kannst du später neue Blumen, Pflanzen und Geschenkideen eintragen.</p>
+    <h3>Neues Produkt hinzufügen</h3>
 
-        <button class="neu" id="neuesProduktButton">
-            + Neues Produkt
+    <form id="produktFormular">
+
+        <label for="produktName">Produktname</label>
+        <input
+            type="text"
+            id="produktName"
+            placeholder="z. B. Rosenstrauß Premium"
+            maxlength="200"
+            required
+        >
+
+        <label for="produktKategorie">Kategorie</label>
+        <select id="produktKategorie" required>
+            <option value="">Kategorie auswählen</option>
+            <option value="Blumensträuße">Blumensträuße</option>
+            <option value="Pflanzen">Pflanzen</option>
+            <option value="Geschenkideen">Geschenkideen</option>
+        </select>
+
+        <label for="produktBeschreibung">Beschreibung</label>
+        <textarea
+            id="produktBeschreibung"
+            rows="4"
+            maxlength="5000"
+            placeholder="Beschreibe das Produkt..."
+        ></textarea>
+
+        <label for="produktPreis">Preis in Euro</label>
+        <input
+            type="number"
+            id="produktPreis"
+            min="0.01"
+            max="99999999.99"
+            step="0.01"
+            placeholder="z. B. 39.90"
+            required
+        >
+
+        <label for="produktBild">Produktfoto</label>
+        <input
+            type="file"
+            id="produktBild"
+            accept="image/jpeg,image/png,image/webp"
+        >
+
+        <p class="hinweis">
+            Erlaubt: JPG, PNG oder WebP. Maximal 5 MB.
+        </p>
+
+        <label for="produktLagerbestand">Lagerbestand</label>
+        <input
+            type="number"
+            id="produktLagerbestand"
+            min="0"
+            step="1"
+            value="0"
+            required
+        >
+
+        <label class="aktiv-label">
+            <input
+                type="checkbox"
+                id="produktAktiv"
+                checked
+            >
+            Produkt direkt auf der Website veröffentlichen
+        </label>
+
+        <button type="submit" class="neu">
+            Produkt speichern
         </button>
-    </section>
+
+        <p id="formularMeldung" role="status"></p>
+
+    </form>
+
+</section>
+
 
 </main>
 

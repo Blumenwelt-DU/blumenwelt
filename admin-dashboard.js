@@ -193,12 +193,132 @@ document.getElementById("logoutButton").addEventListener("click", () => {
     window.location.href = "admin.html";
 });
 
-// Schaltfläche für neue Produkte
-document.getElementById("neuesProduktButton").addEventListener("click", () => {
-    meldung.textContent =
-        "Das Formular zum Hinzufügen neuer Produkte bauen wir als nächsten Schritt.";
-    window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+
+
+// ========================================
+// NEUES PRODUKT SPEICHERN
+// ========================================
+
+const produktFormular = document.getElementById("produktFormular");
+const formularMeldung = document.getElementById("formularMeldung");
+
+produktFormular.addEventListener("submit", async function (event) {
+    event.preventDefault();
+
+    const speichernButton = produktFormular.querySelector(
+        'button[type="submit"]'
+    );
+
+    const datei = document.getElementById("produktBild").files[0];
+
+    const name = document.getElementById("produktName").value.trim();
+    const kategorie = document.getElementById("produktKategorie").value;
+    const beschreibung = document.getElementById("produktBeschreibung").value.trim();
+    const preis = document.getElementById("produktPreis").value;
+    const lagerbestand = document.getElementById("produktLagerbestand").value;
+    const aktiv = document.getElementById("produktAktiv").checked;
+
+    if (datei) {
+        const erlaubteTypen = [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+        ];
+
+        if (!erlaubteTypen.includes(datei.type)) {
+            formularMeldung.textContent =
+                "Bitte nur JPG-, PNG- oder WebP-Bilder auswählen.";
+            formularMeldung.style.color = "red";
+            return;
+        }
+
+        if (datei.size > 5 * 1024 * 1024) {
+            formularMeldung.textContent =
+                "Das Bild darf maximal 5 MB groß sein.";
+            formularMeldung.style.color = "red";
+            return;
+        }
+    }
+
+    speichernButton.disabled = true;
+    speichernButton.textContent = "Wird gespeichert...";
+
+    formularMeldung.textContent = "Produkt wird gespeichert...";
+    formularMeldung.style.color = "#68756d";
+
+    try {
+        let bildUrl = null;
+
+        // 1. Bild zuerst hochladen
+        if (datei) {
+            const formData = new FormData();
+            formData.append("datei", datei);
+
+            const uploadAntwort = await fetch(`${API_URL}/upload`, {
+                method: "POST",
+                headers: adminHeader(),
+                body: formData
+            });
+
+            if (!uploadAntwort.ok) {
+                const fehler = await uploadAntwort.json();
+                throw new Error(
+                    fehler.detail || "Bild konnte nicht hochgeladen werden."
+                );
+            }
+
+            const uploadDaten = await uploadAntwort.json();
+            bildUrl = uploadDaten.bild_url;
+        }
+
+        // 2. Produktdaten an das Backend senden
+        const produktDaten = {
+            name: name,
+            kategorie: kategorie,
+            beschreibung: beschreibung || null,
+            preis: Number(preis),
+            bild_url: bildUrl,
+            aktiv: aktiv,
+            lagerbestand: Number(lagerbestand)
+        };
+
+        const antwort = await fetch(`${API_URL}/produkte`, {
+            method: "POST",
+            headers: {
+                ...adminHeader(),
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(produktDaten)
+        });
+
+        if (!antwort.ok) {
+            const fehler = await antwort.json();
+            throw new Error(
+                fehler.detail || "Produkt konnte nicht gespeichert werden."
+            );
+        }
+
+        // 3. Formular zurücksetzen und Produktliste aktualisieren
+        produktFormular.reset();
+
+        formularMeldung.textContent =
+            "Produkt wurde erfolgreich gespeichert!";
+        formularMeldung.style.color = "green";
+
+        await ladeAlleProdukte();
+
+    } catch (fehler) {
+        console.error("Fehler beim Speichern:", fehler);
+
+        formularMeldung.textContent = fehler.message;
+        formularMeldung.style.color = "red";
+
+    } finally {
+        speichernButton.disabled = false;
+        speichernButton.textContent = "Produkt speichern";
+    }
 });
+
 
 // Produkte beim Öffnen laden
 ladeAlleProdukte();
