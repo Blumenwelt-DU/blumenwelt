@@ -44,6 +44,8 @@ loginForm.addEventListener("submit", async function (event) {
 
         console.log("BLUMENWELT Admin erfolgreich angemeldet.");
 
+        window.location.href = "admin-dashboard.html";
+
     } catch (fehler) {
         console.error("Login-Fehler:", fehler);
 

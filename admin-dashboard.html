@@ -1,0 +1,239 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BLUMENWELT – Produktverwaltung</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f8f5ed;
+            color: #20332b;
+        }
+
+        header {
+            background: #092d24;
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 23px;
+            letter-spacing: 2px;
+        }
+
+        header span {
+            color: #d7b86b;
+        }
+
+        .logout {
+            background: transparent;
+            color: white;
+            border: 1px solid #d7b86b;
+            padding: 10px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        main {
+            width: 100%;
+            max-width: 1150px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .willkommen {
+            margin-bottom: 30px;
+        }
+
+        .willkommen h2 {
+            margin-bottom: 7px;
+        }
+
+        .bereich {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+        }
+
+        .bereich h3 {
+            margin-top: 0;
+            color: #092d24;
+        }
+
+        .produkt-liste {
+            display: grid;
+            gap: 15px;
+        }
+
+        .produkt {
+            display: grid;
+            grid-template-columns: 90px 1fr auto;
+            align-items: center;
+            gap: 18px;
+            padding: 15px 0;
+            border-bottom: 1px solid #e8ece8;
+        }
+
+        .produkt img {
+            width: 90px;
+            height: 90px;
+            object-fit: cover;
+            border-radius: 7px;
+            background: #f1f1f1;
+        }
+
+        .produkt-info h4 {
+            margin: 0 0 7px;
+        }
+
+        .produkt-info p {
+            margin: 4px 0;
+            color: #68756d;
+            font-size: 14px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        .aktiv {
+            background: #e2f2e7;
+            color: #216b38;
+        }
+
+        .inaktiv {
+            background: #fbe5e5;
+            color: #a52b2b;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .aktion {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .aktion button {
+            border: none;
+            padding: 9px 12px;
+            border-radius: 5px;
+            background: #174b3b;
+            color: white;
+        }
+
+        .aktion .loeschen {
+            background: #a52b2b;
+        }
+
+        .neu {
+            background: #092d24;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 13px 20px;
+            font-size: 15px;
+        }
+
+        #meldung {
+            margin: 15px 0;
+            font-size: 14px;
+        }
+
+        @media (max-width: 650px) {
+            header {
+                padding: 16px;
+            }
+
+            header h1 {
+                font-size: 18px;
+            }
+
+            main {
+                margin-top: 22px;
+                padding: 0 12px;
+            }
+
+            .bereich {
+                padding: 17px;
+            }
+
+            .produkt {
+                grid-template-columns: 65px 1fr;
+                gap: 12px;
+            }
+
+            .produkt img {
+                width: 65px;
+                height: 65px;
+            }
+
+            .aktion {
+                grid-column: 1 / -1;
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>BLUMEN<span>WELT</span></h1>
+    <button class="logout" id="logoutButton">Abmelden</button>
+</header>
+
+<main>
+
+    <section class="willkommen">
+        <h2>Produktverwaltung</h2>
+        <p>Willkommen im Verwaltungsbereich von BLUMENWELT.</p>
+    </section>
+
+    <section class="bereich">
+        <h3>Meine Produkte</h3>
+
+        <p id="meldung" role="status">Produkte werden geladen...</p>
+
+        <div id="produktListe" class="produkt-liste"></div>
+    </section>
+
+    <section class="bereich">
+        <h3>Neues Produkt hinzufügen</h3>
+
+        <p>Hier kannst du später neue Blumen, Pflanzen und Geschenkideen eintragen.</p>
+
+        <button class="neu" id="neuesProduktButton">
+            + Neues Produkt
+        </button>
+    </section>
+
+</main>
+
+<script src="admin-dashboard.js"></script>
+
+</body>
+</html>
