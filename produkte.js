@@ -36,9 +36,15 @@ async function ladeProdukte() {
             artikel.className = "catalog-item";
 
             const bild = document.createElement("img");
-            bild.src = produkt.bild_url
-            ? `https://casalivr.uber.space${produkt.bild_url}`
-            : "";
+            
+            if (produkt.bild_url) {
+                bild.src = produkt.bild_url.startsWith("http")
+                    ? produkt.bild_url
+                    : `https://casalivr.uber.space${produkt.bild_url}`;
+            } else {
+                bild.src = "";
+            }
+            
             bild.alt = produkt.name;
             bild.loading = "lazy";
 
