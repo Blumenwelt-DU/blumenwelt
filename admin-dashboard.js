@@ -3,6 +3,48 @@ const API_URL = "https://casalivr.uber.space/blumenwelt-api";
 
 const token = sessionStorage.getItem("bw_admin_token");
 
+
+// ID des Produkts, das gerade bearbeitet wird
+let bearbeiteteProduktId = null;
+let bearbeitetesProdukt = null;
+
+// Produktdaten ins Formular laden
+function bearbeiteProdukt(produkt) {
+
+    // Produkt-ID merken
+    bearbeiteteProduktId = produkt.id;
+    bearbeitetesProdukt = produkt;
+
+    // Vorhandene Daten ins Formular einsetzen
+    document.getElementById("produktName").value = produkt.name;
+
+    document.getElementById("produktKategorie").value = produkt.kategorie;
+
+    document.getElementById("produktBeschreibung").value =
+        produkt.beschreibung || "";
+
+    document.getElementById("produktPreis").value = produkt.preis;
+
+    document.getElementById("produktLagerbestand").value =
+        produkt.lagerbestand;
+
+    document.getElementById("produktAktiv").checked = produkt.aktiv;
+
+    // Bildfeld leeren: Ein neues Bild ist optional
+    document.getElementById("produktBild").value = "";
+
+    // Hinweis anzeigen
+    document.getElementById("formularMeldung").textContent =
+        "Du bearbeitest jetzt: " + produkt.name;
+
+    // Zum Formular scrollen
+    document.getElementById("produktFormular").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+
 const produktListe = document.getElementById("produktListe");
 const meldung = document.getElementById("meldung");
 
@@ -19,6 +61,7 @@ function adminHeader() {
 }
 
 // Bildadresse vervollständigen
+// Bildadresse vervollständigen
 function bildAdresse(bildUrl) {
     if (!bildUrl) return "";
 
@@ -26,7 +69,7 @@ function bildAdresse(bildUrl) {
         return bildUrl;
     }
 
-    return `https://casalivr.uber.space${bildUrl}`;
+    return `${API_URL}${bildUrl}`;
 }
 
 // Alle Produkte laden
@@ -104,6 +147,17 @@ async function ladeAlleProdukte() {
             const aktionen = document.createElement("div");
             aktionen.className = "aktion";
 
+
+            // Produkt bearbeiten
+            const bearbeitenButton = document.createElement("button");
+
+            bearbeitenButton.textContent = "Bearbeiten";
+
+            bearbeitenButton.addEventListener("click", () => {
+                bearbeiteProdukt(produkt);
+            });
+
+
             const statusButton = document.createElement("button");
 
             statusButton.textContent = produkt.aktiv
@@ -122,7 +176,11 @@ async function ladeAlleProdukte() {
                 produktLoeschen(produkt.id, produkt.name);
             });
 
-            aktionen.append(statusButton, loeschenButton);
+            aktionen.append(
+                bearbeitenButton,
+                statusButton,
+                loeschenButton
+            );
 
             artikel.append(bild, info, aktionen);
             produktListe.appendChild(artikel);
@@ -136,31 +194,33 @@ async function ladeAlleProdukte() {
     }
 }
 
+
 // Produkt aktivieren oder deaktivieren
 async function aendereStatus(id, aktiv) {
     try {
         const antwort = await fetch(
-            `${API_URL}/produkte/${id}/status`,
+            `${API_URL}/produkte/${id}/status?aktiv=${aktiv}`,
             {
                 method: "PATCH",
-                headers: {
-                    ...adminHeader(),
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({ aktiv })
+                headers: adminHeader()
             }
         );
 
         if (!antwort.ok) {
-            throw new Error("Status konnte nicht geändert werden.");
+            const fehler = await antwort.json();
+            throw new Error(
+                fehler.detail || "Status konnte nicht geändert werden."
+            );
         }
 
         await ladeAlleProdukte();
 
     } catch (fehler) {
+        console.error(fehler);
         meldung.textContent = fehler.message;
     }
 }
+
 
 // Produkt endgültig löschen
 async function produktLoeschen(id, name) {
@@ -202,6 +262,7 @@ document.getElementById("logoutButton").addEventListener("click", () => {
 const produktFormular = document.getElementById("produktFormular");
 const formularMeldung = document.getElementById("formularMeldung");
 
+
 produktFormular.addEventListener("submit", async function (event) {
     event.preventDefault();
 
@@ -218,6 +279,7 @@ produktFormular.addEventListener("submit", async function (event) {
     const lagerbestand = document.getElementById("produktLagerbestand").value;
     const aktiv = document.getElementById("produktAktiv").checked;
 
+    // Bild überprüfen
     if (datei) {
         const erlaubteTypen = [
             "image/jpeg",
@@ -247,9 +309,12 @@ produktFormular.addEventListener("submit", async function (event) {
     formularMeldung.style.color = "#68756d";
 
     try {
-        let bildUrl = null;
+        // Vorhandenes Bild übernehmen
+        let bildUrl = bearbeitetesProdukt
+            ? bearbeitetesProdukt.bild_url
+            : null;
 
-        // 1. Bild zuerst hochladen
+        // 1. Neues Bild hochladen, falls ausgewählt
         if (datei) {
             const formData = new FormData();
             formData.append("datei", datei);
@@ -271,7 +336,7 @@ produktFormular.addEventListener("submit", async function (event) {
             bildUrl = uploadDaten.bild_url;
         }
 
-        // 2. Produktdaten an das Backend senden
+        // 2. Produktdaten vorbereiten
         const produktDaten = {
             name: name,
             kategorie: kategorie,
@@ -282,8 +347,15 @@ produktFormular.addEventListener("submit", async function (event) {
             lagerbestand: Number(lagerbestand)
         };
 
-        const antwort = await fetch(`${API_URL}/produkte`, {
-            method: "POST",
+        // 3. Entscheiden: Neues Produkt oder Bearbeitung?
+        const istBearbeitung = bearbeiteteProduktId !== null;
+
+        const url = istBearbeitung
+            ? `${API_URL}/produkte/${bearbeiteteProduktId}`
+            : `${API_URL}/produkte`;
+
+        const antwort = await fetch(url, {
+            method: istBearbeitung ? "PUT" : "POST",
             headers: {
                 ...adminHeader(),
                 "Content-Type": "application/json"
@@ -298,11 +370,16 @@ produktFormular.addEventListener("submit", async function (event) {
             );
         }
 
-        // 3. Formular zurücksetzen und Produktliste aktualisieren
+        // 4. Bearbeitungsmodus zurücksetzen
         produktFormular.reset();
 
-        formularMeldung.textContent =
-            "Produkt wurde erfolgreich gespeichert!";
+        bearbeiteteProduktId = null;
+        bearbeitetesProdukt = null;
+
+        formularMeldung.textContent = istBearbeitung
+            ? "Produkt wurde erfolgreich aktualisiert!"
+            : "Produkt wurde erfolgreich gespeichert!";
+
         formularMeldung.style.color = "green";
 
         await ladeAlleProdukte();
@@ -318,6 +395,7 @@ produktFormular.addEventListener("submit", async function (event) {
         speichernButton.textContent = "Produkt speichern";
     }
 });
+
 
 
 // Produkte beim Öffnen laden
