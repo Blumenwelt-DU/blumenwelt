@@ -61,7 +61,6 @@ function adminHeader() {
 }
 
 // Bildadresse vervollständigen
-// Bildadresse vervollständigen
 function bildAdresse(bildUrl) {
     if (!bildUrl) return "";
 
@@ -69,7 +68,7 @@ function bildAdresse(bildUrl) {
         return bildUrl;
     }
 
-    return `${API_URL}${bildUrl}`;
+    return `https://casalivr.uber.space${bildUrl}`;
 }
 
 // Alle Produkte laden
