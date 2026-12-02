@@ -112,7 +112,60 @@ const translations = {
     ".footer > p:nth-of-type(1)": "Hediyeler ♥ Çiçekler ♥ Mutluluk",
     ".footer-bottom span:first-child": "© <span id='year'>" + new Date().getFullYear() + "</span> BLUMENWELT. Tüm hakları saklıdır.",
     ".footer-bottom span:last-child": "Sevgiyle tasarlandı.",
-    ".legal-hint": "Bilgi: Yasal bildirim ve gizlilik politikası yayınlanmadan önce eklenmelidir."
+        ".legal-hint": "Bilgi: Yasal bildirim ve gizlilik politikası yayınlanmadan önce eklenmelidir."
+  },
+
+  ru: {
+
+    ".brand-sub": "Подарки ♥ Цветы ♥ Радость",
+    ".main-nav a[href='#top']": "Главная",
+    ".main-nav a[href='#sortiment']": "Наш ассортимент",
+    ".main-nav a[href='#anlaesse']": "Для любого случая",
+    ".main-nav a[href='#ueber-uns']": "О нас",
+    ".main-nav a[href='#kontakt']": "Контакты",
+
+    ".hero-content .eyebrow": "Немного радости на каждый день",
+    ".hero-content h1": "Цветы говорят<br><em>больше, чем слова.</em>",
+    ".hero-content p": "Откройте для себя мир цветов и душевных подарков.",
+    ".hero-content .button": "Открыть наш ассортимент <span>→</span>",
+
+    ".welcome .section-kicker": "Рады вас видеть",
+    ".welcome h2": "Добро пожаловать в <span>BLUMENWELT</span>",
+    ".welcome-copy": "Будь то небольшой знак внимания, душевный подарок или цветочный сюрприз — цветы приносят радость в нашу жизнь. Заходите к нам и вдохновляйтесь.",
+
+    ".products .section-kicker": "Выбрано с любовью",
+    ".products h2": "Наш <span>ассортимент</span>",
+    ".product-card:nth-child(1) h3": "Цветочные букеты",
+    ".product-card:nth-child(1) p": "Цветочная радость на каждый день.",
+    ".product-card:nth-child(2) h3": "Цветы и растения",
+    ".product-card:nth-child(2) p": "Свежие краски для вашего дома.",
+    ".product-card:nth-child(3) h3": "Идеи для подарков",
+    ".product-card:nth-child(3) p": "Маленькие знаки внимания от всего сердца.",
+    ".small-note": "Наш ассортимент может меняться в зависимости от сезона и наличия товаров.",
+
+    ".occasion .section-kicker": "Цветы, которые выражают чувства",
+    ".occasion h2": "Для каждого случая<br><em>найдётся подходящий букет.</em>",
+    ".occasion-text p": "День рождения, благодарность или просто тёплое приветствие: даря цветы, вы дарите радость и часто говорите больше, чем тысяча слов.",
+    ".occasion .text-link": "Посетите нас <span>→</span>",
+
+    ".about .section-kicker": "Место, наполненное цветами",
+    ".about h2": "Цветы. Подарки. <span>Радость.</span>",
+    ".about > p": "Мы будем рады приветствовать вас в нашем магазине. Заходите, знакомьтесь с нашим ассортиментом и выбирайте что-нибудь прекрасное для себя или своих близких.",
+    ".about-stamp": "С любовью<br><b>♥</b><br>для вас",
+
+    ".contact .section-kicker": "Будем рады вашему визиту",
+    ".contact-intro h2": "Приходите<br><em>к нам!</em>",
+    ".contact-intro p": "Загляните в наш магазин. Мы будем рады вас видеть!",
+    ".contact-item:nth-child(1) h3": "Наш адрес",
+    ".contact-item:nth-child(1) p": "BLUMENWELT<br>Dahlstraße 102<br>47169 Duisburg",
+    ".contact-item:nth-child(2) h3": "Часы работы",
+    ".contact-item:nth-child(2) p": "Актуальное время работы<br>можно узнать непосредственно в магазине.",
+    ".map-button": "Построить маршрут <span>↗</span>",
+
+    ".footer > p:nth-of-type(1)": "Подарки ♥ Цветы ♥ Радость",
+    ".footer-bottom span:first-child": "© <span id='year'>" + new Date().getFullYear() + "</span> BLUMENWELT. Все права защищены.",
+    ".footer-bottom span:last-child": "Создано с любовью.",
+    ".legal-hint": "Примечание: Выходные данные и политика конфиденциальности должны быть добавлены до публикации."
   }
 };
 
@@ -129,10 +182,8 @@ function setLanguage(language) {
 
 
   // Produktkatalog Deutsch / Türkisch
-  document.querySelectorAll("[data-de][data-tr]").forEach((element) => {
-    element.textContent = element.getAttribute(
-      language === "tr" ? "data-tr" : "data-de"
-    );
+  document.querySelectorAll("[data-de][data-tr][data-ru]").forEach((element) => {
+  element.textContent = element.getAttribute(`data-${language}`);
   });
 
 
@@ -140,30 +191,45 @@ function setLanguage(language) {
   document.documentElement.lang = language;
 
   // Seitentitel ändern
-  document.title = language === "tr"
-    ? "BLUMENWELT Duisburg – Hediyeler ♥ Çiçekler ♥ Mutluluk"
-    : "BLUMENWELT Duisburg – Geschenke ♥ Blumen ♥ Freude";
+  document.title =
+    language === "tr"
+        ? "BLUMENWELT Duisburg – Hediyeler ♥ Çiçekler ♥ Mutluluk"
+        : language === "ru"
+            ? "BLUMENWELT Duisburg – Подарки ♥ Цветы ♥ Радость"
+            : "BLUMENWELT Duisburg – Geschenke ♥ Blumen ♥ Freude";
 
   // Sprachbutton zeigt die jeweils andere Sprache an
-  languageToggle.innerHTML = language === "de"
-    ? "🇹🇷 Türkçe"
-    : "🇩🇪 Deutsch";
+  const buttonLabels = {
+    de: "🇹🇷 Türkçe",
+    tr: "🇷🇺 Русский",
+    ru: "🇩🇪 Deutsch"
+};
 
-  languageToggle.setAttribute(
-    "aria-label",
-    language === "de" ? "Türkçe'ye geç" : "Almanca'ya geç"
-  );
+const ariaLabels = {
+    de: "Türkçe'ye geç",
+    tr: "Переключить на русский",
+    ru: "Переключить на немецкий"
+};
+
+languageToggle.innerHTML = buttonLabels[language];
+languageToggle.setAttribute("aria-label", ariaLabels[language]);
 
   // Sprache für den nächsten Besuch speichern
   localStorage.setItem("blumenwelt-language", language);
 }
 
-// Sprachumschalter
+
+// Sprachumschalter – Deutsch, Türkisch, Russisch
 languageToggle.addEventListener("click", () => {
   const currentLanguage = document.documentElement.lang;
-  const newLanguage = currentLanguage === "de" ? "tr" : "de";
 
-  setLanguage(newLanguage);
+  const nextLanguage = {
+    de: "tr",
+    tr: "ru",
+    ru: "de"
+  };
+
+  setLanguage(nextLanguage[currentLanguage] || "de");
 
   // Mobiles Menü nach dem Sprachwechsel schließen
   mainNav.classList.remove("open");
@@ -171,11 +237,14 @@ languageToggle.addEventListener("click", () => {
   menuToggle.setAttribute("aria-label", "Menü öffnen");
 });
 
+
+
+
 // Gespeicherte Sprache beim Laden wiederherstellen
 const savedLanguage = localStorage.getItem("blumenwelt-language");
 
-if (savedLanguage === "tr") {
-  setLanguage("tr");
+if (["de", "tr", "ru"].includes(savedLanguage)) {
+  setLanguage(savedLanguage);
 } else {
   setLanguage("de");
 }
