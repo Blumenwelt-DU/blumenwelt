@@ -644,6 +644,24 @@ img { display: block; max-width: 100%; }
     box-shadow: 0 5px 20px rgba(9, 45, 36, 0.05);
 }
 
+.checkout-gesamtzeile {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    border-top: 1px solid #e8e4d9;
+    margin-top: 22px;
+    padding-top: 20px;
+    color: var(--green);
+    font-size: 17px;
+}
+
+.checkout-gesamtzeile strong {
+    font-size: 21px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
 .checkout-form h3,
 .checkout-summary h3 {
     color: var(--green);
