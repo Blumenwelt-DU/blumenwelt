@@ -433,23 +433,7 @@ async function aendereBestellstatus(bestellungId, neuerStatus) {
 
 
 // Löschbutton
-const loeschen = document.createElement("button");
-loeschen.type = "button";
-loeschen.textContent = "Bestellung löschen";
 
-loeschen.addEventListener("click", () => {
-    bestellungLoeschen(
-        bestellung.id,
-        bestellung.bestellnummer
-    );
-});
-
-steuerung.append(
-    statusLabel,
-    statusAuswahl,
-    speichern,
-    loeschen
-);
 
 
 
@@ -633,14 +617,13 @@ async function ladeAlleBestellungen() {
             speichern.type = "button";
             speichern.textContent = "Status speichern";
 
-            speichern.addEventListener("click", () => {
+           speichern.addEventListener("click", () => {
                 aendereBestellstatus(
                     bestellung.id,
                     statusAuswahl.value
                 );
             });
 
-           
             // Löschbutton
             const loeschen = document.createElement("button");
             loeschen.type = "button";
@@ -659,6 +642,9 @@ async function ladeAlleBestellungen() {
                 speichern,
                 loeschen
             );
+
+           
+            
 
 
             // Alles zusammensetzen
