@@ -615,8 +615,8 @@ async function ladeAlleBestellungen() {
 
             const speichern = document.createElement("button");
             speichern.type = "button";
-            speichern.textContent = "Status speichern";            
-            speichern.className = "bestellung-aktion";
+            speichern.textContent = "Status speichern";   
+            speichern.className = "button bestellung-aktion";
 
            speichern.addEventListener("click", () => {
                 aendereBestellstatus(
@@ -629,7 +629,7 @@ async function ladeAlleBestellungen() {
             const loeschen = document.createElement("button");
             loeschen.type = "button";
             loeschen.textContent = "Bestellung löschen";
-            loeschen.className = "bestellung-aktion";
+            loeschen.className = "button bestellung-aktion";
 
             loeschen.addEventListener("click", () => {
                 bestellungLoeschen(
