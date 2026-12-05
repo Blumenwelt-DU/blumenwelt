@@ -397,5 +397,285 @@ produktFormular.addEventListener("submit", async function (event) {
 
 
 
+async function aendereBestellstatus(bestellungId, neuerStatus) {
+
+    try {
+        const antwort = await fetch(
+            `${API_URL}/admin/bestellungen/${bestellungId}/status`,
+            {
+                method: "PATCH",
+                headers: {
+                    ...adminHeader(),
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    bestellstatus: neuerStatus
+                })
+            }
+        );
+
+        const daten = await antwort.json();
+
+        if (!antwort.ok) {
+            throw new Error(daten.detail || "Status konnte nicht geändert werden.");
+        }
+
+        alert("Bestellstatus wurde erfolgreich gespeichert.");
+
+        await ladeAlleBestellungen();
+
+    } catch (fehler) {
+        console.error("Fehler beim Ändern des Bestellstatus:", fehler);
+        alert(fehler.message);
+    }
+}
+
+
+
+// Löschbutton
+const loeschen = document.createElement("button");
+loeschen.type = "button";
+loeschen.textContent = "Bestellung löschen";
+
+loeschen.addEventListener("click", () => {
+    bestellungLoeschen(
+        bestellung.id,
+        bestellung.bestellnummer
+    );
+});
+
+steuerung.append(
+    statusLabel,
+    statusAuswahl,
+    speichern,
+    loeschen
+);
+
+
+
 // Produkte beim Öffnen laden
 ladeAlleProdukte();
+
+
+
+
+// ========================================
+// BESTELLUNGEN LADEN
+// ========================================
+
+
+async function ladeAlleBestellungen() {
+
+    const bestellListe = document.getElementById("bestellListe");
+    const bestellMeldung = document.getElementById("bestellMeldung");
+
+    try {
+
+        bestellMeldung.textContent = "Bestellungen werden geladen...";
+
+        const antwort = await fetch(`${API_URL}/admin/bestellungen`, {
+            headers: adminHeader()
+        });
+
+        if (antwort.status === 401) {
+            sessionStorage.removeItem("bw_admin_token");
+            window.location.href = "admin.html";
+            return;
+        }
+
+        if (!antwort.ok) {
+            throw new Error("Bestellungen konnten nicht geladen werden.");
+        }
+
+        const bestellungen = await antwort.json();
+
+        bestellListe.replaceChildren();
+
+        if (bestellungen.length === 0) {
+            bestellMeldung.textContent = "Noch keine Bestellungen vorhanden.";
+            return;
+        }
+
+        bestellMeldung.textContent =
+            `${bestellungen.length} Bestellungen gefunden.`;
+
+        bestellungen.forEach(bestellung => {
+
+            const karte = document.createElement("article");
+            karte.className = "bestellung";
+
+            // Bestellkopf
+            const kopf = document.createElement("div");
+            kopf.className = "bestellung-kopf";
+
+            const titel = document.createElement("h4");
+            titel.textContent = `Bestellung ${bestellung.bestellnummer}`;
+
+            const zahlung = document.createElement("span");
+            zahlung.className = "bestellung-status";
+
+            if (bestellung.zahlungsstatus === "bezahlt") {
+                zahlung.classList.add("status-geliefert");
+            } else {
+                zahlung.classList.add("status-neu");
+            }
+
+            zahlung.textContent =
+                `Zahlung: ${bestellung.zahlungsstatus}`;
+
+            kopf.append(titel, zahlung);
+
+            // Kundeninformationen
+            const info = document.createElement("div");
+            info.className = "bestellung-info";
+
+            function erstelleInfo(label, wert) {
+                const block = document.createElement("div");
+
+                const ueberschrift = document.createElement("strong");
+                ueberschrift.textContent = label;
+
+                const text = document.createElement("p");
+                text.textContent = wert || "Keine Angabe";
+
+                block.append(ueberschrift, text);
+
+                return block;
+            }
+
+            info.append(
+                erstelleInfo("Kunde", bestellung.kundenname),
+                erstelleInfo("E-Mail", bestellung.email),
+                erstelleInfo("Telefon", bestellung.telefon),
+                erstelleInfo(
+                    "Lieferadresse",
+                    `${bestellung.strasse}, ${bestellung.plz} ${bestellung.stadt}`
+                )
+            );
+
+            // Bestellte Produkte
+            const positionen = document.createElement("div");
+            positionen.className = "bestellung-positionen";
+
+            const positionTitel = document.createElement("strong");
+            positionTitel.textContent = "Bestellte Artikel";
+
+            positionen.appendChild(positionTitel);
+
+            bestellung.positionen.forEach(position => {
+
+                
+                const zeile = document.createElement("div");
+                zeile.className = "bestellung-position";
+
+                // Produktbild
+                const bild = document.createElement("img");
+                bild.src = bildAdresse(position.bild_url);
+                bild.alt = position.produktname;
+                bild.style.width = "65px";
+                bild.style.height = "65px";
+                bild.style.objectFit = "cover";
+                bild.style.borderRadius = "7px";
+
+                // Produktname und Menge
+                const name = document.createElement("span");
+                name.textContent =
+                    `${position.menge} × ${position.produktname}`;
+
+                // Preis
+                const preis = document.createElement("strong");
+                preis.textContent =
+                    `${(Number(position.einzelpreis) * position.menge).toFixed(2).replace(".", ",")} €`;
+
+                zeile.append(bild, name, preis);
+
+
+                positionen.appendChild(zeile);
+            });
+
+            // Gesamtbetrag
+            const gesamt = document.createElement("p");
+            gesamt.innerHTML = "<strong>Gesamtbetrag: </strong>";
+
+            const betrag = document.createElement("span");
+            betrag.textContent =
+                `${Number(bestellung.gesamtbetrag).toFixed(2).replace(".", ",")} €`;
+
+            gesamt.appendChild(betrag);
+            positionen.appendChild(gesamt);
+
+            // Bestellstatus
+            const steuerung = document.createElement("div");
+            steuerung.className = "bestellung-steuerung";
+
+            const statusLabel = document.createElement("strong");
+            statusLabel.textContent = "Bestellstatus:";
+
+            const statusAuswahl = document.createElement("select");
+
+            const statusOptionen = [
+                ["neu", "Neu"],
+                ["in_bearbeitung", "In Bearbeitung"],
+                ["geliefert", "Geliefert"],
+                ["storniert", "Storniert"]
+            ];
+
+            statusOptionen.forEach(([wert, text]) => {
+                const option = document.createElement("option");
+                option.value = wert;
+                option.textContent = text;
+                statusAuswahl.appendChild(option);
+            });
+
+            statusAuswahl.value = bestellung.bestellstatus;
+
+            const speichern = document.createElement("button");
+            speichern.type = "button";
+            speichern.textContent = "Status speichern";
+
+            speichern.addEventListener("click", () => {
+                aendereBestellstatus(
+                    bestellung.id,
+                    statusAuswahl.value
+                );
+            });
+
+           
+            // Löschbutton
+            const loeschen = document.createElement("button");
+            loeschen.type = "button";
+            loeschen.textContent = "Bestellung löschen";
+
+            loeschen.addEventListener("click", () => {
+                bestellungLoeschen(
+                    bestellung.id,
+                    bestellung.bestellnummer
+                );
+            });
+
+            steuerung.append(
+                statusLabel,
+                statusAuswahl,
+                speichern,
+                loeschen
+            );
+
+
+            // Alles zusammensetzen
+            karte.append(kopf, info, positionen, steuerung);
+
+            bestellListe.appendChild(karte);
+        });
+
+    } catch (fehler) {
+
+        console.error("Fehler beim Laden der Bestellungen:", fehler);
+
+        bestellMeldung.textContent = fehler.message;
+    }
+}
+
+
+// Produkte und Bestellungen beim Öffnen laden
+ladeAlleProdukte();
+ladeAlleBestellungen();
