@@ -80,6 +80,13 @@ img { display: block; max-width: 100%; }
 .welcome h2 span, .section-heading h2 span, .about h2 span { color: #b08d45; }
 .welcome-copy { max-width: 690px; margin: 0 auto; color: var(--muted); line-height: 1.9; font-size: 14px; }
 .ornament { margin-top: 28px; color: #b89a56; letter-spacing: 5px; font-size: 13px; }
+@media (max-width: 600px) {
+    .ornament {
+        letter-spacing: 1px;
+        font-size: 11px;
+        white-space: nowrap;
+    }
+}
 .products { max-width: 1400px; margin: auto; }
 .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 34px; }
 .section-heading > p { color: var(--muted); font-size: 13px; max-width: 260px; line-height: 1.7; }
@@ -177,11 +184,20 @@ img { display: block; max-width: 100%; }
   font-weight: 600;
   cursor: pointer;
   transition: all 0.3s ease;
+
+  appearance: auto;
+  -webkit-appearance: auto;
 }
 
 .language-toggle:hover {
   background: #8d7440;
-  color: white;
+  color: #fff;
+}
+
+.language-toggle option {
+  background: #fff;
+  color: #333;
+  font-weight: 500;
 }
 
 
@@ -319,4 +335,616 @@ img { display: block; max-width: 100%; }
   .catalog-info strong {
     font-size: 16px;
   }
+}
+
+
+
+/* ========================================
+   BLUMENWELT – WARENKORB
+======================================== */
+
+
+.warenkorb-artikel {
+    display: grid;
+    grid-template-columns: 100px minmax(0, 1fr) auto auto auto;
+    align-items: center;
+    gap: 22px;
+    padding: 22px;
+    margin-bottom: 18px;
+    background: #fff;
+    border: 1px solid #e8e4d9;
+    border-radius: 12px;
+    box-shadow: 0 5px 18px rgba(9, 45, 36, 0.05);
+}
+
+.warenkorb-bild {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 9px;
+}
+
+.warenkorb-details h3 {
+    color: #174b3b;
+    font-family: var(--serif);
+    font-size: 20px;
+    margin: 0 0 8px;
+}
+
+.warenkorb-details p {
+    color: #777;
+    margin: 0;
+    font-size: 14px;
+}
+
+
+.warenkorb-menge {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.warenkorb-menge button {
+    width: 34px;
+    height: 34px;
+    border: 1px solid #d7b86b;
+    background: #f8f5ed;
+    color: #174b3b;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.warenkorb-menge button:hover {
+    background: #174b3b;
+    color: #fff;
+}
+
+.warenkorb-menge span {
+    font-weight: 700;
+    min-width: 20px;
+    text-align: center;
+}
+
+.warenkorb-artikel > strong {
+    color: #174b3b;
+    font-size: 17px;
+    white-space: nowrap;
+}
+
+.warenkorb-artikel > button {
+    border: none;
+    background: transparent;
+    color: #a45b50;
+    font-size: 13px;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.warenkorb-artikel > button:hover {
+    color: #71352d;
+}
+
+#warenkorbSumme {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 30px;
+    padding: 25px;
+    background: #f8f5ed;
+    border-radius: 12px;
+    border-top: 2px solid #d7b86b;
+}
+
+#warenkorbSumme h3 {
+    color: #174b3b;
+    font-family: var(--serif);
+    font-size: 25px;
+    margin: 0;
+}
+
+#warenkorbInhalt > p {
+    color: #777;
+    padding: 25px 0;
+}
+
+/* Mobile Darstellung */
+
+
+@media (max-width: 650px) {
+
+    .warenkorb-artikel {
+        grid-template-columns: 75px minmax(0, 1fr);
+        column-gap: 20px;
+        row-gap: 20px;
+        padding: 14px;
+    }
+
+    .warenkorb-bild {
+        grid-column: 1;
+        grid-row: 1;
+        width: 75px;
+        height: 85px;
+        object-fit: cover;
+        border-radius: 9px;
+    }
+
+    .warenkorb-details {
+        grid-column: 2;
+        grid-row: 1;
+        min-width: 0;
+    }
+
+    .warenkorb-details h3 {
+        font-size: 16px;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+        margin: 0 0 8px;
+    }
+
+    /* Menge links in der zweiten Zeile */
+    .warenkorb-menge {
+        grid-column: 1;
+        grid-row: 2;
+        justify-self: start;
+    }
+
+    /* Preis rechts neben der Menge */
+    .warenkorb-artikel > strong {
+        grid-column: 2;
+        grid-row: 2;
+        justify-self: end;
+        align-self: center;
+        white-space: nowrap;
+    }
+
+    /* Entfernen unter dem Preis */
+    .warenkorb-artikel > button {
+        grid-column: 2;
+        grid-row: 3;
+        justify-self: end;
+        align-self: start;
+    }
+
+    #warenkorbSumme {
+        padding: 20px;
+    }
+
+    #warenkorbSumme h3 {
+        font-size: 21px;
+    }
+}
+
+
+
+/* WARENKORB IN DER NAVIGATION */
+.nav-cart {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: #174b3b;
+    font-size: 23px;
+    margin-left: 8px;
+    padding: 8px;
+    transition: transform 0.2s ease;
+}
+
+.nav-cart:hover {
+    transform: translateY(-2px);
+}
+
+.cart-icon {
+    line-height: 1;
+}
+
+.cart-count {
+    position: absolute;
+    top: 0;
+    right: 0;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #d7b86b;
+    color: #092d24;
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 50px;
+}
+
+
+/* MOBIL: Warenkorb links neben dem Hamburger-Menü */
+@media (max-width: 768px) {
+    .site-header {
+        position: relative;
+    }
+
+    .nav-cart {
+        position: absolute;
+        right: 65px;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 1001;
+        margin: 0;
+    }
+
+    .nav-cart:hover {
+        transform: translateY(-50%);
+    }
+}
+
+
+/* MOBILER WARENKORB */
+
+/* Standard: nur Desktop-Warenkorb anzeigen */
+.nav-cart-mobile {
+    display: none;
+}
+
+@media (max-width: 768px) {
+
+    /* Desktop-Warenkorb im Menü ausblenden */
+    .main-nav .nav-cart {
+        display: none;
+    }
+
+    /* Separaten mobilen Warenkorb anzeigen */
+    .nav-cart-mobile {
+        display: inline-flex;
+        position: relative;
+        align-items: center;
+        justify-content: center;
+        margin-left: auto;
+        margin-right: 15px;
+        font-size: 23px;
+        text-decoration: none;
+        color: #174b3b;
+    }
+
+    .menu-toggle {
+        flex-shrink: 0;
+    }
+}
+
+
+
+/* ========================================
+   BLUMENWELT – CHECKOUT
+======================================== */
+
+.checkout-section {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.checkout-title {
+    font: 600 clamp(30px, 4vw, 45px)/1.2 var(--serif);
+    margin: 15px 0;
+    color: var(--green);
+}
+
+.checkout-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(280px, 0.8fr);
+    gap: 35px;
+    align-items: start;
+    margin-top: 35px;
+}
+
+.checkout-form,
+.checkout-summary {
+    background: #fff;
+    border: 1px solid #e8e4d9;
+    border-radius: 14px;
+    padding: 30px;
+    box-shadow: 0 5px 20px rgba(9, 45, 36, 0.05);
+}
+
+.checkout-form h3,
+.checkout-summary h3 {
+    color: var(--green);
+    font-family: var(--serif);
+    font-size: 23px;
+    margin: 0 0 22px;
+}
+
+.checkout-form h3:not(:first-child) {
+    margin-top: 35px;
+}
+
+.checkout-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.checkout-field label {
+    color: #333;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.checkout-field input,
+.checkout-field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 15px;
+    border: 1px solid #dedbd2;
+    border-radius: 8px;
+    background: #fdfcf9;
+    color: #333;
+    font: inherit;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.checkout-field input:focus,
+.checkout-field textarea:focus {
+    border-color: #28614b;
+    box-shadow: 0 0 0 3px rgba(40, 97, 75, 0.1);
+}
+
+.checkout-field textarea {
+    resize: vertical;
+}
+
+.checkout-row {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 15px;
+}
+
+.checkout-payment {
+    border: 1px solid #e8e4d9;
+    border-radius: 9px;
+    padding: 17px;
+    background: #fdfcf9;
+}
+
+.checkout-payment label {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    cursor: pointer;
+}
+
+.checkout-payment input {
+    accent-color: #174b3b;
+    width: 18px;
+    height: 18px;
+}
+
+.checkout-payment span {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.checkout-payment strong {
+    color: var(--green);
+    font-size: 16px;
+}
+
+.checkout-payment small {
+    color: #777;
+    font-size: 13px;
+}
+
+.checkout-required {
+    color: #777;
+    font-size: 12px;
+    margin-top: 20px;
+}
+
+.checkout-notice {
+    background: #f5f3eb;
+    border-left: 3px solid #d7b86b;
+    padding: 13px 15px;
+    color: #555;
+    font-size: 13px;
+    line-height: 1.6;
+    border-radius: 4px;
+    margin-top: 20px;
+}
+
+.checkout-summary {
+    position: sticky;
+    top: 30px;
+}
+
+@media (max-width: 750px) {
+    .checkout-layout {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .checkout-form,
+    .checkout-summary {
+        padding: 22px 18px;
+    }
+
+    .checkout-summary {
+        position: static;
+    }
+}
+
+@media (max-width: 450px) {
+    .checkout-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}
+
+
+
+
+/* Produktbilder in der Checkout-Bestellübersicht */
+
+.checkout-produkt {
+    display: grid;
+    grid-template-columns: 68px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid #e8e4d9;
+}
+
+.checkout-produktbild {
+    width: 68px;
+    height: 68px;
+    object-fit: cover;
+    border-radius: 8px;
+    background: #f5f3eb;
+}
+
+.checkout-produktdetails {
+    min-width: 0;
+}
+
+.checkout-produktdetails strong {
+    display: block;
+    color: #174b3b;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.checkout-produktdetails p {
+    margin: 5px 0 0;
+    color: #777;
+    font-size: 12px;
+}
+
+.checkout-produktpreis {
+    white-space: nowrap;
+    font-size: 13px;
+    color: #333;
+}
+
+@media (max-width: 450px) {
+    .checkout-produkt {
+        grid-template-columns: 58px minmax(0, 1fr) auto;
+        gap: 9px;
+    }
+
+    .checkout-produktbild {
+        width: 58px;
+        height: 58px;
+    }
+
+    .checkout-produktdetails strong {
+        font-size: 13px;
+    }
+
+    .checkout-produktpreis {
+        font-size: 12px;
+    }
+}
+
+
+
+
+/* BLUMENWELT – Warenkorb-Button */
+
+.add-to-cart {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 24px;
+    margin: 25px auto 0;
+    background: #174b3b;
+    color: #fff;
+    border: 1px solid #d7b86b;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.add-to-cart:hover:not(:disabled) {
+    background: #d7b86b;
+    color: #092d24;
+    border-color: #d7b86b;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgba(9, 45, 36, 0.15);
+}
+
+.add-to-cart:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.add-to-cart.ausverkauft {
+    background: #e8e5de;
+    color: #888;
+    border-color: #e8e5de;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
+
+
+/* Produktkarten: Button immer am unteren Rand */
+.catalog-item {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.catalog-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.catalog-info .add-to-cart {
+    width: fit-content;
+    margin: auto auto 0;
+}
+
+
+
+/* Checkout – Bestellbutton */
+.checkout-submit {
+    display: block;
+    width: 100%;
+    margin-top: 25px;
+    padding: 16px 22px;
+    background: #174b3b;
+    color: #fff;
+    border: 1px solid #d7b86b;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.checkout-submit:hover {
+    background: #d7b86b;
+    color: #092d24;
+}
+
+.checkout-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+.bestellung-aktion {
+    width: 170px;
+    min-width: 170px;
+    height: 42px;
+    box-sizing: border-box;
+    text-align: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }

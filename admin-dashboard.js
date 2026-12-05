@@ -615,7 +615,8 @@ async function ladeAlleBestellungen() {
 
             const speichern = document.createElement("button");
             speichern.type = "button";
-            speichern.textContent = "Status speichern";
+            speichern.textContent = "Status speichern";            
+            speichern.className = "bestellung-aktion";
 
            speichern.addEventListener("click", () => {
                 aendereBestellstatus(
@@ -628,6 +629,7 @@ async function ladeAlleBestellungen() {
             const loeschen = document.createElement("button");
             loeschen.type = "button";
             loeschen.textContent = "Bestellung löschen";
+            loeschen.className = "bestellung-aktion";
 
             loeschen.addEventListener("click", () => {
                 bestellungLoeschen(
@@ -665,3 +667,53 @@ async function ladeAlleBestellungen() {
 // Produkte und Bestellungen beim Öffnen laden
 ladeAlleProdukte();
 ladeAlleBestellungen();
+
+// ========================================
+// BESTELLUNG LÖSCHEN
+// ========================================
+
+async function bestellungLoeschen(bestellungId, bestellnummer) {
+
+    const bestaetigung = confirm(
+        `Möchtest du die Bestellung ${bestellnummer} wirklich löschen?`
+    );
+
+    if (!bestaetigung) {
+        return;
+    }
+
+    try {
+
+        const antwort = await fetch(
+            `${API_URL}/admin/bestellungen/${bestellungId}`,
+            {
+                method: "DELETE",
+                headers: adminHeader()
+            }
+        );
+
+        if (antwort.status === 401) {
+            sessionStorage.removeItem("bw_admin_token");
+            window.location.href = "admin.html";
+            return;
+        }
+
+        const daten = await antwort.json();
+
+        if (!antwort.ok) {
+            throw new Error(
+                daten.detail || "Bestellung konnte nicht gelöscht werden."
+            );
+        }
+
+        alert("Bestellung wurde erfolgreich gelöscht.");
+
+        await ladeAlleBestellungen();
+
+    } catch (fehler) {
+
+        console.error("Fehler beim Löschen:", fehler);
+        alert(fehler.message);
+
+    }
+}
