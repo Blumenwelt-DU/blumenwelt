@@ -284,9 +284,7 @@ function zeigeCheckoutWarenkorb() {
         container.appendChild(zeile);
     });
 
-    const gesamt = document.createElement("h3");
-    gesamt.textContent =
-        `Gesamtsumme: ${gesamtbetrag.toFixed(2).replace(".", ",")} €`;
+    
 
     const gesamt = document.createElement("div");
     gesamt.className = "checkout-gesamtzeile";
