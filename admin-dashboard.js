@@ -64,11 +64,15 @@ function adminHeader() {
 function bildAdresse(bildUrl) {
     if (!bildUrl) return "";
 
-    if (bildUrl.startsWith("http")) {
-        return bildUrl;
+    try {
+        return new URL(
+            bildUrl,
+            "https://casalivr.uber.space/"
+        ).href;
+    } catch (fehler) {
+        console.error("Ungültige Bildadresse:", bildUrl);
+        return "";
     }
-
-    return `https://casalivr.uber.space${bildUrl}`;
 }
 
 // Alle Produkte laden
