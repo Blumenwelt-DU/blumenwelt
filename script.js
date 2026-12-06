@@ -10,7 +10,7 @@ const languageToggle = document.getElementById("languageToggle");
 
 const translations = {
     de: {
-        ".brand-sub": "Geschenke ♥ Blumen ♥ Freude",
+        ".brand-sub": "ROSEN · BLUMEN · GESCHENKE",
         ".main-nav a[href='#top']": "Startseite",
         ".main-nav a[href='#sortiment']": "Unser Sortiment",
         ".main-nav a[href='#anlaesse']": "Für jeden Anlass",
@@ -23,7 +23,7 @@ const translations = {
         ".hero-content .button": "Unser Sortiment entdecken <span>→</span>",
 
         ".welcome .section-kicker": "Schön, dass Sie da sind",
-        ".welcome h2": "Willkommen in der <span>BLUMENWELT</span>",
+        ".welcome h2": "Willkommen in der <span>WELT der ROSEN</span>",
         ".welcome-copy": "Ob als kleine Aufmerksamkeit, liebevolles Geschenk oder blumige Überraschung – Blumen bringen Freude in unser Leben. Schauen Sie bei uns vorbei und lassen Sie sich inspirieren.",
 
         ".products .section-kicker": "Mit Liebe ausgewählt",
@@ -50,12 +50,12 @@ const translations = {
         ".contact-intro h2": "Besuchen Sie<br><em>uns!</em>",
         ".contact-intro p": "Schauen Sie in unserem Geschäft vorbei. Wir freuen uns auf Sie!",
         ".contact-item:nth-child(1) h3": "Unsere Adresse",
-        ".contact-item:nth-child(1) p": "BLUMENWELT<br>Dahlstraße 102<br>47169 Duisburg",
+        ".contact-item:nth-child(1) p": "ROSEN & BLÄTTER<br>Dahlstraße 102<br>47169 München",
         ".contact-item:nth-child(2) h3": "Öffnungszeiten",
         ".contact-item:nth-child(2) p": "Unsere aktuellen Öffnungszeiten<br>erfahren Sie direkt im Geschäft.",
         ".map-button": "Route zu uns planen <span>↗</span>",
 
-        ".footer > p:nth-of-type(1)": "Geschenke ♥ Blumen ♥ Freude",
+        ".footer > p:nth-of-type(1)": "ROSEN · BLUMEN · GESCHENKE",
         ".footer-bottom span:first-child": "© <span id='year'>" + new Date().getFullYear() + "</span> BLUMENWELT. Alle Rechte vorbehalten.",
         ".footer-bottom span:last-child": "Mit Liebe gestaltet.",
         ".legal-hint": "Hinweis: Impressum und Datenschutzerklärung müssen vor Veröffentlichung ergänzt werden."
@@ -75,7 +75,7 @@ const translations = {
         ".hero-content .button": "Ürünlerimizi keşfedin <span>→</span>",
 
         ".welcome .section-kicker": "İyi ki geldiniz",
-        ".welcome h2": "<span>BLUMENWELT</span>'e hoş geldiniz",
+        ".welcome h2": "<span>ROSEN & BLÄTTER</span>'e hoş geldiniz",
         ".welcome-copy": "İster küçük bir jest, ister sevgi dolu bir hediye ya da çiçeklerle güzel bir sürpriz olsun – çiçekler hayatımıza mutluluk katar. Bizi ziyaret edin ve ilham alın.",
 
         ".products .section-kicker": "Sevgiyle seçildi",
@@ -102,13 +102,13 @@ const translations = {
         ".contact-intro h2": "Bizi<br><em>ziyaret edin!</em>",
         ".contact-intro p": "Mağazamıza uğrayın. Sizi görmekten mutluluk duyarız!",
         ".contact-item:nth-child(1) h3": "Adresimiz",
-        ".contact-item:nth-child(1) p": "BLUMENWELT<br>Dahlstraße 102<br>47169 Duisburg",
+        ".contact-item:nth-child(1) p": "ROSEN & BLÄTTER<br>Dahlstraße 102<br>47169 München",
         ".contact-item:nth-child(2) h3": "Çalışma Saatleri",
         ".contact-item:nth-child(2) p": "Güncel çalışma saatlerimizi<br>doğrudan mağazamızdan öğrenebilirsiniz.",
         ".map-button": "Yol tarifi alın <span>↗</span>",
 
         ".footer > p:nth-of-type(1)": "Hediyeler ♥ Çiçekler ♥ Mutluluk",
-        ".footer-bottom span:first-child": "© <span id='year'>" + new Date().getFullYear() + "</span> BLUMENWELT. Tüm hakları saklıdır.",
+        ".footer-bottom span:first-child": "© <span id='year'>" + new Date().getFullYear() + "</span> ROSEN & BLÄTTER. Tüm hakları saklıdır.",
         ".footer-bottom span:last-child": "Sevgiyle tasarlandı.",
         ".legal-hint": "Bilgi: Yasal bildirim ve gizlilik politikası yayınlanmadan önce eklenmelidir."
     },
@@ -127,7 +127,7 @@ const translations = {
         ".hero-content .button": "Открыть наш ассортимент <span>→</span>",
 
         ".welcome .section-kicker": "Рады вас видеть",
-        ".welcome h2": "Добро пожаловать в <span>BLUMENWELT</span>",
+        ".welcome h2": "Добро пожаловать в <span>ROSEN & BLÄTTER</span>",
         ".welcome-copy": "Будь то небольшой знак внимания, душевный подарок или цветочный сюрприз — цветы приносят радость в нашу жизнь. Заходите к нам и вдохновляйтесь.",
 
         ".products .section-kicker": "Выбрано с любовью",
@@ -154,13 +154,13 @@ const translations = {
         ".contact-intro h2": "Приходите<br><em>к нам!</em>",
         ".contact-intro p": "Загляните в наш магазин. Мы будем рады вас видеть!",
         ".contact-item:nth-child(1) h3": "Наш адрес",
-        ".contact-item:nth-child(1) p": "BLUMENWELT<br>Dahlstraße 102<br>47169 Duisburg",
+        ".contact-item:nth-child(1) p": "ROSEN & BLÄTTER<br>Dahlstraße 102<br>47169 München",
         ".contact-item:nth-child(2) h3": "Часы работы",
         ".contact-item:nth-child(2) p": "Актуальное время работы<br>можно узнать непосредственно в магазине.",
         ".map-button": "Построить маршрут <span>↗</span>",
 
         ".footer > p:nth-of-type(1)": "Подарки ♥ Цветы ♥ Радость",
-        ".footer-bottom span:first-child": "© <span id='year'>" + new Date().getFullYear() + "</span> BLUMENWELT. Все права защищены.",
+        ".footer-bottom span:first-child": "© <span id='year'>" + new Date().getFullYear() + "</span> ROSEN & BLÄTTER. Все права защищены.",
         ".footer-bottom span:last-child": "Создано с любовью.",
         ".legal-hint": "Примечание: Выходные данные и политика конфиденциальности должны быть добавлены до публикации."
     }
@@ -205,10 +205,10 @@ function setLanguage(language) {
     // Seitentitel ändern
     document.title =
         language === "tr"
-            ? "BLUMENWELT Duisburg – Hediyeler ♥ Çiçekler ♥ Mutluluk"
+            ? "ROSEN & BLÄTTER München – Hediyeler ♥ Çiçekler ♥ Mutluluk"
             : language === "ru"
-                ? "BLUMENWELT Duisburg – Подарки ♥ Цветы ♥ Радость"
-                : "BLUMENWELT Duisburg – Geschenke ♥ Blumen ♥ Freude";
+                ? "ROSEN & BLÄTTER München – Подарки ♥ Цветы ♥ Радость"
+                : "ROSEN & BLÄTTER München – ROSEN · BLUMEN · GESCHENKE";
 
     // Dropdown nur ansprechen, wenn es vorhanden ist
     if (languageToggle) {
