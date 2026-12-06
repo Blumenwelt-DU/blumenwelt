@@ -42,7 +42,7 @@ const translations = {
         ".occasion .text-link": "Besuchen Sie uns <span>→</span>",
 
         ".about .section-kicker": "Ein Ort voller Blüten",
-        ".about h2": "Blumen. Geschenke. <span>Freude.</span>",
+        ".about h2": "Rosen. Blumen. <span>Geschenke.</span>",
         ".about > p": "Wir freuen uns darauf, Sie in unserem Geschäft begrüßen zu dürfen. Kommen Sie vorbei, entdecken Sie unser Sortiment und finden Sie etwas Schönes für sich oder Ihre Liebsten.",
         ".about-stamp": "Mit Liebe<br><b>♥</b><br>für Sie",
 
