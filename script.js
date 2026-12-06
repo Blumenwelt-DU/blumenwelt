@@ -56,7 +56,7 @@ const translations = {
         ".map-button": "Route zu uns planen <span>↗</span>",
 
         ".footer > p:nth-of-type(1)": "ROSEN · BLUMEN · GESCHENKE",
-        ".footer-bottom span:first-child": "© <span id='year'>" + new Date().getFullYear() + "</span> BLUMENWELT. Alle Rechte vorbehalten.",
+        ".footer-bottom span:first-child": "© <span id='year'>" + new Date().getFullYear() + "</span> ROSEN & BLÄTTER. Alle Rechte vorbehalten.",
         ".footer-bottom span:last-child": "Mit Liebe gestaltet.",
         ".legal-hint": "Hinweis: Impressum und Datenschutzerklärung müssen vor Veröffentlichung ergänzt werden."
     },
