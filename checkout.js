@@ -1,9 +1,11 @@
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
     const formular = document.getElementById("checkoutForm");
     if (!formular) return;
 
     const API_URL = "https://casalivr.uber.space/blumenwelt-api";
+    const WARENKORB_KEY = "blumenwelt_warenkorb";
+    const PENDING_ORDER_KEY = "bw_paypal_bestellnummer";
 
     const email = document.getElementById("email");
     const telefon = document.getElementById("telefon");
@@ -11,7 +13,32 @@ document.addEventListener("DOMContentLoaded", () => {
     const kundenname = document.getElementById("kundenname");
     const submitButton = document.getElementById("checkoutSubmit");
 
-    // Telefonnummer prüfen
+    // ========================================
+    // HILFSFUNKTION: API-ANTWORT AUSLESEN
+    // ========================================
+
+    async function leseAntwort(antwort, fehlermeldung) {
+        let daten = {};
+
+        try {
+            daten = await antwort.json();
+        } catch {
+            // Keine lesbare JSON-Antwort erhalten
+        }
+
+        if (!antwort.ok) {
+            throw new Error(
+                daten.detail || daten.nachricht || fehlermeldung
+            );
+        }
+
+        return daten;
+    }
+
+    // ========================================
+    // TELEFONNUMMER PRÜFEN
+    // ========================================
+
     function pruefeTelefon() {
         const ziffern = telefon.value.replace(/\D/g, "");
 
@@ -22,7 +49,10 @@ document.addEventListener("DOMContentLoaded", () => {
         );
     }
 
-    // E-Mail prüfen
+    // ========================================
+    // E-MAIL PRÜFEN
+    // ========================================
+
     function pruefeEmail() {
         const muster = /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/;
 
@@ -33,7 +63,10 @@ document.addEventListener("DOMContentLoaded", () => {
         );
     }
 
-    // Postleitzahl prüfen
+    // ========================================
+    // POSTLEITZAHL PRÜFEN
+    // ========================================
+
     function pruefePlz() {
         plz.setCustomValidity(
             !/^\d{5}$/.test(plz.value.trim())
@@ -42,7 +75,10 @@ document.addEventListener("DOMContentLoaded", () => {
         );
     }
 
-    // Name prüfen
+    // ========================================
+    // NAME PRÜFEN
+    // ========================================
+
     function pruefeName() {
         kundenname.setCustomValidity(
             kundenname.value.trim().length < 3
@@ -56,6 +92,153 @@ document.addEventListener("DOMContentLoaded", () => {
     plz.addEventListener("input", pruefePlz);
     kundenname.addEventListener("input", pruefeName);
 
+    // ========================================
+    // PAYPAL-ZAHLUNG STARTEN
+    // ========================================
+
+    async function startePayPal(bestellnummer) {
+        const antwort = await fetch(
+            `${API_URL}/bestellungen/${encodeURIComponent(bestellnummer)}/paypal`,
+            {
+                method: "POST",
+                headers: {
+                    "Accept": "application/json"
+                }
+            }
+        );
+
+        const daten = await leseAntwort(
+            antwort,
+            "Die PayPal-Zahlung konnte nicht gestartet werden."
+        );
+
+        if (!daten.freigabe_url) {
+            throw new Error("PayPal hat keinen Zahlungslink geliefert.");
+        }
+
+        // Nur echte PayPal-Adressen zulassen
+        const paypalUrl = new URL(daten.freigabe_url);
+
+        if (
+            paypalUrl.protocol !== "https:" ||
+            !(
+                paypalUrl.hostname === "paypal.com" ||
+                paypalUrl.hostname.endsWith(".paypal.com")
+            )
+        ) {
+            throw new Error("Die PayPal-Adresse ist ungültig.");
+        }
+
+        // Weiterleitung zu PayPal
+        window.location.assign(paypalUrl.href);
+    }
+
+    // ========================================
+    // PAYPAL-RÜCKKEHR VERARBEITEN
+    // ========================================
+
+    async function verarbeitePayPalRueckkehr() {
+        const url = new URL(window.location.href);
+        const paypalStatus = url.searchParams.get("paypal");
+
+        if (paypalStatus === "cancel") {
+            window.history.replaceState(
+                {},
+                document.title,
+                window.location.pathname + window.location.hash
+            );
+
+            alert(
+                "Die PayPal-Zahlung wurde abgebrochen.\n\n" +
+                "Ihr Warenkorb bleibt erhalten. Sie können es erneut versuchen."
+            );
+
+            return;
+        }
+
+        if (paypalStatus !== "success") return;
+
+        const token = url.searchParams.get("token");
+        const bestellnummer = sessionStorage.getItem(PENDING_ORDER_KEY);
+
+        if (!token || !bestellnummer) {
+            alert(
+                "Die PayPal-Rückkehr konnte nicht eindeutig zugeordnet werden.\n\n" +
+                "Bitte wenden Sie sich an Blumenwelt."
+            );
+            return;
+        }
+
+        submitButton.disabled = true;
+        submitButton.textContent = "PayPal-Zahlung wird bestätigt...";
+
+        try {
+            const antwort = await fetch(
+                `${API_URL}/bestellungen/${encodeURIComponent(bestellnummer)}/paypal/capture?token=${encodeURIComponent(token)}`,
+                {
+                    method: "POST",
+                    headers: {
+                        "Accept": "application/json"
+                    }
+                }
+            );
+
+            const daten = await leseAntwort(
+                antwort,
+                "Die PayPal-Zahlung konnte nicht bestätigt werden."
+            );
+
+            if (
+                daten.zahlungsstatus !== "bezahlt" ||
+                daten.bestellnummer !== bestellnummer
+            ) {
+                throw new Error(
+                    "Die Zahlung wurde vom Backend nicht eindeutig bestätigt."
+                );
+            }
+
+            // Erst nach bestätigter Zahlung Warenkorb löschen
+            localStorage.removeItem(WARENKORB_KEY);
+            sessionStorage.removeItem(PENDING_ORDER_KEY);
+
+            // PayPal-Parameter aus der Adresszeile entfernen
+            window.history.replaceState(
+                {},
+                document.title,
+                window.location.pathname + window.location.hash
+            );
+
+            alert(
+                "Vielen Dank für Ihre Bestellung bei Blumenwelt!\n\n" +
+                `Bestellnummer: ${daten.bestellnummer}\n` +
+                `Betrag: ${Number(daten.betrag).toFixed(2).replace(".", ",")} €\n\n` +
+                "Ihre PayPal-Zahlung war erfolgreich.\n" +
+                "Ihre Bestellung wurde verbindlich abgeschlossen."
+            );
+
+            // Seite neu laden: Warenkorb und Anzeige aktualisieren
+            window.location.replace(
+                window.location.pathname + window.location.hash
+            );
+
+        } catch (fehler) {
+            console.error("Fehler beim PayPal-Capture:", fehler);
+
+            submitButton.disabled = false;
+            submitButton.textContent = "Zahlung erneut prüfen";
+
+            alert(
+                fehler.message +
+                "\n\nIhr Warenkorb wurde vorsichtshalber nicht gelöscht. " +
+                "Bitte versuchen Sie es erneut oder wenden Sie sich an Blumenwelt."
+            );
+        }
+    }
+
+    // ========================================
+    // BESTELLFORMULAR ABSENDEN
+    // ========================================
+
     formular.addEventListener("submit", async (event) => {
         event.preventDefault();
 
@@ -67,7 +250,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!formular.reportValidity()) return;
 
         const warenkorb = JSON.parse(
-            localStorage.getItem("blumenwelt_warenkorb") || "[]"
+            localStorage.getItem(WARENKORB_KEY) || "[]"
         );
 
         if (!warenkorb.length) {
@@ -76,58 +259,81 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        // Nur Produkt-ID und Menge an das Backend senden
-        const positionen = warenkorb.map(artikel => ({
-            produkt_id: Number(artikel.id),
-            menge: Number(artikel.menge)
-        }));
-
-        const bestellung = {
-            kundenname: kundenname.value.trim(),
-            email: email.value.trim(),
-            telefon: telefon.value.trim(),
-            strasse: document.getElementById("strasse").value.trim(),
-            plz: plz.value.trim(),
-            stadt: document.getElementById("stadt").value.trim(),
-            lieferhinweis: document.getElementById("lieferhinweis").value.trim() || null,
-            positionen: positionen
-        };
-
         submitButton.disabled = true;
         submitButton.textContent = "Bestellung wird übertragen...";
 
         try {
-            const antwort = await fetch(`${API_URL}/bestellungen`, {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify(bestellung)
-            });
+            let bestellnummer = sessionStorage.getItem(PENDING_ORDER_KEY);
 
-            const daten = await antwort.json();
+            // Nur eine neue Bestellung anlegen,
+            // wenn noch keine offene Bestellung gespeichert ist.
+            if (!bestellnummer) {
+                const positionen = warenkorb.map(artikel => ({
+                    produkt_id: Number(artikel.id),
+                    menge: Number(artikel.menge)
+                }));
 
-            if (!antwort.ok) {
-                throw new Error(
-                    daten.detail || "Die Bestellung konnte nicht angelegt werden."
+                const bestellung = {
+                    kundenname: kundenname.value.trim(),
+                    email: email.value.trim(),
+                    telefon: telefon.value.trim(),
+                    strasse: document.getElementById("strasse").value.trim(),
+                    plz: plz.value.trim(),
+                    stadt: document.getElementById("stadt").value.trim(),
+                    lieferhinweis:
+                        document.getElementById("lieferhinweis").value.trim() || null,
+                    positionen: positionen
+                };
+
+                const antwort = await fetch(`${API_URL}/bestellungen`, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Accept": "application/json"
+                    },
+                    body: JSON.stringify(bestellung)
+                });
+
+                const daten = await leseAntwort(
+                    antwort,
+                    "Die Bestellung konnte nicht angelegt werden."
+                );
+
+                if (!daten.bestellnummer) {
+                    throw new Error("Das Backend hat keine Bestellnummer geliefert.");
+                }
+
+                bestellnummer = daten.bestellnummer;
+
+                // Bestellnummer vor der PayPal-Weiterleitung speichern
+                sessionStorage.setItem(
+                    PENDING_ORDER_KEY,
+                    bestellnummer
                 );
             }
 
-            submitButton.textContent = "Bestellung angelegt – Zahlung noch offen";
+            submitButton.textContent = "Weiterleitung zu PayPal...";
 
-            alert(
-                `Die Bestellung wurde technisch angelegt.\n\n` +
-                `Bestellnummer: ${daten.bestellnummer}\n` +
-                `Betrag: ${Number(daten.gesamtbetrag).toFixed(2).replace(".", ",")} €\n\n` +
-                `Achtung: Es wurde noch keine Zahlung durchgeführt.`
-            );
+            // PayPal-Zahlung erstellen und Kunden weiterleiten
+            await startePayPal(bestellnummer);
 
         } catch (fehler) {
-            console.error("Fehler beim Übertragen der Bestellung:", fehler);
-            alert(fehler.message);
+            console.error("Checkout-Fehler:", fehler);
+
+            alert(
+                fehler.message +
+                "\n\nIhre Bestellung bleibt gegebenenfalls offen. " +
+                "Bitte versuchen Sie es erneut."
+            );
 
             submitButton.disabled = false;
             submitButton.textContent = "Weiter zu PayPal →";
         }
     });
+
+    // ========================================
+    // PRÜFEN, OB KUNDE VON PAYPAL ZURÜCKKOMMT
+    // ========================================
+
+    await verarbeitePayPalRueckkehr();
 });
