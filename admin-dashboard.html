@@ -210,6 +210,124 @@
 
 
 
+/* ========================================
+   BESTELLVERWALTUNG
+======================================== */
+
+.bestellung {
+    border: 1px solid #e8ece8;
+    border-radius: 9px;
+    padding: 20px;
+    margin-top: 15px;
+    background: #fff;
+}
+
+.bestellung-kopf {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
+
+.bestellung-kopf h4 {
+    margin: 0;
+    color: #092d24;
+}
+
+.bestellung-info {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.bestellung-info p {
+    margin: 4px 0;
+    font-size: 14px;
+}
+
+.bestellung-positionen {
+    border-top: 1px solid #e8ece8;
+    padding-top: 12px;
+    margin-top: 12px;
+}
+
+.bestellung-position {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 7px 0;
+    font-size: 14px;
+}
+
+.bestellung-status {
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.status-neu {
+    background: #fff0d6;
+    color: #875600;
+}
+
+.status-bearbeitung {
+    background: #e2efff;
+    color: #24558a;
+}
+
+.status-geliefert {
+    background: #e2f2e7;
+    color: #216b38;
+}
+
+.status-storniert {
+    background: #fbe5e5;
+    color: #a52b2b;
+}
+
+.bestellung-steuerung {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+}
+
+.bestellung-steuerung select {
+    padding: 10px;
+    border: 1px solid #d8ded9;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.bestellung-steuerung button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    background: #174b3b;
+    color: white;
+}
+
+@media (max-width: 650px) {
+    .bestellung-info {
+        grid-template-columns: 1fr;
+    }
+
+    .bestellung {
+        padding: 15px;
+    }
+
+    .bestellung-position {
+        flex-wrap: wrap;
+    }
+}
+
+
+
         @media (max-width: 650px) {
             header {
                 padding: 16px;
@@ -260,6 +378,43 @@
         <h2>Produktverwaltung</h2>
         <p>Willkommen im Verwaltungsbereich von BLUMENWELT.</p>
     </section>
+
+
+        <!-- ========================================
+        BESTELLVERWALTUNG
+        ======================================== -->
+
+        <section class="bereich" id="bestellBereich">
+
+            <h3>Meine Bestellungen</h3>
+
+            <p id="bestellMeldung" role="status">
+                Bestellungen werden geladen...
+            </p>
+
+            <!-- Bestellungen filtern -->
+            <div class="bestellung-filter">
+
+                <label for="bestellFilter">Bestellungen anzeigen:</label>
+
+                <select id="bestellFilter">
+                    <option value="alle">Alle Bestellungen</option>
+                    <option value="neu">Neue Bestellungen</option>
+                    <option value="in_bearbeitung">In Bearbeitung</option>
+                    <option value="geliefert">Geliefert</option>
+                    <option value="storniert">Storniert</option>
+                </select>
+
+            </div>
+
+            <div id="bestellListe">
+
+    <!-- Bestellungen werden automatisch hier angezeigt -->
+
+</div>
+
+        </section>
+
 
     <section class="bereich">
         <h3>Meine Produkte</h3>

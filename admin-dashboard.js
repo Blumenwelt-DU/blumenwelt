@@ -471,19 +471,40 @@ async function ladeAlleBestellungen() {
             throw new Error("Bestellungen konnten nicht geladen werden.");
         }
 
-        const bestellungen = await antwort.json();
+        const alleBestellungen = await antwort.json();
+
+        // Gewählten Filter auslesen
+        const filterWert =
+            document.getElementById("bestellFilter")?.value || "alle";
+
+        // Bestellungen entsprechend filtern
+        const gefilterteBestellungen = filterWert === "alle"
+            ? alleBestellungen
+            : alleBestellungen.filter(
+                bestellung => bestellung.bestellstatus === filterWert
+            );
 
         bestellListe.replaceChildren();
 
-        if (bestellungen.length === 0) {
+        // Prüfen, ob überhaupt Bestellungen vorhanden sind
+        if (alleBestellungen.length === 0) {
             bestellMeldung.textContent = "Noch keine Bestellungen vorhanden.";
             return;
         }
 
-        bestellMeldung.textContent =
-            `${bestellungen.length} Bestellungen gefunden.`;
+        // Prüfen, ob der Filter Ergebnisse liefert
+        if (gefilterteBestellungen.length === 0) {
+            bestellMeldung.textContent =
+                "Keine Bestellungen mit diesem Status gefunden.";
+            return;
+        }
 
-        bestellungen.forEach(bestellung => {
+        bestellMeldung.textContent =
+            `${gefilterteBestellungen.length} von ${alleBestellungen.length} Bestellungen angezeigt.`;
+
+        // Gefilterte Bestellungen anzeigen
+        gefilterteBestellungen.forEach(bestellung => {
+
 
             const karte = document.createElement("article");
             karte.className = "bestellung";
@@ -544,18 +565,59 @@ async function ladeAlleBestellungen() {
                     : "Nicht verfügbar";
 
             // Kundeninformationen und Bestelldatum
+            
+            // Bestelldatum und Kundeninformationen
             info.append(
                 erstelleInfo("Bestellt am", bestelldatumText),
                 erstelleInfo("Kunde", bestellung.kundenname),
-                erstelleInfo("E-Mail", bestellung.email),
-                erstelleInfo("Telefon", bestellung.telefon),
                 erstelleInfo(
                     "Lieferadresse",
                     `${bestellung.strasse}, ${bestellung.plz} ${bestellung.stadt}`
                 )
             );
 
-            
+            // Anklickbare Kontaktdaten
+            function erstelleKontaktInfo(label, wert, typ) {
+                const block = document.createElement("div");
+
+                const ueberschrift = document.createElement("strong");
+                ueberschrift.textContent = label;
+
+                const link = document.createElement("a");
+                link.textContent = wert || "Keine Angabe";
+
+                if (wert) {
+                    if (typ === "email") {
+                        link.href = `mailto:${wert}`;
+                    } else {
+                        link.href = `tel:${wert.replace(/[^\d+]/g, "")}`;
+                    }
+                }
+
+                link.style.display = "block";
+                link.style.marginTop = "5px";
+                link.style.color = "#174b3b";
+                link.style.textDecoration = "none";
+
+                block.append(ueberschrift, link);
+
+                return block;
+            }
+
+            info.append(
+                erstelleKontaktInfo("E-Mail", bestellung.email, "email"),
+                erstelleKontaktInfo("Telefon", bestellung.telefon, "telefon")
+            );
+
+
+            // Lieferhinweis anzeigen, falls vorhanden
+            if (bestellung.lieferhinweis && bestellung.lieferhinweis.trim()) {
+                info.append(
+                    erstelleInfo("Lieferhinweis", bestellung.lieferhinweis)
+                );
+            }
+
+
 
             // Bestellte Produkte
             const positionen = document.createElement("div");
@@ -684,9 +746,18 @@ async function ladeAlleBestellungen() {
 }
 
 
+// Filter für Bestellungen aktivieren
+const bestellFilter = document.getElementById("bestellFilter");
+
+if (bestellFilter) {
+    bestellFilter.addEventListener("change", ladeAlleBestellungen);
+}
+
 // Produkte und Bestellungen beim Öffnen laden
 ladeAlleProdukte();
 ladeAlleBestellungen();
+
+
 
 // ========================================
 // BESTELLUNG LÖSCHEN
