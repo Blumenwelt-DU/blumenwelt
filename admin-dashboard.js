@@ -527,7 +527,25 @@ async function ladeAlleBestellungen() {
                 return block;
             }
 
+
+
+            // Bestelldatum und Uhrzeit formatieren
+            const zeitpunkt = bestellung.erstellt_am
+                ? new Date(bestellung.erstellt_am)
+                : null;
+
+            const bestelldatumText =
+                zeitpunkt && !Number.isNaN(zeitpunkt.getTime())
+                    ? `${zeitpunkt.toLocaleDateString("de-DE")} – ${zeitpunkt.toLocaleTimeString("de-DE", {
+                        hour: "2-digit",
+                        minute: "2-digit",
+                        hourCycle: "h23"
+                    })} Uhr`
+                    : "Nicht verfügbar";
+
+            // Kundeninformationen und Bestelldatum
             info.append(
+                erstelleInfo("Bestellt am", bestelldatumText),
                 erstelleInfo("Kunde", bestellung.kundenname),
                 erstelleInfo("E-Mail", bestellung.email),
                 erstelleInfo("Telefon", bestellung.telefon),
@@ -536,6 +554,8 @@ async function ladeAlleBestellungen() {
                     `${bestellung.strasse}, ${bestellung.plz} ${bestellung.stadt}`
                 )
             );
+
+            
 
             // Bestellte Produkte
             const positionen = document.createElement("div");
