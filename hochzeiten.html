@@ -1,0 +1,831 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#092d24">
+  <meta name="description" content="Hochzeitsdekoration von BLUMENWELT Duisburg – liebevolle Blumendekoration und stilvolle Gestaltung für Ihren besonderen Tag.">
+
+  <title>Hochzeitsdekoration | BLUMENWELT Duisburg</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* =====================================
+       HOCHZEITSSEITE – EIGENES DESIGN
+    ===================================== */
+
+    :root {
+      --wedding-gold: #b18b51;
+      --wedding-cream: #faf7f1;
+      --wedding-dark: #263d32;
+      --wedding-text: #4c514b;
+    }
+
+    body {
+      background: var(--wedding-cream);
+    }
+
+    .wedding-hero {
+      min-height: 690px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #d9d0c3;
+      text-align: center;
+    }
+
+    .wedding-hero > img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .wedding-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(25, 34, 28, 0.53),
+        rgba(25, 34, 28, 0.12),
+        rgba(25, 34, 28, 0.40)
+      );
+    }
+
+    .wedding-hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 850px;
+      padding: 80px 25px;
+      color: white;
+    }
+
+    .wedding-eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 25px;
+      color: #f0d8a8;
+    }
+
+    .wedding-hero h1 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(42px, 7vw, 78px);
+      line-height: 1.15;
+      font-weight: 500;
+      margin: 0 0 25px;
+    }
+
+    .wedding-hero h1 em {
+      color: #f0d8a8;
+      font-weight: 500;
+    }
+
+    .wedding-hero p {
+      max-width: 580px;
+      margin: 0 auto 35px;
+      font-size: 16px;
+      line-height: 1.9;
+      color: #fff;
+    }
+
+    .wedding-button {
+      display: inline-block;
+      padding: 15px 32px;
+      background: var(--wedding-gold);
+      color: white;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      transition: 0.3s;
+    }
+
+    .wedding-button:hover {
+      background: #96713e;
+      transform: translateY(-2px);
+    }
+
+    /* INTRO */
+
+    .wedding-intro {
+      max-width: 850px;
+      margin: auto;
+      padding: 100px 25px 85px;
+      text-align: center;
+    }
+
+    .wedding-kicker {
+      color: var(--wedding-gold);
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      font-weight: 600;
+    }
+
+    .wedding-intro h2,
+    .wedding-gallery-heading h2,
+    .wedding-contact h2 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(32px, 4vw, 48px);
+      line-height: 1.25;
+      color: var(--wedding-dark);
+      font-weight: 500;
+      margin: 0 0 25px;
+    }
+
+    .wedding-intro h2 em,
+    .wedding-gallery-heading h2 em,
+    .wedding-contact h2 em {
+      color: var(--wedding-gold);
+    }
+
+    .wedding-intro p {
+      color: var(--wedding-text);
+      font-size: 15px;
+      line-height: 2;
+      max-width: 720px;
+      margin: auto;
+    }
+
+    .wedding-ornament {
+      margin-top: 35px;
+      color: var(--wedding-gold);
+      letter-spacing: 8px;
+    }
+
+    /* LEISTUNGEN */
+
+    .wedding-services {
+      padding: 85px 6%;
+      background: #fff;
+    }
+
+    .wedding-services-heading {
+      text-align: center;
+      margin-bottom: 55px;
+    }
+
+    .wedding-services-heading h2 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(32px, 4vw, 45px);
+      font-weight: 500;
+      color: var(--wedding-dark);
+      margin: 12px 0;
+    }
+
+    .wedding-services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .wedding-service {
+      background: var(--wedding-cream);
+      text-align: center;
+      padding-bottom: 30px;
+      transition: transform 0.3s;
+    }
+
+    .wedding-service:hover {
+      transform: translateY(-6px);
+    }
+
+    .wedding-service img {
+      display: block;
+      width: 100%;
+      height: 265px;
+      object-fit: cover;
+    }
+
+    .wedding-service h3 {
+      font-family: "Playfair Display", serif;
+      font-size: 23px;
+      color: var(--wedding-dark);
+      font-weight: 500;
+      margin: 25px 12px 10px;
+    }
+
+    .wedding-service p {
+      font-size: 13px;
+      line-height: 1.8;
+      color: var(--wedding-text);
+      padding: 0 22px;
+      margin: 0;
+    }
+
+    /* GALERIE */
+
+    .wedding-gallery {
+      padding: 95px 6%;
+      background: #f2ede4;
+    }
+
+    .wedding-gallery-heading {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .wedding-gallery-grid {
+      max-width: 1200px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr;
+      grid-template-rows: 260px 260px;
+      gap: 15px;
+    }
+
+    .wedding-gallery-grid img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .wedding-gallery-grid img:first-child {
+      grid-row: span 2;
+    }
+
+    /* PERSÖNLICHE GESTALTUNG */
+
+    .wedding-personal {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 65px;
+      max-width: 1200px;
+      margin: auto;
+      padding: 100px 35px;
+    }
+
+    .wedding-personal img {
+      width: 100%;
+      height: 480px;
+      object-fit: cover;
+    }
+
+    .wedding-personal h2 {
+      font-family: "Playfair Display", serif;
+      color: var(--wedding-dark);
+      font-size: clamp(32px, 4vw, 45px);
+      font-weight: 500;
+      line-height: 1.25;
+      margin: 12px 0 25px;
+    }
+
+    .wedding-personal p {
+      color: var(--wedding-text);
+      font-size: 14px;
+      line-height: 2;
+      margin-bottom: 30px;
+    }
+
+    /* KONTAKT */
+
+    .wedding-contact {
+      background: var(--wedding-dark);
+      padding: 90px 25px;
+      text-align: center;
+      color: white;
+    }
+
+    .wedding-contact h2 {
+      color: white;
+    }
+
+    .wedding-contact p {
+      max-width: 650px;
+      margin: 0 auto 30px;
+      line-height: 1.9;
+      font-size: 14px;
+      color: #e5e5dc;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 850px) {
+      .wedding-services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .wedding-personal {
+        gap: 30px;
+      }
+
+      .wedding-gallery-grid {
+        grid-template-rows: 220px 220px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .wedding-hero {
+        min-height: 570px;
+      }
+
+      .wedding-hero-content {
+        padding: 65px 20px;
+      }
+
+      .wedding-hero p {
+        font-size: 14px;
+      }
+
+      .wedding-intro {
+        padding: 75px 22px;
+      }
+
+      .wedding-services {
+        padding: 70px 20px;
+      }
+
+      .wedding-services-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+      }
+
+      .wedding-service img {
+        height: 260px;
+      }
+
+      .wedding-gallery {
+        padding: 70px 20px;
+      }
+
+      .wedding-gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 220px 170px 170px;
+        gap: 10px;
+      }
+
+      .wedding-gallery-grid img:first-child {
+        grid-column: span 2;
+        grid-row: auto;
+      }
+
+      .wedding-personal {
+        grid-template-columns: 1fr;
+        padding: 70px 22px;
+        gap: 35px;
+      }
+
+      .wedding-personal img {
+        height: 330px;
+      }
+
+      .wedding-contact {
+        padding: 70px 22px;
+      }
+    }
+  </style>
+</head>
+
+<body id="top">
+
+  <div class="topline">
+    BLUMENWELT · WEDDINGS ♥ HOCHZEITSDEKORATION
+  </div>
+
+  <header class="site-header" id="start">
+
+    <a class="brand" href="index.html#top" aria-label="Blumenwelt Startseite">
+      <span class="brand-mark">✿</span>
+      <span class="brand-name">BLUMENWELT</span>
+      <span class="brand-sub"
+        data-de="Geschenke ♥ Blumen ♥ Freude"
+        data-tr="Hediyeler ♥ Çiçekler ♥ Mutluluk"
+        data-ru="Подарки ♥ Цветы ♥ Радость">
+        Geschenke ♥ Blumen ♥ Freude
+      </span>
+    </a>
+
+    <a href="warenkorb.html" class="nav-cart-mobile" aria-label="Warenkorb öffnen">
+        <span class="cart-icon">🛒</span>
+        <span class="cart-count" id="warenkorbAnzahlMobile">0</span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle"
+      aria-label="Menü öffnen" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="main-nav" id="mainNav">
+
+      <a href="index.html#top"
+        data-de="Startseite" data-tr="Ana Sayfa" data-ru="Главная">Startseite</a>
+
+      <a href="index.html#sortiment"
+        data-de="Unser Sortiment" data-tr="Ürünlerimiz" data-ru="Наш ассортимент">Unser Sortiment</a>
+
+      <a href="index.html#anlaesse"
+        data-de="Für jeden Anlass" data-tr="Her Duruma Uygun" data-ru="Для любого случая">Für jeden Anlass</a>
+
+      <a href="hochzeiten.html"
+        data-de="Hochzeiten" data-tr="Düğünler" data-ru="Свадьбы">Hochzeiten</a>
+
+      <a href="index.html#ueber-uns"
+        data-de="Über uns" data-tr="Hakkımızda" data-ru="О нас">Über uns</a>
+
+      <a class="nav-contact" href="index.html#kontakt"
+        data-de="Kontakt" data-tr="İletişim" data-ru="Контакты">Kontakt</a>
+
+        <a href="warenkorb.html" class="nav-cart" aria-label="Warenkorb öffnen">
+          <span class="cart-icon">🛒</span>
+          <span class="cart-count" id="warenkorbAnzahl">0</span>
+      </a>
+
+      <select class="language-toggle" id="languageToggle"
+        aria-label="Sprache auswählen">
+        <option value="de">🇩🇪 Deutsch</option>
+        <option value="tr">🇹🇷 Türkçe</option>
+        <option value="ru">🇷🇺 Русский</option>
+      </select>
+
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+
+    <section class="wedding-hero">
+
+      <img
+        src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=2000&q=90"
+        alt="Romantische Hochzeitsdekoration">
+
+      <div class="wedding-hero-content">
+
+        <span class="wedding-eyebrow"
+          data-de="BLUMENWELT · HOCHZEITSDEKORATION"
+          data-tr="BLUMENWELT · DÜĞÜN DEKORASYONU"
+          data-ru="BLUMENWELT · СВАДЕБНЫЙ ДЕКОР">
+          BLUMENWELT · HOCHZEITSDEKORATION
+        </span>
+
+        <h1
+          data-de="Ihr schönster Tag.<br><em>Unsere Herzenssache.</em>"
+          data-tr="En özel gününüz.<br><em>Bizim için de çok özel.</em>"
+          data-ru="Ваш особенный день.<br><em>Наша забота.</em>">
+          Ihr schönster Tag.<br><em>Unsere Herzenssache.</em>
+        </h1>
+
+        <p
+          data-de="Mit Liebe zum Detail gestalten wir eine festliche Atmosphäre, die Ihre Hochzeit unvergesslich macht."
+          data-tr="Detaylara gösterdiğimiz özenle düğününüzü unutulmaz kılacak özel bir atmosfer yaratıyoruz."
+          data-ru="С любовью к деталям мы создаём праздничную атмосферу, которая сделает вашу свадьбу незабываемой.">
+          Mit Liebe zum Detail gestalten wir eine festliche Atmosphäre,
+          die Ihre Hochzeit unvergesslich macht.
+        </p>
+
+        <a href="#dekoration" class="wedding-button"
+          data-de="Unsere Dekoration entdecken"
+          data-tr="Dekorasyonlarımızı keşfedin"
+          data-ru="Посмотреть оформление">
+          Unsere Dekoration entdecken
+        </a>
+
+      </div>
+    </section>
+
+    <!-- INTRO -->
+
+    <section class="wedding-intro">
+
+      <div class="wedding-kicker"
+        data-de="Ein Tag voller Liebe"
+        data-tr="Sevgi dolu bir gün"
+        data-ru="День, полный любви">
+        Ein Tag voller Liebe
+      </div>
+
+      <h2
+        data-de="Mit Liebe gestaltet.<br><em>Für Erinnerungen, die bleiben.</em>"
+        data-tr="Sevgiyle tasarlandı.<br><em>Unutulmayacak anılar için.</em>"
+        data-ru="Создано с любовью.<br><em>Для воспоминаний на всю жизнь.</em>">
+        Mit Liebe gestaltet.<br><em>Für Erinnerungen, die bleiben.</em>
+      </h2>
+
+      <p
+        data-de="Jede Hochzeit ist einzigartig. Deshalb gestalten wir Ihre Dekoration mit viel Gefühl, einem Blick für Details und passend zu Ihren persönlichen Vorstellungen. Von romantischen Blumenarrangements bis zur festlichen Tischgestaltung."
+        data-tr="Her düğün kendine özeldir. Bu nedenle dekorasyonunuzu büyük bir özen, detaylara dikkat ve kişisel isteklerinize uygun şekilde hazırlıyoruz. Romantik çiçek aranjmanlarından şık masa süslemelerine kadar."
+        data-ru="Каждая свадьба уникальна. Поэтому мы создаём оформление с особым вниманием к деталям и с учётом ваших пожеланий. От романтических цветочных композиций до праздничного оформления столов.">
+        Jede Hochzeit ist einzigartig. Deshalb gestalten wir Ihre Dekoration
+        mit viel Gefühl, einem Blick für Details und passend zu Ihren
+        persönlichen Vorstellungen. Von romantischen Blumenarrangements
+        bis zur festlichen Tischgestaltung.
+      </p>
+
+      <div class="wedding-ornament">✿ ───── ♥ ───── ✿</div>
+
+    </section>
+
+    <!-- LEISTUNGEN -->
+
+    <section class="wedding-services" id="dekoration">
+
+      <div class="wedding-services-heading">
+
+        <div class="wedding-kicker"
+          data-de="Unsere Leistungen"
+          data-tr="Hizmetlerimiz"
+          data-ru="Наши услуги">
+          Unsere Leistungen
+        </div>
+
+        <h2
+          data-de="Dekoration für Ihren <em>großen Tag</em>"
+          data-tr="Özel gününüz için <em>dekorasyon</em>"
+          data-ru="Оформление вашего <em>особенного дня</em>">
+          Dekoration für Ihren <em>großen Tag</em>
+        </h2>
+
+      </div>
+
+      <div class="wedding-services-grid">
+
+        <article class="wedding-service">
+          <img
+            src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=900&q=85"
+            alt="Eleganter Brautstrauß">
+          <h3 data-de="Brautstrauß & Blumen"
+              data-tr="Gelin Buketi ve Çiçekler"
+              data-ru="Букет невесты и цветы">
+            Brautstrauß & Blumen
+          </h3>
+          <p data-de="Liebevoll zusammengestellte Blumenarrangements für Braut und Bräutigam."
+             data-tr="Gelin ve damat için özenle hazırlanan çiçek aranjmanları."
+             data-ru="Красивые цветочные композиции для жениха и невесты.">
+            Liebevoll zusammengestellte Blumenarrangements für Braut und Bräutigam.
+          </p>
+        </article>
+
+        <article class="wedding-service">
+          <img
+            src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=85"
+            alt="Festliche Hochzeitstafel">
+          <h3 data-de="Tischdekoration"
+              data-tr="Masa Dekorasyonu"
+              data-ru="Украшение столов">
+            Tischdekoration
+          </h3>
+          <p data-de="Stilvolle Tischgestaltung mit Blumen, Kerzen und ausgewählten Details."
+             data-tr="Çiçekler, mumlar ve özel detaylarla şık masa süslemeleri."
+             data-ru="Элегантное оформление столов цветами, свечами и красивыми деталями.">
+            Stilvolle Tischgestaltung mit Blumen, Kerzen und ausgewählten Details.
+          </p>
+        </article>
+
+        <article class="wedding-service">
+          <img
+            src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=85"
+            alt="Romantische Trauungsdekoration">
+          <h3 data-de="Trauungsdekoration"
+              data-tr="Nikâh Töreni Dekorasyonu"
+              data-ru="Оформление церемонии">
+            Trauungsdekoration
+          </h3>
+          <p data-de="Romantische Blumenbögen und festliche Dekoration für Ihren Trauplatz."
+             data-tr="Nikâh alanınız için romantik çiçek kemerleri ve özel süslemeler."
+             data-ru="Романтические цветочные арки и праздничное оформление места церемонии.">
+            Romantische Blumenbögen und festliche Dekoration für Ihren Trauplatz.
+          </p>
+        </article>
+
+        <article class="wedding-service">
+          <img
+            src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=900&q=85"
+            alt="Festliche Raumdekoration">
+          <h3 data-de="Raumdekoration"
+              data-tr="Mekân Dekorasyonu"
+              data-ru="Украшение зала">
+            Raumdekoration
+          </h3>
+          <p data-de="Eine harmonische Atmosphäre mit Blumen, Stoffen und liebevollen Details."
+             data-tr="Çiçekler, kumaşlar ve özenli detaylarla uyumlu bir atmosfer."
+             data-ru="Гармоничная атмосфера с цветами, тканями и красивыми деталями.">
+            Eine harmonische Atmosphäre mit Blumen, Stoffen und liebevollen Details.
+          </p>
+        </article>
+
+        <article class="wedding-service">
+          <img
+            src="https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=900&q=85"
+            alt="Hochzeitsdekoration mit Blumen">
+          <h3 data-de="Blumenarrangements"
+              data-tr="Çiçek Aranjmanları"
+              data-ru="Цветочные композиции">
+            Blumenarrangements
+          </h3>
+          <p data-de="Besondere Blumendekorationen, die Ihrem Fest eine persönliche Note geben."
+             data-tr="Kutlamanıza kişisel bir dokunuş katan özel çiçek süslemeleri."
+             data-ru="Особенные цветочные украшения, придающие празднику индивидуальность.">
+            Besondere Blumendekorationen, die Ihrem Fest eine persönliche Note geben.
+          </p>
+        </article>
+
+        <article class="wedding-service">
+          <img
+            src="https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=900&q=85"
+            alt="Dekorative Hochzeitsdetails">
+          <h3 data-de="Liebevolle Details"
+              data-tr="Özel Detaylar"
+              data-ru="Особенные детали">
+            Liebevolle Details
+          </h3>
+          <p data-de="Kleine dekorative Akzente, die das Gesamtbild Ihrer Hochzeit abrunden."
+             data-tr="Düğününüzün genel görünümünü tamamlayan küçük dekoratif dokunuşlar."
+             data-ru="Небольшие декоративные акценты, завершающие общий образ вашей свадьбы.">
+            Kleine dekorative Akzente, die das Gesamtbild Ihrer Hochzeit abrunden.
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- GALERIE -->
+
+    <section class="wedding-gallery">
+
+      <div class="wedding-gallery-heading">
+        <div class="wedding-kicker"
+          data-de="Inspiration & Ideen"
+          data-tr="İlham ve Fikirler"
+          data-ru="Вдохновение и идеи">
+          Inspiration & Ideen
+        </div>
+
+        <h2 data-de="Kleine Details. <em>Große Gefühle.</em>"
+            data-tr="Küçük detaylar. <em>Büyük duygular.</em>"
+            data-ru="Маленькие детали. <em>Большие чувства.</em>">
+          Kleine Details. <em>Große Gefühle.</em>
+        </h2>
+      </div>
+
+      <div class="wedding-gallery-grid">
+
+        <img
+          src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1100&q=85"
+          alt="Romantische Hochzeitsdekoration">
+
+        <img
+          src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=85"
+          alt="Elegante Tischdekoration">
+
+        <img
+          src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=900&q=85"
+          alt="Festliche Hochzeitsfeier">
+
+        <img
+          src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=900&q=85"
+          alt="Blumenschmuck für die Hochzeit">
+
+        <img
+          src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=85"
+          alt="Romantische Hochzeitsgestaltung">
+
+      </div>
+
+    </section>
+
+    <!-- PERSÖNLICHE GESTALTUNG -->
+
+    <section class="wedding-personal">
+
+      <img
+        src="https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=1100&q=85"
+        alt="Liebevolle Hochzeitsdekoration">
+
+      <div>
+
+        <div class="wedding-kicker"
+          data-de="Individuell für Sie"
+          data-tr="Size özel"
+          data-ru="Индивидуально для вас">
+          Individuell für Sie
+        </div>
+
+        <h2 data-de="Ihre Wünsche.<br><em>Unsere Gestaltung.</em>"
+            data-tr="Sizin istekleriniz.<br><em>Bizim tasarımımız.</em>"
+            data-ru="Ваши пожелания.<br><em>Наше оформление.</em>">
+          Ihre Wünsche.<br><em>Unsere Gestaltung.</em>
+        </h2>
+
+        <p data-de="Ob romantisch, modern, klassisch oder elegant – wir möchten Ihre Vorstellungen kennenlernen und gemeinsam mit Ihnen eine passende Dekoration gestalten. Erzählen Sie uns von Ihren Ideen und Wünschen."
+           data-tr="İster romantik, ister modern, klasik veya zarif olsun – fikirlerinizi öğrenmek ve sizinle birlikte hayallerinize uygun bir dekorasyon hazırlamak istiyoruz. Bize düşüncelerinizi ve isteklerinizi anlatın."
+           data-ru="Романтический, современный, классический или элегантный стиль — мы хотим узнать ваши пожелания и вместе создать подходящее оформление. Расскажите нам о своих идеях и мечтах.">
+          Ob romantisch, modern, klassisch oder elegant – wir möchten Ihre
+          Vorstellungen kennenlernen und gemeinsam mit Ihnen eine passende
+          Dekoration gestalten. Erzählen Sie uns von Ihren Ideen und Wünschen.
+        </p>
+
+        <a href="index.html#kontakt" class="wedding-button"
+          data-de="Persönlich anfragen"
+          data-tr="Bizimle iletişime geçin"
+          data-ru="Связаться с нами">
+          Persönlich anfragen
+        </a>
+
+      </div>
+    </section>
+
+    <!-- KONTAKT -->
+
+    <section class="wedding-contact">
+
+      <div class="wedding-kicker"
+        data-de="Wir freuen uns auf Ihre Ideen"
+        data-tr="Fikirlerinizi bekliyoruz"
+        data-ru="Будем рады вашим идеям">
+        Wir freuen uns auf Ihre Ideen
+      </div>
+
+      <h2 data-de="Lassen Sie uns Ihren<br><em>Traumtag verschönern.</em>"
+          data-tr="Birlikte <em>özel gününüzü</em> güzelleştirelim."
+          data-ru="Давайте украсим ваш<br><em>особенный день.</em>">
+        Lassen Sie uns Ihren<br><em>Traumtag verschönern.</em>
+      </h2>
+
+      <p data-de="Sie planen eine Hochzeit und wünschen sich eine besondere Dekoration? Wir freuen uns darauf, Sie kennenzulernen und Ihre Wünsche zu besprechen."
+         data-tr="Bir düğün planlıyor ve özel bir dekorasyon mu istiyorsunuz? Sizinle tanışmayı ve isteklerinizi konuşmayı sabırsızlıkla bekliyoruz."
+         data-ru="Планируете свадьбу и мечтаете об особенном оформлении? Мы будем рады познакомиться с вами и обсудить ваши пожелания.">
+        Sie planen eine Hochzeit und wünschen sich eine besondere Dekoration?
+        Wir freuen uns darauf, Sie kennenzulernen und Ihre Wünsche zu besprechen.
+      </p>
+
+      <a href="index.html#kontakt" class="wedding-button"
+        data-de="Kontakt aufnehmen"
+        data-tr="İletişime geçin"
+        data-ru="Связаться с нами">
+        Kontakt aufnehmen
+      </a>
+
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <a class="footer-brand" href="index.html#top">
+      BLUMENWELT <span>✿</span>
+    </a>
+
+    <p>Geschenke ♥ Blumen ♥ Freude</p>
+    <p class="footer-address">Dahlstraße 102 · 47169 Duisburg</p>
+
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> BLUMENWELT. Alle Rechte vorbehalten.</span>
+      <span>Mit Liebe gestaltet.</span>
+    </div>
+
+    <p class="legal-hint">
+      Hinweis: Impressum und Datenschutzerklärung müssen vor Veröffentlichung ergänzt werden.
+    </p>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" aria-label="Nach oben">↑</button>
+
+  <script src="script.js"></script>
+  <script src="warenkorb.js"></script>
+  <script src="produkte.js"></script>
+
+
+  <script>
+    // Seitentitel für Deutsch, Türkisch und Russisch
+    const weddingTitles = {
+      de: "Hochzeitsdekoration | BLUMENWELT Duisburg",
+      tr: "Düğün Dekorasyonu | BLUMENWELT Duisburg",
+      ru: "Свадебный декор | BLUMENWELT Duisburg"
+    };
+
+    function updateWeddingTitle() {
+      document.title =
+        weddingTitles[document.documentElement.lang] || weddingTitles.de;
+    }
+
+    updateWeddingTitle();
+
+    const weddingTitleObserver = new MutationObserver(updateWeddingTitle);
+
+    weddingTitleObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["lang"]
+    });
+  </script>
+
+</body>
+</html>
