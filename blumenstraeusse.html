@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -6,72 +7,223 @@
   <meta name="theme-color" content="#092d24">
   <meta name="description" content="Entdecken Sie unsere Blumensträuße bei BLUMENWELT in Duisburg-Marxloh.">
   <title>Blumensträuße | BLUMENWELT Duisburg</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
-<body id="top" data-title-de="Blumensträuße | BLUMENWELT Duisburg" data-title-tr="Çiçek Buketleri | BLUMENWELT Duisburg">
-  <div class="topline" data-de="BLUMENWELT · GESCHENKE ♥ BLUMEN ♥ FREUDE" data-tr="BLUMENWELT · HEDİYELER ♥ ÇİÇEKLER ♥ MUTLULUK">BLUMENWELT · GESCHENKE ♥ BLUMEN ♥ FREUDE</div>
+
+<body
+  id="top"
+  data-title-de="Blumensträuße | BLUMENWELT Duisburg"
+  data-title-tr="Çiçek Buketleri | BLUMENWELT Duisburg"
+  data-title-ru="Цветочные букеты | BLUMENWELT Duisburg">
+
+  <div
+    class="topline"
+    data-de="BLUMENWELT · GESCHENKE ♥ BLUMEN ♥ FREUDE"
+    data-tr="BLUMENWELT · HEDİYELER ♥ ÇİÇEKLER ♥ MUTLULUK"
+    data-ru="BLUMENWELT · ПОДАРКИ ♥ ЦВЕТЫ ♥ РАДОСТЬ">
+    BLUMENWELT · GESCHENKE ♥ BLUMEN ♥ FREUDE
+  </div>
+
   <header class="site-header" id="start">
     <a class="brand" href="index.html#top" aria-label="Blumenwelt Startseite">
-      <span class="brand-mark">✿</span><span class="brand-name">BLUMENWELT</span>
-      <span class="brand-sub" data-de="Geschenke ♥ Blumen ♥ Freude" data-tr="Hediyeler ♥ Çiçekler ♥ Mutluluk">Geschenke ♥ Blumen ♥ Freude</span>
+      <span class="brand-mark">✿</span>
+      <span class="brand-name">BLUMENWELT</span>
+      <span
+        class="brand-sub"
+        data-de="Geschenke ♥ Blumen ♥ Freude"
+        data-tr="Hediyeler ♥ Çiçekler ♥ Mutluluk"
+        data-ru="Подарки ♥ Цветы ♥ Радость">
+        Geschenke ♥ Blumen ♥ Freude
+      </span>
     </a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Menü öffnen" aria-expanded="false"><span></span><span></span><span></span></button>
+
+    <a href="warenkorb.html" class="nav-cart-mobile" aria-label="Warenkorb öffnen">
+        <span class="cart-icon">🛒</span>
+        <span class="cart-count" id="warenkorbAnzahlMobile">0</span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Menü öffnen" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
     <nav class="main-nav" id="mainNav">
-      <a href="index.html#top" data-de="Startseite" data-tr="Ana Sayfa">Startseite</a>
-      <a href="index.html#sortiment" data-de="Unser Sortiment" data-tr="Ürünlerimiz">Unser Sortiment</a>
-      <a href="index.html#anlaesse" data-de="Für jeden Anlass" data-tr="Her Duruma Uygun">Für jeden Anlass</a>
-      <a href="index.html#ueber-uns" data-de="Über uns" data-tr="Hakkımızda">Über uns</a>
-      <a class="nav-contact" href="index.html#kontakt" data-de="Kontakt" data-tr="İletişim">Kontakt</a>
-      <button class="language-toggle" id="languageToggle" type="button">🇹🇷 Türkçe</button>
+      <a href="index.html#top"
+         data-de="Startseite"
+         data-tr="Ana Sayfa"
+         data-ru="Главная">Startseite</a>
+
+      <a href="index.html#sortiment"
+         data-de="Unser Sortiment"
+         data-tr="Ürünlerimiz"
+         data-ru="Наш ассортимент">Unser Sortiment</a>
+
+      <a href="index.html#anlaesse"
+         data-de="Für jeden Anlass"
+         data-tr="Her Duruma Uygun"
+         data-ru="Для любого случая">Für jeden Anlass</a>
+
+      <a href="hochzeiten.html"
+          data-de="Hochzeiten"
+          data-tr="Düğünler"
+          data-ru="Свадьбы">Hochzeiten</a>
+         
+
+      <a href="index.html#ueber-uns"
+         data-de="Über uns"
+         data-tr="Hakkımızда"
+         data-ru="О нас">Über uns</a>
+
+      <a class="nav-contact"
+         href="index.html#kontakt"
+         data-de="Kontakt"
+         data-tr="İletişim"
+         data-ru="Контакты">Kontakt</a>
+
+         <a href="warenkorb.html" class="nav-cart" aria-label="Warenkorb öffnen">
+            <span class="cart-icon">🛒</span>
+            <span class="cart-count" id="warenkorbAnzahl">0</span>
+        </a>
+
+      <select class="language-toggle" id="languageToggle" aria-label="Sprache auswählen">
+        <option value="de">🇩🇪 Deutsch</option>
+        <option value="tr">🇹🇷 Türkçe</option>
+        <option value="ru">🇷🇺 Русский</option>
+      </select>
+
     </nav>
   </header>
 
   <main>
     <section class="section" style="max-width:1400px;margin:auto;">
+
       <div class="section-heading">
         <div>
-          <div class="section-kicker" data-de="Blumige Grüße" data-tr="Çiçeklerle Sevgi">Blumige Grüße</div>
-          <h2 style="font:600 clamp(30px,4vw,45px)/1.2 var(--serif);margin:15px 0;color:var(--green);" data-de="Unsere Blumensträuße" data-tr="Çiçek Buketlerimiz">Unsere Blumensträuße</h2>
+          <div
+            class="section-kicker"
+            data-de="Blumige Grüße"
+            data-tr="Çiçeklerle Sevgi"
+            data-ru="Цветочные приветствия">
+            Blumige Grüße
+          </div>
+
+          <h2
+            style="font:600 clamp(30px,4vw,45px)/1.2 var(--serif);margin:15px 0;color:var(--green);"
+            data-de="Unsere Blumensträuße"
+            data-tr="Çiçek Buketlerimiz"
+            data-ru="Наши цветочные букеты">
+            Unsere Blumensträuße
+          </h2>
         </div>
-        <a class="text-link" href="index.html#sortiment" data-de="← Zurück zum Sortiment" data-tr="← Ürünlerimize dön">← Zurück zum Sortiment</a>
-      </div>
-      <p class="welcome-copy" style="margin:0 0 35px;" data-de="Ob farbenfroh, romantisch oder elegant – entdecken Sie unsere Auswahl an liebevoll zusammengestellten Blumensträußen." data-tr="Rengârenk, romantik ya da zarif – sevgiyle hazırlanan çiçek buketlerimizi keşfedin.">Ob farbenfroh, romantisch oder elegant – entdecken Sie unsere Auswahl an liebevoll zusammengestellten Blumensträußen.</p>
-      <div
-          class="catalog-grid"
-          id="produktGrid"
-          data-kategorie="Blumensträuße">
+
+        <a
+          class="text-link"
+          href="index.html#sortiment"
+          data-de="← Zurück zum Sortiment"
+          data-tr="← Ürünlerimize dön"
+          data-ru="← Вернуться к ассортименту">
+          ← Zurück zum Sortiment
+        </a>
       </div>
 
       <p
-          class="catalog-note"
-          id="produktStatus"
-          data-de="Produkte werden geladen..."
-          data-tr="Ürünler yükleniyor...">
-          Produkte werden geladen...
-      </p>  
+        class="welcome-copy"
+        style="margin:0 0 35px;"
+        data-de="Ob farbenfroh, romantisch oder elegant – entdecken Sie unsere Auswahl an liebevoll zusammengestellten Blumensträußen."
+        data-tr="Rengârenk, romantik ya da zarif – sevgiyle hazırlanan çiçek buketlerimizi keşfedin."
+        data-ru="Будь то яркие, романтичные или элегантные букеты – откройте для себя нашу коллекцию цветов, составленных с любовью.">
+        Ob farbenfroh, romantisch oder elegant – entdecken Sie unsere Auswahl an liebevoll zusammengestellten Blumensträußen.
+      </p>
+
+      <div
+        class="catalog-grid"
+        id="produktGrid"
+        data-kategorie="Blumensträuße">
+      </div>
+
+      <p
+        class="catalog-note"
+        id="produktStatus"
+        data-de="Produkte werden geladen..."
+        data-tr="Ürünler yükleniyor..."
+        data-ru="Загрузка товаров...">
+        Produkte werden geladen...
+      </p>
+
     </section>
   </main>
 
   <footer class="footer">
-    <a class="footer-brand" href="index.html#top">BLUMENWELT <span>✿</span></a>
-    <p data-de="Geschenke ♥ Blumen ♥ Freude" data-tr="Hediyeler ♥ Çiçekler ♥ Mutluluk">Geschenke ♥ Blumen ♥ Freude</p>
+    <a class="footer-brand" href="index.html#top">
+      BLUMENWELT <span>✿</span>
+    </a>
+
+    <p
+      data-de="Geschenke ♥ Blumen ♥ Freude"
+      data-tr="Hediyeler ♥ Çiçekler ♥ Mutluluk"
+      data-ru="Подарки ♥ Цветы ♥ Радость">
+      Geschenke ♥ Blumen ♥ Freude
+    </p>
+
     <p class="footer-address">Dahlstraße 102 · 47169 Duisburg</p>
-    <div class="footer-bottom"><span>© <span id="year"></span> BLUMENWELT. Alle Rechte vorbehalten.</span><span data-de="Mit Liebe gestaltet." data-tr="Sevgiyle tasarlandı.">Mit Liebe gestaltet.</span></div>
-    <p class="legal-hint" data-de="Hinweis: Impressum und Datenschutzerklärung müssen vor Veröffentlichung ergänzt werden." data-tr="Bilgi: Yasal bildirim ve gizlilik politikası yayınlanmadan önce eklenmelidir.">Hinweis: Impressum und Datenschutzerklärung müssen vor Veröffentlichung ergänzt werden.</p>
+
+    <div class="footer-bottom">
+      <span>
+        © <span id="year"></span> BLUMENWELT.
+        <span
+          data-de="Alle Rechte vorbehalten."
+          data-tr="Tüm hakları saklıdır."
+          data-ru="Все права защищены.">
+          Alle Rechte vorbehalten.
+        </span>
+      </span>
+
+      <span
+        data-de="Mit Liebe gestaltet."
+        data-tr="Sevgiyle tasarlandı."
+        data-ru="Создано с любовью.">
+        Mit Liebe gestaltet.
+      </span>
+    </div>
+
+    <p
+      class="legal-hint"
+      data-de="Hinweis: Impressum und Datenschutzerklärung müssen vor Veröffentlichung ergänzt werden."
+      data-tr="Bilgi: Yasal bildirim ve gizlilik politikası yayınlanmadan önce eklenmelidir."
+      data-ru="Примечание: Перед публикацией необходимо добавить выходные данные сайта и политику конфиденциальности.">
+      Hinweis: Impressum und Datenschutzerklärung müssen vor Veröffentlichung ergänzt werden.
+    </p>
   </footer>
+
   <button class="back-to-top" id="backToTop" aria-label="Nach oben">↑</button>
+
   <script src="script.js"></script>
+  <script src="warenkorb.js"></script>
   <script src="produkte.js"></script>
+
   <script>
     // Seitentitel passend zur gewählten Sprache setzen
     const titleObserver = new MutationObserver(() => {
-      document.title = document.documentElement.lang === "tr" ? document.body.dataset.titleTr : document.body.dataset.titleDe;
+      const language = document.documentElement.lang;
+      document.title =
+        document.body.getAttribute(`data-title-${language}`) ||
+        document.body.dataset.titleDe;
     });
-    titleObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
-    document.title = document.documentElement.lang === "tr" ? document.body.dataset.titleTr : document.body.dataset.titleDe;
+
+    titleObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["lang"]
+    });
+
+    const currentLanguage = document.documentElement.lang;
+    document.title =
+      document.body.getAttribute(`data-title-${currentLanguage}`) ||
+      document.body.dataset.titleDe;
   </script>
+
 </body>
 </html>
+```

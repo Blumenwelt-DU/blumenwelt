@@ -38,9 +38,15 @@ async function ladeProdukte() {
             const bild = document.createElement("img");
             
             if (produkt.bild_url) {
-                bild.src = produkt.bild_url.startsWith("http")
-                    ? produkt.bild_url
-                    : `https://casalivr.uber.space${produkt.bild_url}`;
+                const bildPfad = produkt.bild_url;
+
+                if (bildPfad.startsWith("http")) {
+                    bild.src = bildPfad;
+                } else if (bildPfad.startsWith("/blumenwelt-api/")) {
+                    bild.src = `${new URL(API_URL).origin}${bildPfad}`;
+                } else {
+                    bild.src = `${API_URL}${bildPfad.startsWith("/") ? "" : "/"}${bildPfad}`;
+                }
             } else {
                 bild.src = "";
             }
@@ -70,7 +76,25 @@ async function ladeProdukte() {
                 }
             );
 
-            info.append(titel, beschreibung, preis);
+            // Lagerbestand prüfen
+            const warenkorbButton = document.createElement("button");
+            warenkorbButton.className = "add-to-cart";
+
+            if (produkt.lagerbestand > 0) {
+                warenkorbButton.textContent = "In den Warenkorb";
+                warenkorbButton.type = "button";
+
+                warenkorbButton.addEventListener("click", () => {
+                    produktHinzufuegen(produkt);
+                });
+
+            } else {
+                warenkorbButton.textContent = "Ausverkauft";
+                warenkorbButton.disabled = true;
+                warenkorbButton.classList.add("ausverkauft");
+            }
+
+            info.append(titel, beschreibung, preis, warenkorbButton);
             artikel.append(bild, info);
             grid.appendChild(artikel);
         });

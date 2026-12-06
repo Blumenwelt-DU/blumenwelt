@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#092d24">
+    <meta name="description" content="Bestellung bei BLUMENWELT Duisburg abschließen.">
+    <title>Kasse | BLUMENWELT Duisburg</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body id="top">
+
+    <div class="topline">
+        BLUMENWELT · GESCHENKE ♥ BLUMEN ♥ FREUDE
+    </div>
+
+    <header class="site-header" id="start">
+        <a class="brand" href="index.html#top">
+            <span class="brand-mark">✿</span>
+            <span class="brand-name">BLUMENWELT</span>
+            <span class="brand-sub">Geschenke ♥ Blumen ♥ Freude</span>
+        </a>
+
+        <a class="text-link" href="warenkorb.html">
+            ← Zurück zum Warenkorb
+        </a>
+    </header>
+
+    <main>
+        <section class="section checkout-section">
+
+            <div class="section-heading">
+                <div>
+                    <div class="section-kicker">Fast geschafft</div>
+                    <h2 class="checkout-title">Ihre Bestellung</h2>
+                    <p>Bitte geben Sie Ihre Liefer- und Kontaktdaten ein.</p>
+                </div>
+            </div>
+
+            <div class="checkout-layout">
+
+                <form id="checkoutForm" class="checkout-form">
+
+                    <h3>Ihre Kontaktdaten</h3>
+
+                    <div class="checkout-field">
+                        <label for="kundenname">Vor- und Nachname *</label>
+                        <input type="text" id="kundenname" name="kundenname"
+                            autocomplete="name"
+                            placeholder="Max Mustermann"
+                            required>
+                    </div>
+
+
+
+                    <div class="checkout-field">
+                        <label for="email">E-Mail-Adresse *</label>
+                        <input type="email" id="email" name="email"
+                            autocomplete="email"
+                            placeholder="name@beispiel.de"
+                            pattern="[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}"
+                            title="Bitte geben Sie eine gültige E-Mail-Adresse ein."
+                            required>
+                    </div>
+
+                    <div class="checkout-field">
+                        <label for="telefon">Telefonnummer *</label>
+                        <input type="tel" id="telefon" name="telefon"
+                            autocomplete="tel"
+                            placeholder="+49 176 12345678"
+                            required>
+                    </div>
+
+                    <h3>Lieferadresse</h3>
+
+                    <div class="checkout-field">
+                        <label for="strasse">Straße und Hausnummer *</label>
+                        <input type="text" id="strasse" name="strasse"
+                            autocomplete="street-address" required>
+                    </div>
+
+                    <div class="checkout-row">
+                        <div class="checkout-field">
+                            <label for="plz">Postleitzahl *</label>
+                            <input type="text" id="plz" name="plz"
+                                autocomplete="postal-code"
+                                inputmode="numeric"
+                                placeholder="47169"
+                                pattern="[0-9]{5}"
+                                maxlength="5"
+                                title="Die Postleitzahl muss aus genau 5 Ziffern bestehen."
+                                required>
+                        </div>
+
+                        <div class="checkout-field">
+                            <label for="stadt">Ort *</label>
+                            <input type="text" id="stadt" name="stadt"
+                                autocomplete="address-level2" required>
+                        </div>
+                    </div>
+
+
+
+                    <div class="checkout-field">
+                        <label for="lieferhinweis">Lieferhinweis (optional)</label>
+                        <textarea id="lieferhinweis" name="lieferhinweis"
+                                  rows="3"
+                                  placeholder="Zum Beispiel: Bitte bei Familie Müller klingeln."></textarea>
+                    </div>
+
+                    <h3>Zahlungsart</h3>
+
+                    <div class="checkout-payment">
+                        <label>
+                            <input type="radio" name="zahlung" value="paypal" checked>
+                            <span>
+                                <strong>PayPal</strong>
+                                <small>Sichere Online-Zahlung</small>
+                            </span>
+                        </label>
+                    </div>
+
+                    <p class="checkout-required">* Pflichtfelder</p>
+
+                    <p class="checkout-notice">
+                        Ihre Bestellung wird erst nach erfolgreicher Zahlung
+                        über PayPal verbindlich abgeschlossen.
+                    </p>
+
+                    <button type="submit" class="checkout-submit" id="checkoutSubmit">
+                        Weiter zu PayPal →
+                    </button>
+
+                    <!-- PayPal wird im nächsten Schritt angebunden -->
+
+                </form>
+
+                <aside class="checkout-summary">
+                    <h3>Ihre Bestellung</h3>
+
+                    <div id="checkoutWarenkorb">
+                        Ihr Warenkorb wird geladen...
+                    </div>
+
+                    <div id="checkoutGesamt"></div>
+                </aside>
+
+            </div>
+
+        </section>
+    </main>
+
+    <footer class="footer">
+        <a class="footer-brand" href="index.html#top">
+            BLUMENWELT <span>✿</span>
+        </a>
+
+        <p>Geschenke ♥ Blumen ♥ Freude</p>
+        <p class="footer-address">Dahlstraße 102 · 47169 Duisburg</p>
+
+        <div class="footer-bottom">
+            <span>© <span id="year"></span> BLUMENWELT. Alle Rechte vorbehalten.</span>
+            <span>Mit Liebe gestaltet.</span>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop" aria-label="Nach oben">↑</button>
+
+    <script src="script.js"></script>
+    <script src="warenkorb.js"></script>
+    <script src="checkout.js"></script>
+
+</body>
+</html>

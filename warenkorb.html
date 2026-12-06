@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#092d24">
+    <meta name="description" content="Ihr Warenkorb bei BLUMENWELT Duisburg.">
+    <title>Warenkorb | BLUMENWELT Duisburg</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body id="top">
+
+    <div class="topline">
+        BLUMENWELT · GESCHENKE ♥ BLUMEN ♥ FREUDE
+    </div>
+
+    <header class="site-header" id="start">
+
+        <a class="brand" href="index.html#top">
+            <span class="brand-mark">✿</span>
+            <span class="brand-name">BLUMENWELT</span>
+            <span class="brand-sub">Geschenke ♥ Blumen ♥ Freude</span>
+        </a>
+
+        <a class="text-link" href="index.html#sortiment">
+            ← Weiter einkaufen
+        </a>
+
+    </header>
+
+    <main>
+        <section class="section" style="max-width:1100px;margin:auto;">
+
+            <div class="section-heading">
+                <div>
+                    <div class="section-kicker">Ihre Auswahl</div>
+                    <h2 style="font:600 clamp(30px,4vw,45px)/1.2 var(--serif);margin:15px 0;color:var(--green);">
+                        Ihr Warenkorb
+                    </h2>
+                </div>
+            </div>
+
+            <div id="warenkorbInhalt">
+                <p>Ihr Warenkorb wird geladen...</p>
+            </div>
+
+            <div id="warenkorbSumme"></div>
+
+            <div class="warenkorb-checkout">
+                <a href="checkout.html" class="btn-primary">
+                    Zur Kasse →
+                </a>
+            </div>
+
+            <div style="margin-top:30px;">
+                <a class="text-link" href="index.html#sortiment">
+                    ← Weiter einkaufen
+                </a>
+            </div>
+
+        </section>
+    </main>
+
+    <footer class="footer">
+        <a class="footer-brand" href="index.html#top">
+            BLUMENWELT <span>✿</span>
+        </a>
+
+        <p>Geschenke ♥ Blumen ♥ Freude</p>
+        <p class="footer-address">Dahlstraße 102 · 47169 Duisburg</p>
+
+        <div class="footer-bottom">
+            <span>© <span id="year"></span> BLUMENWELT. Alle Rechte vorbehalten.</span>
+            <span>Mit Liebe gestaltet.</span>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop" aria-label="Nach oben">↑</button>
+
+    <script src="script.js"></script>
+    <script src="warenkorb.js"></script>
+
+</body>
+</html>

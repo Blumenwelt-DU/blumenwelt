@@ -21,6 +21,13 @@
       <span class="brand-sub">Geschenke <b>♥</b> Blumen <b>♥</b> Freude</span>
     </a>
 
+    <!-- MOBILER WARENKORB -->
+    <a href="warenkorb.html" class="nav-cart-mobile" aria-label="Warenkorb öffnen">
+        <span class="cart-icon">🛒</span>
+        <span class="cart-count" id="warenkorbAnzahlMobile">0</span>
+    </a>
+
+    <!-- HAMBURGER-MENÜ -->
     <button class="menu-toggle" id="menuToggle" aria-label="Menü öffnen" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
@@ -29,11 +36,25 @@
       <a href="#top">Startseite</a>
       <a href="#sortiment">Unser Sortiment</a>
       <a href="#anlaesse">Für jeden Anlass</a>
+      <a href="hochzeiten.html"
+          data-de="Hochzeiten"
+          data-tr="Düğünler"
+          data-ru="Свадьбы">Hochzeiten
+      </a>
       <a href="#ueber-uns">Über uns</a>
       <a class="nav-contact" href="#kontakt">Kontakt</a>
-      <button class="language-toggle" id="languageToggle" type="button">
-        🇹🇷 Türkçe
-      </button>
+
+      <a href="warenkorb.html" class="nav-cart" aria-label="Warenkorb öffnen">
+        <span class="cart-icon">🛒</span>
+        <span class="cart-count" id="warenkorbAnzahl">0</span>
+     </a>
+      
+      <select class="language-toggle" id="languageToggle" aria-label="Sprache auswählen">
+        <option value="de">🇩🇪 Deutsch</option>
+        <option value="tr">🇹🇷 Türkçe</option>
+        <option value="ru">🇷🇺 Русский</option>
+      </select>
+
     </nav>
   </header>
 
@@ -108,9 +129,6 @@
     Unser Angebot kann je nach Saison und Verfügbarkeit variieren.
   </p>
 
-
-  
-
 </section>
 
 
@@ -166,5 +184,6 @@
 
   <button class="back-to-top" id="backToTop" aria-label="Nach oben">↑</button>
   <script src="script.js"></script>
+  <script src="warenkorb.js"></script>
 </body>
 </html>

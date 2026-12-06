@@ -5,282 +5,324 @@ const backToTop = document.getElementById("backToTop");
 const languageToggle = document.getElementById("languageToggle");
 
 // ========================================
-// SPRACHEN: DEUTSCH UND TÜRKISCH
+// SPRACHEN: DEUTSCH, TÜRKISCH UND RUSSISCH
 // ========================================
 
 const translations = {
-  de: {
-    
-    ".brand-sub": "Geschenke ♥ Blumen ♥ Freude",
-    ".main-nav a[href='#top']": "Startseite",
-    ".main-nav a[href='#sortiment']": "Unser Sortiment",
-    ".main-nav a[href='#anlaesse']": "Für jeden Anlass",
-    ".main-nav a[href='#ueber-uns']": "Über uns",
-    ".main-nav a[href='#kontakt']": "Kontakt",
+    de: {
+        ".brand-sub": "Geschenke ♥ Blumen ♥ Freude",
+        ".main-nav a[href='#top']": "Startseite",
+        ".main-nav a[href='#sortiment']": "Unser Sortiment",
+        ".main-nav a[href='#anlaesse']": "Für jeden Anlass",
+        ".main-nav a[href='#ueber-uns']": "Über uns",
+        ".main-nav a[href='#kontakt']": "Kontakt",
 
-    ".hero-content .eyebrow": "Ein bisschen Freude für jeden Tag",
-    ".hero-content h1": "Blumen sagen<br><em>mehr als Worte.</em>",
-    ".hero-content p": "Entdecken Sie die Welt der Blumen und liebevollen Geschenkideen.",
-    ".hero-content .button": "Unser Sortiment entdecken <span>→</span>",
+        ".hero-content .eyebrow": "Ein bisschen Freude für jeden Tag",
+        ".hero-content h1": "Blumen sagen<br><em>mehr als Worte.</em>",
+        ".hero-content p": "Entdecken Sie die Welt der Blumen und liebevollen Geschenkideen.",
+        ".hero-content .button": "Unser Sortiment entdecken <span>→</span>",
 
-    ".welcome .section-kicker": "Schön, dass Sie da sind",
-    ".welcome h2": "Willkommen in der <span>BLUMENWELT</span>",
-    ".welcome-copy": "Ob als kleine Aufmerksamkeit, liebevolles Geschenk oder blumige Überraschung – Blumen bringen Freude in unser Leben. Schauen Sie bei uns vorbei und lassen Sie sich inspirieren.",
+        ".welcome .section-kicker": "Schön, dass Sie da sind",
+        ".welcome h2": "Willkommen in der <span>BLUMENWELT</span>",
+        ".welcome-copy": "Ob als kleine Aufmerksamkeit, liebevolles Geschenk oder blumige Überraschung – Blumen bringen Freude in unser Leben. Schauen Sie bei uns vorbei und lassen Sie sich inspirieren.",
 
-    ".products .section-kicker": "Mit Liebe ausgewählt",
-    ".products h2": "Unser <span>Sortiment</span>",
-    ".product-card:nth-child(1) h3": "Blumensträuße",
-    ".product-card:nth-child(1) p": "Blumige Freude für jeden Tag.",
-    ".product-card:nth-child(2) h3": "Blumen & Pflanzen",
-    ".product-card:nth-child(2) p": "Frische Farben für Ihr Zuhause.",
-    ".product-card:nth-child(3) h3": "Geschenkideen",
-    ".product-card:nth-child(3) p": "Kleine Aufmerksamkeiten mit Herz.",
-    ".small-note": "Unser Angebot kann je nach Saison und Verfügbarkeit variieren.",
+        ".products .section-kicker": "Mit Liebe ausgewählt",
+        ".products h2": "Unser <span>Sortiment</span>",
+        ".product-card:nth-child(1) h3": "Blumensträuße",
+        ".product-card:nth-child(1) p": "Blumige Freude für jeden Tag.",
+        ".product-card:nth-child(2) h3": "Blumen & Pflanzen",
+        ".product-card:nth-child(2) p": "Frische Farben für Ihr Zuhause.",
+        ".product-card:nth-child(3) h3": "Geschenkideen",
+        ".product-card:nth-child(3) p": "Kleine Aufmerksamkeiten mit Herz.",
+        ".small-note": "Unser Angebot kann je nach Saison und Verfügbarkeit variieren.",
 
-    ".occasion .section-kicker": "Blumen, die Gefühle zeigen",
-    ".occasion h2": "Für jeden Anlass<br><em>das Richtige.</em>",
-    ".occasion-text p": "Ein Geburtstag, ein Dankeschön oder einfach ein lieber Gruß: Mit Blumen verschenken Sie Freude und sagen oft mehr als tausend Worte.",
-    ".occasion .text-link": "Besuchen Sie uns <span>→</span>",
+        ".occasion .section-kicker": "Blumen, die Gefühle zeigen",
+        ".occasion h2": "Für jeden Anlass<br><em>das Richtige.</em>",
+        ".occasion-text p": "Ein Geburtstag, ein Dankeschön oder einfach ein lieber Gruß: Mit Blumen verschenken Sie Freude und sagen oft mehr als tausend Worte.",
+        ".occasion .text-link": "Besuchen Sie uns <span>→</span>",
 
-    ".about .section-kicker": "Ein Ort voller Blüten",
-    ".about h2": "Blumen. Geschenke. <span>Freude.</span>",
-    ".about > p": "Wir freuen uns darauf, Sie in unserem Geschäft begrüßen zu dürfen. Kommen Sie vorbei, entdecken Sie unser Sortiment und finden Sie etwas Schönes für sich oder Ihre Liebsten.",
-    ".about-stamp": "Mit Liebe<br><b>♥</b><br>für Sie",
+        ".about .section-kicker": "Ein Ort voller Blüten",
+        ".about h2": "Blumen. Geschenke. <span>Freude.</span>",
+        ".about > p": "Wir freuen uns darauf, Sie in unserem Geschäft begrüßen zu dürfen. Kommen Sie vorbei, entdecken Sie unser Sortiment und finden Sie etwas Schönes für sich oder Ihre Liebsten.",
+        ".about-stamp": "Mit Liebe<br><b>♥</b><br>für Sie",
 
-    ".contact .section-kicker": "Wir freuen uns auf Ihren Besuch",
-    ".contact-intro h2": "Besuchen Sie<br><em>uns!</em>",
-    ".contact-intro p": "Schauen Sie in unserem Geschäft vorbei. Wir freuen uns auf Sie!",
-    ".contact-item:nth-child(1) h3": "Unsere Adresse",
-    ".contact-item:nth-child(1) p": "BLUMENWELT<br>Dahlstraße 102<br>47169 Duisburg",
-    ".contact-item:nth-child(2) h3": "Öffnungszeiten",
-    ".contact-item:nth-child(2) p": "Unsere aktuellen Öffnungszeiten<br>erfahren Sie direkt im Geschäft.",
-    ".map-button": "Route zu uns planen <span>↗</span>",
+        ".contact .section-kicker": "Wir freuen uns auf Ihren Besuch",
+        ".contact-intro h2": "Besuchen Sie<br><em>uns!</em>",
+        ".contact-intro p": "Schauen Sie in unserem Geschäft vorbei. Wir freuen uns auf Sie!",
+        ".contact-item:nth-child(1) h3": "Unsere Adresse",
+        ".contact-item:nth-child(1) p": "BLUMENWELT<br>Dahlstraße 102<br>47169 Duisburg",
+        ".contact-item:nth-child(2) h3": "Öffnungszeiten",
+        ".contact-item:nth-child(2) p": "Unsere aktuellen Öffnungszeiten<br>erfahren Sie direkt im Geschäft.",
+        ".map-button": "Route zu uns planen <span>↗</span>",
 
-    ".footer > p:nth-of-type(1)": "Geschenke ♥ Blumen ♥ Freude",
-    ".footer-bottom span:first-child": "© <span id='year'>" + new Date().getFullYear() + "</span> BLUMENWELT. Alle Rechte vorbehalten.",
-    ".footer-bottom span:last-child": "Mit Liebe gestaltet.",
-    ".legal-hint": "Hinweis: Impressum und Datenschutzerklärung müssen vor Veröffentlichung ergänzt werden."
-  },
+        ".footer > p:nth-of-type(1)": "Geschenke ♥ Blumen ♥ Freude",
+        ".footer-bottom span:first-child": "© <span id='year'>" + new Date().getFullYear() + "</span> BLUMENWELT. Alle Rechte vorbehalten.",
+        ".footer-bottom span:last-child": "Mit Liebe gestaltet.",
+        ".legal-hint": "Hinweis: Impressum und Datenschutzerklärung müssen vor Veröffentlichung ergänzt werden."
+    },
 
-  tr: {
-   
-    ".brand-sub": "Hediyeler ♥ Çiçekler ♥ Mutluluk",
-    ".main-nav a[href='#top']": "Ana Sayfa",
-    ".main-nav a[href='#sortiment']": "Ürünlerimiz",
-    ".main-nav a[href='#anlaesse']": "Her Duruma Uygun",
-    ".main-nav a[href='#ueber-uns']": "Hakkımızda",
-    ".main-nav a[href='#kontakt']": "İletişim",
+    tr: {
+        ".brand-sub": "Hediyeler ♥ Çiçekler ♥ Mutluluk",
+        ".main-nav a[href='#top']": "Ana Sayfa",
+        ".main-nav a[href='#sortiment']": "Ürünlerimiz",
+        ".main-nav a[href='#anlaesse']": "Her Duruma Uygun",
+        ".main-nav a[href='#ueber-uns']": "Hakkımızda",
+        ".main-nav a[href='#kontakt']": "İletişim",
 
-    ".hero-content .eyebrow": "Her güne biraz mutluluk",
-    ".hero-content h1": "Çiçekler<br><em>kelimelerden fazlasını anlatır.</em>",
-    ".hero-content p": "Çiçeklerin ve sevgiyle hazırlanmış hediye fikirlerinin dünyasını keşfedin.",
-    ".hero-content .button": "Ürünlerimizi keşfedin <span>→</span>",
+        ".hero-content .eyebrow": "Her güne biraz mutluluk",
+        ".hero-content h1": "Çiçekler<br><em>kelimelerden fazlasını anlatır.</em>",
+        ".hero-content p": "Çiçeklerin ve sevgiyle hazırlanmış hediye fikirlerinin dünyasını keşfedin.",
+        ".hero-content .button": "Ürünlerimizi keşfedin <span>→</span>",
 
-    ".welcome .section-kicker": "İyi ki geldiniz",
-    ".welcome h2": "<span>BLUMENWELT</span>'e hoş geldiniz",
-    ".welcome-copy": "İster küçük bir jest, ister sevgi dolu bir hediye ya da çiçeklerle güzel bir sürpriz olsun – çiçekler hayatımıza mutluluk katar. Bizi ziyaret edin ve ilham alın.",
+        ".welcome .section-kicker": "İyi ki geldiniz",
+        ".welcome h2": "<span>BLUMENWELT</span>'e hoş geldiniz",
+        ".welcome-copy": "İster küçük bir jest, ister sevgi dolu bir hediye ya da çiçeklerle güzel bir sürpriz olsun – çiçekler hayatımıza mutluluk katar. Bizi ziyaret edin ve ilham alın.",
 
-    ".products .section-kicker": "Sevgiyle seçildi",
-    ".products h2": "<span>Ürünlerimiz</span>",
-    ".product-card:nth-child(1) h3": "Çiçek Buketleri",
-    ".product-card:nth-child(1) p": "Her gün için çiçeklerle mutluluk.",
-    ".product-card:nth-child(2) h3": "Çiçekler ve Bitkiler",
-    ".product-card:nth-child(2) p": "Eviniz için taze renkler.",
-    ".product-card:nth-child(3) h3": "Hediye Fikirleri",
-    ".product-card:nth-child(3) p": "Kalpten gelen küçük sürprizler.",
-    ".small-note": "Ürünlerimiz mevsime ve stok durumuna göre değişiklik gösterebilir.",
+        ".products .section-kicker": "Sevgiyle seçildi",
+        ".products h2": "<span>Ürünlerimiz</span>",
+        ".product-card:nth-child(1) h3": "Çiçek Buketleri",
+        ".product-card:nth-child(1) p": "Her gün için çiçeklerle mutluluk.",
+        ".product-card:nth-child(2) h3": "Çiçekler ve Bitkiler",
+        ".product-card:nth-child(2) p": "Eviniz için taze renkler.",
+        ".product-card:nth-child(3) h3": "Hediye Fikirleri",
+        ".product-card:nth-child(3) p": "Kalpten gelen küçük sürprizler.",
+        ".small-note": "Ürünlerimiz mevsime ve stok durumuna göre değişiklik gösterebilir.",
 
-    ".occasion .section-kicker": "Duyguları anlatan çiçekler",
-    ".occasion h2": "Her özel gün için<br><em>doğru seçim.</em>",
-    ".occasion-text p": "Bir doğum günü, teşekkür etmek ya da sadece sevgi dolu bir selam: Çiçeklerle mutluluk hediye eder, çoğu zaman binlerce kelimeden fazlasını anlatırsınız.",
-    ".occasion .text-link": "Bizi ziyaret edin <span>→</span>",
+        ".occasion .section-kicker": "Duyguları anlatan çiçekler",
+        ".occasion h2": "Her özel gün için<br><em>doğru seçim.</em>",
+        ".occasion-text p": "Bir doğum günü, teşekkür etmek ya da sadece sevgi dolu bir selam: Çiçeklerle mutluluk hediye eder, çoğu zaman binlerce kelimeden fazlasını anlatırsınız.",
+        ".occasion .text-link": "Bizi ziyaret edin <span>→</span>",
 
-    ".about .section-kicker": "Çiçeklerle dolu bir yer",
-    ".about h2": "Çiçekler. Hediyeler. <span>Mutluluk.</span>",
-    ".about > p": "Sizi mağazamızda ağırlamaktan mutluluk duyarız. Bizi ziyaret edin, ürünlerimizi keşfedin ve kendiniz ya da sevdikleriniz için güzel bir şey bulun.",
-    ".about-stamp": "Sevgiyle<br><b>♥</b><br>sizin için",
+        ".about .section-kicker": "Çiçeklerle dolu bir yer",
+        ".about h2": "Çiçekler. Hediyeler. <span>Mutluluk.</span>",
+        ".about > p": "Sizi mağazamızda ağırlamaktan mutluluk duyarız. Bizi ziyaret edin, ürünlerimizi keşfedin ve kendiniz ya da sevdikleriniz için güzel bir şey bulun.",
+        ".about-stamp": "Sevgiyle<br><b>♥</b><br>sizin için",
 
-    ".contact .section-kicker": "Ziyaretinizi bekliyoruz",
-    ".contact-intro h2": "Bizi<br><em>ziyaret edin!</em>",
-    ".contact-intro p": "Mağazamıza uğrayın. Sizi görmekten mutluluk duyarız!",
-    ".contact-item:nth-child(1) h3": "Adresimiz",
-    ".contact-item:nth-child(1) p": "BLUMENWELT<br>Dahlstraße 102<br>47169 Duisburg",
-    ".contact-item:nth-child(2) h3": "Çalışma Saatleri",
-    ".contact-item:nth-child(2) p": "Güncel çalışma saatlerimizi<br>doğrudan mağazamızdan öğrenebilirsiniz.",
-    ".map-button": "Yol tarifi alın <span>↗</span>",
+        ".contact .section-kicker": "Ziyaretinizi bekliyoruz",
+        ".contact-intro h2": "Bizi<br><em>ziyaret edin!</em>",
+        ".contact-intro p": "Mağazamıza uğrayın. Sizi görmekten mutluluk duyarız!",
+        ".contact-item:nth-child(1) h3": "Adresimiz",
+        ".contact-item:nth-child(1) p": "BLUMENWELT<br>Dahlstraße 102<br>47169 Duisburg",
+        ".contact-item:nth-child(2) h3": "Çalışma Saatleri",
+        ".contact-item:nth-child(2) p": "Güncel çalışma saatlerimizi<br>doğrudan mağazamızdan öğrenebilirsiniz.",
+        ".map-button": "Yol tarifi alın <span>↗</span>",
 
-    ".footer > p:nth-of-type(1)": "Hediyeler ♥ Çiçekler ♥ Mutluluk",
-    ".footer-bottom span:first-child": "© <span id='year'>" + new Date().getFullYear() + "</span> BLUMENWELT. Tüm hakları saklıdır.",
-    ".footer-bottom span:last-child": "Sevgiyle tasarlandı.",
+        ".footer > p:nth-of-type(1)": "Hediyeler ♥ Çiçekler ♥ Mutluluk",
+        ".footer-bottom span:first-child": "© <span id='year'>" + new Date().getFullYear() + "</span> BLUMENWELT. Tüm hakları saklıdır.",
+        ".footer-bottom span:last-child": "Sevgiyle tasarlandı.",
         ".legal-hint": "Bilgi: Yasal bildirim ve gizlilik politikası yayınlanmadan önce eklenmelidir."
-  },
+    },
 
-  ru: {
+    ru: {
+        ".brand-sub": "Подарки ♥ Цветы ♥ Радость",
+        ".main-nav a[href='#top']": "Главная",
+        ".main-nav a[href='#sortiment']": "Наш ассортимент",
+        ".main-nav a[href='#anlaesse']": "Для любого случая",
+        ".main-nav a[href='#ueber-uns']": "О нас",
+        ".main-nav a[href='#kontakt']": "Контакты",
 
-    ".brand-sub": "Подарки ♥ Цветы ♥ Радость",
-    ".main-nav a[href='#top']": "Главная",
-    ".main-nav a[href='#sortiment']": "Наш ассортимент",
-    ".main-nav a[href='#anlaesse']": "Для любого случая",
-    ".main-nav a[href='#ueber-uns']": "О нас",
-    ".main-nav a[href='#kontakt']": "Контакты",
+        ".hero-content .eyebrow": "Немного радости на каждый день",
+        ".hero-content h1": "Цветы говорят<br><em>больше, чем слова.</em>",
+        ".hero-content p": "Откройте для себя мир цветов и душевных подарков.",
+        ".hero-content .button": "Открыть наш ассортимент <span>→</span>",
 
-    ".hero-content .eyebrow": "Немного радости на каждый день",
-    ".hero-content h1": "Цветы говорят<br><em>больше, чем слова.</em>",
-    ".hero-content p": "Откройте для себя мир цветов и душевных подарков.",
-    ".hero-content .button": "Открыть наш ассортимент <span>→</span>",
+        ".welcome .section-kicker": "Рады вас видеть",
+        ".welcome h2": "Добро пожаловать в <span>BLUMENWELT</span>",
+        ".welcome-copy": "Будь то небольшой знак внимания, душевный подарок или цветочный сюрприз — цветы приносят радость в нашу жизнь. Заходите к нам и вдохновляйтесь.",
 
-    ".welcome .section-kicker": "Рады вас видеть",
-    ".welcome h2": "Добро пожаловать в <span>BLUMENWELT</span>",
-    ".welcome-copy": "Будь то небольшой знак внимания, душевный подарок или цветочный сюрприз — цветы приносят радость в нашу жизнь. Заходите к нам и вдохновляйтесь.",
+        ".products .section-kicker": "Выбрано с любовью",
+        ".products h2": "Наш <span>ассортимент</span>",
+        ".product-card:nth-child(1) h3": "Цветочные букеты",
+        ".product-card:nth-child(1) p": "Цветочная радость на каждый день.",
+        ".product-card:nth-child(2) h3": "Цветы и растения",
+        ".product-card:nth-child(2) p": "Свежие краски для вашего дома.",
+        ".product-card:nth-child(3) h3": "Идеи для подарков",
+        ".product-card:nth-child(3) p": "Маленькие знаки внимания от всего сердца.",
+        ".small-note": "Наш ассортимент может меняться в зависимости от сезона и наличия товаров.",
 
-    ".products .section-kicker": "Выбрано с любовью",
-    ".products h2": "Наш <span>ассортимент</span>",
-    ".product-card:nth-child(1) h3": "Цветочные букеты",
-    ".product-card:nth-child(1) p": "Цветочная радость на каждый день.",
-    ".product-card:nth-child(2) h3": "Цветы и растения",
-    ".product-card:nth-child(2) p": "Свежие краски для вашего дома.",
-    ".product-card:nth-child(3) h3": "Идеи для подарков",
-    ".product-card:nth-child(3) p": "Маленькие знаки внимания от всего сердца.",
-    ".small-note": "Наш ассортимент может меняться в зависимости от сезона и наличия товаров.",
+        ".occasion .section-kicker": "Цветы, которые выражают чувства",
+        ".occasion h2": "Для каждого случая<br><em>найдётся подходящий букет.</em>",
+        ".occasion-text p": "День рождения, благодарность или просто тёплое приветствие: даря цветы, вы дарите радость и часто говорите больше, чем тысяча слов.",
+        ".occasion .text-link": "Посетите нас <span>→</span>",
 
-    ".occasion .section-kicker": "Цветы, которые выражают чувства",
-    ".occasion h2": "Для каждого случая<br><em>найдётся подходящий букет.</em>",
-    ".occasion-text p": "День рождения, благодарность или просто тёплое приветствие: даря цветы, вы дарите радость и часто говорите больше, чем тысяча слов.",
-    ".occasion .text-link": "Посетите нас <span>→</span>",
+        ".about .section-kicker": "Место, наполненное цветами",
+        ".about h2": "Цветы. Подарки. <span>Радость.</span>",
+        ".about > p": "Мы будем рады приветствовать вас в нашем магазине. Заходите, знакомьтесь с нашим ассортиментом и выбирайте что-нибудь прекрасное для себя или своих близких.",
+        ".about-stamp": "С любовью<br><b>♥</b><br>для вас",
 
-    ".about .section-kicker": "Место, наполненное цветами",
-    ".about h2": "Цветы. Подарки. <span>Радость.</span>",
-    ".about > p": "Мы будем рады приветствовать вас в нашем магазине. Заходите, знакомьтесь с нашим ассортиментом и выбирайте что-нибудь прекрасное для себя или своих близких.",
-    ".about-stamp": "С любовью<br><b>♥</b><br>для вас",
+        ".contact .section-kicker": "Будем рады вашему визиту",
+        ".contact-intro h2": "Приходите<br><em>к нам!</em>",
+        ".contact-intro p": "Загляните в наш магазин. Мы будем рады вас видеть!",
+        ".contact-item:nth-child(1) h3": "Наш адрес",
+        ".contact-item:nth-child(1) p": "BLUMENWELT<br>Dahlstraße 102<br>47169 Duisburg",
+        ".contact-item:nth-child(2) h3": "Часы работы",
+        ".contact-item:nth-child(2) p": "Актуальное время работы<br>можно узнать непосредственно в магазине.",
+        ".map-button": "Построить маршрут <span>↗</span>",
 
-    ".contact .section-kicker": "Будем рады вашему визиту",
-    ".contact-intro h2": "Приходите<br><em>к нам!</em>",
-    ".contact-intro p": "Загляните в наш магазин. Мы будем рады вас видеть!",
-    ".contact-item:nth-child(1) h3": "Наш адрес",
-    ".contact-item:nth-child(1) p": "BLUMENWELT<br>Dahlstraße 102<br>47169 Duisburg",
-    ".contact-item:nth-child(2) h3": "Часы работы",
-    ".contact-item:nth-child(2) p": "Актуальное время работы<br>можно узнать непосредственно в магазине.",
-    ".map-button": "Построить маршрут <span>↗</span>",
-
-    ".footer > p:nth-of-type(1)": "Подарки ♥ Цветы ♥ Радость",
-    ".footer-bottom span:first-child": "© <span id='year'>" + new Date().getFullYear() + "</span> BLUMENWELT. Все права защищены.",
-    ".footer-bottom span:last-child": "Создано с любовью.",
-    ".legal-hint": "Примечание: Выходные данные и политика конфиденциальности должны быть добавлены до публикации."
-  }
+        ".footer > p:nth-of-type(1)": "Подарки ♥ Цветы ♥ Радость",
+        ".footer-bottom span:first-child": "© <span id='year'>" + new Date().getFullYear() + "</span> BLUMENWELT. Все права защищены.",
+        ".footer-bottom span:last-child": "Создано с любовью.",
+        ".legal-hint": "Примечание: Выходные данные и политика конфиденциальности должны быть добавлены до публикации."
+    }
 };
+
+
+// ========================================
+// SPRACHE EINSTELLEN
+// ========================================
 
 function setLanguage(language) {
-  const texts = translations[language];
 
-  Object.entries(texts).forEach(([selector, translation]) => {
-    const element = document.querySelector(selector);
+    const texts = translations[language];
 
-    if (element) {
-      element.innerHTML = translation;
+    if (!texts) return;
+
+    // Übersetzungen anhand der CSS-Selektoren
+    Object.entries(texts).forEach(([selector, translation]) => {
+
+        const element = document.querySelector(selector);
+
+        if (element) {
+            element.innerHTML = translation;
+        }
+
+    });
+
+    // Elemente mit data-de, data-tr und data-ru übersetzen
+    document.querySelectorAll("[data-de]").forEach((element) => {
+
+        const translation = element.getAttribute(`data-${language}`);
+
+        if (translation !== null) {
+            element.innerHTML = translation;
+        }
+
+    });
+
+    // Seitensprache einstellen
+    document.documentElement.lang = language;
+
+    // Seitentitel ändern
+    document.title =
+        language === "tr"
+            ? "BLUMENWELT Duisburg – Hediyeler ♥ Çiçekler ♥ Mutluluk"
+            : language === "ru"
+                ? "BLUMENWELT Duisburg – Подарки ♥ Цветы ♥ Радость"
+                : "BLUMENWELT Duisburg – Geschenke ♥ Blumen ♥ Freude";
+
+    // Dropdown nur ansprechen, wenn es vorhanden ist
+    if (languageToggle) {
+        languageToggle.value = language;
     }
-  });
 
-
-  // Produktkatalog Deutsch / Türkisch
-  document.querySelectorAll("[data-de][data-tr][data-ru]").forEach((element) => {
-  element.textContent = element.getAttribute(`data-${language}`);
-  });
-
-
-  // Seitensprache einstellen
-  document.documentElement.lang = language;
-
-  // Seitentitel ändern
-  document.title =
-    language === "tr"
-        ? "BLUMENWELT Duisburg – Hediyeler ♥ Çiçekler ♥ Mutluluk"
-        : language === "ru"
-            ? "BLUMENWELT Duisburg – Подарки ♥ Цветы ♥ Радость"
-            : "BLUMENWELT Duisburg – Geschenke ♥ Blumen ♥ Freude";
-
-  // Sprachbutton zeigt die jeweils andere Sprache an
-  const buttonLabels = {
-    de: "🇹🇷 Türkçe",
-    tr: "🇷🇺 Русский",
-    ru: "🇩🇪 Deutsch"
-};
-
-const ariaLabels = {
-    de: "Türkçe'ye geç",
-    tr: "Переключить на русский",
-    ru: "Переключить на немецкий"
-};
-
-languageToggle.innerHTML = buttonLabels[language];
-languageToggle.setAttribute("aria-label", ariaLabels[language]);
-
-  // Sprache für den nächsten Besuch speichern
-  localStorage.setItem("blumenwelt-language", language);
+    // Sprache für den nächsten Besuch speichern
+    localStorage.setItem("blumenwelt-language", language);
 }
 
 
-// Sprachumschalter – Deutsch, Türkisch, Russisch
-languageToggle.addEventListener("click", () => {
-  const currentLanguage = document.documentElement.lang;
+// ========================================
+// SPRACHAUSWAHL
+// ========================================
 
-  const nextLanguage = {
-    de: "tr",
-    tr: "ru",
-    ru: "de"
-  };
+if (languageToggle) {
 
-  setLanguage(nextLanguage[currentLanguage] || "de");
+    languageToggle.addEventListener("change", () => {
 
-  // Mobiles Menü nach dem Sprachwechsel schließen
-  mainNav.classList.remove("open");
-  menuToggle.setAttribute("aria-expanded", "false");
-  menuToggle.setAttribute("aria-label", "Menü öffnen");
-});
+        setLanguage(languageToggle.value);
+
+        // Mobiles Menü nach dem Sprachwechsel schließen
+        if (mainNav) {
+            mainNav.classList.remove("open");
+        }
+
+        if (menuToggle) {
+            menuToggle.setAttribute("aria-expanded", "false");
+            menuToggle.setAttribute("aria-label", "Menü öffnen");
+        }
+
+    });
+
+}
 
 
+// ========================================
+// GESPEICHERTE SPRACHE WIEDERHERSTELLEN
+// ========================================
 
-
-// Gespeicherte Sprache beim Laden wiederherstellen
 const savedLanguage = localStorage.getItem("blumenwelt-language");
 
 if (["de", "tr", "ru"].includes(savedLanguage)) {
-  setLanguage(savedLanguage);
+    setLanguage(savedLanguage);
 } else {
-  setLanguage("de");
+    setLanguage("de");
 }
+
 
 // ========================================
 // MOBILES MENÜ
 // ========================================
 
-menuToggle.addEventListener("click", () => {
-  const isOpen = mainNav.classList.toggle("open");
-  menuToggle.setAttribute("aria-expanded", String(isOpen));
-  menuToggle.setAttribute("aria-label", isOpen ? "Menü schließen" : "Menü öffnen");
-});
+if (menuToggle && mainNav) {
 
-mainNav.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => {
-    mainNav.classList.remove("open");
-    menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.setAttribute("aria-label", "Menü öffnen");
-  });
-});
+    menuToggle.addEventListener("click", () => {
+
+        const isOpen = mainNav.classList.toggle("open");
+
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+
+        menuToggle.setAttribute(
+            "aria-label",
+            isOpen ? "Menü schließen" : "Menü öffnen"
+        );
+
+    });
+
+    mainNav.querySelectorAll("a").forEach((link) => {
+
+        link.addEventListener("click", () => {
+
+            mainNav.classList.remove("open");
+
+            menuToggle.setAttribute("aria-expanded", "false");
+            menuToggle.setAttribute("aria-label", "Menü öffnen");
+
+        });
+
+    });
+
+}
+
 
 // ========================================
 // NACH-OBEN-BUTTON
 // ========================================
 
-window.addEventListener("scroll", () => {
-  backToTop.classList.toggle("visible", window.scrollY > 500);
-});
+if (backToTop) {
 
-backToTop.addEventListener("click", () => {
-  window.scrollTo({ top: 0, behavior: "smooth" });
-});
+    window.addEventListener("scroll", () => {
+
+        backToTop.classList.toggle("visible", window.scrollY > 500);
+
+    });
+
+    backToTop.addEventListener("click", () => {
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    });
+
+}
+
 
 // ========================================
 // AKTUELLES JAHR
 // ========================================
 
-document.getElementById("year").textContent = new Date().getFullYear();
+const yearElement = document.getElementById("year");
+
+if (yearElement) {
+    yearElement.textContent = new Date().getFullYear();
+}
