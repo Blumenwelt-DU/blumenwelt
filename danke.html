@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Vielen Dank für Ihre Bestellung | Blumenwelt</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background: #f8f5ed;
+            color: #25372f;
+            font-family: Arial, sans-serif;
+        }
+
+        .thankyou-card {
+            width: 100%;
+            max-width: 580px;
+            padding: 48px 35px;
+            text-align: center;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 12px 40px rgba(9, 45, 36, 0.09);
+        }
+
+        .success-icon {
+            width: 76px;
+            height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            border-radius: 50%;
+            background: #e8f1eb;
+            color: #28614b;
+            font-size: 38px;
+        }
+
+        .brand {
+            margin-bottom: 28px;
+            color: #1a4d46;
+            font-family: Georgia, serif;
+            font-size: 24px;
+            letter-spacing: 2px;
+        }
+
+        h1 {
+            margin-bottom: 17px;
+            color: #174b3b;
+            font-family: Georgia, serif;
+            font-size: clamp(28px, 5vw, 36px);
+            font-weight: normal;
+        }
+
+        .intro {
+            margin-bottom: 30px;
+            color: #68746d;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        .order-details {
+            margin: 0 0 25px;
+            padding: 23px;
+            border: 1px solid #e6e9e3;
+            border-radius: 8px;
+            background: #fafbf8;
+            text-align: left;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 12px 0;
+            border-bottom: 1px solid #e6e9e3;
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            color: #68746d;
+        }
+
+        .detail-value {
+            color: #174b3b;
+            font-weight: 600;
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        .paid-status {
+            color: #28614b;
+        }
+
+        .message {
+            margin-bottom: 30px;
+            color: #68746d;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .home-button {
+            display: inline-block;
+            padding: 15px 28px;
+            border-radius: 5px;
+            background: #174b3b;
+            color: #ffffff;
+            font-size: 15px;
+            text-decoration: none;
+            transition: background 0.2s ease;
+        }
+
+        .home-button:hover {
+            background: #28614b;
+        }
+
+        .error-message {
+            display: none;
+            margin-bottom: 25px;
+            padding: 15px;
+            border-radius: 6px;
+            background: #fff3e8;
+            color: #8a4b20;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 480px) {
+            .thankyou-card {
+                padding: 36px 22px;
+            }
+
+            .order-details {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="thankyou-card">
+
+        <div class="brand">BLUMENWELT ✿</div>
+
+        <div class="success-icon">✓</div>
+
+        <h1>Vielen Dank für Ihre Bestellung!</h1>
+
+        <p class="intro">
+            Ihre Bestellung wurde erfolgreich aufgenommen
+            und Ihre PayPal-Zahlung wurde bestätigt.
+        </p>
+
+        <div id="fehlermeldung" class="error-message">
+            Für diese Seite wurde keine Bestellbestätigung gefunden.
+            Bitte prüfen Sie Ihren Bestellstatus oder kontaktieren Sie Blumenwelt.
+        </div>
+
+        <section class="order-details" id="bestellDetails">
+
+            <div class="detail-row">
+                <span class="detail-label">Bestellnummer</span>
+                <span class="detail-value" id="bestellnummer">–</span>
+            </div>
+
+            <div class="detail-row">
+                <span class="detail-label">Gesamtbetrag</span>
+                <span class="detail-value" id="betrag">–</span>
+            </div>
+
+            <div class="detail-row">
+                <span class="detail-label">Zahlungsart</span>
+                <span class="detail-value">PayPal</span>
+            </div>
+
+            <div class="detail-row">
+                <span class="detail-label">Zahlungsstatus</span>
+                <span class="detail-value paid-status">✓ Bezahlt</span>
+            </div>
+
+        </section>
+
+        <p class="message">
+            Wir kümmern uns um die Vorbereitung Ihrer Bestellung.
+            Vielen Dank für Ihr Vertrauen und viel Freude mit
+            Ihren Blumen und Geschenken!
+        </p>
+
+        <a href="index.html" class="home-button">
+            Zurück zur Startseite
+        </a>
+
+    </main>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+
+            const gespeicherteDaten =
+                sessionStorage.getItem("bw_letzte_bestellung");
+
+            if (!gespeicherteDaten) {
+                document.getElementById("bestellDetails").style.display = "none";
+                document.getElementById("fehlermeldung").style.display = "block";
+                return;
+            }
+
+            try {
+                const daten = JSON.parse(gespeicherteDaten);
+
+                if (!daten.bestellnummer) {
+                    throw new Error("Bestellnummer fehlt.");
+                }
+
+                document.getElementById("bestellnummer").textContent =
+                    daten.bestellnummer;
+
+                const betrag = Number(daten.betrag);
+
+                document.getElementById("betrag").textContent =
+                    Number.isFinite(betrag)
+                        ? betrag.toLocaleString("de-DE", {
+                            style: "currency",
+                            currency: "EUR"
+                        })
+                        : "–";
+
+            } catch (fehler) {
+                console.error("Bestellbestätigung konnte nicht geladen werden:", fehler);
+
+                document.getElementById("bestellDetails").style.display = "none";
+                document.getElementById("fehlermeldung").style.display = "block";
+            }
+
+        });
+    </script>
+
+</body>
+</html>
