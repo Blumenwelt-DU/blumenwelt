@@ -197,29 +197,22 @@ document.addEventListener("DOMContentLoaded", async () => {
                 );
             }
 
-            // Erst nach bestätigter Zahlung Warenkorb löschen
+            // Bestelldaten für die Danke-Seite speichern
+            sessionStorage.setItem(
+                "bw_letzte_bestellung",
+                JSON.stringify({
+                    bestellnummer: daten.bestellnummer,
+                    betrag: daten.betrag
+                })
+            );
+
+            // Warenkorb erst nach bestätigter Zahlung löschen
             localStorage.removeItem(WARENKORB_KEY);
             sessionStorage.removeItem(PENDING_ORDER_KEY);
 
-            // PayPal-Parameter aus der Adresszeile entfernen
-            window.history.replaceState(
-                {},
-                document.title,
-                window.location.pathname + window.location.hash
-            );
-
-            alert(
-                "Vielen Dank für Ihre Bestellung bei Blumenwelt!\n\n" +
-                `Bestellnummer: ${daten.bestellnummer}\n` +
-                `Betrag: ${Number(daten.betrag).toFixed(2).replace(".", ",")} €\n\n` +
-                "Ihre PayPal-Zahlung war erfolgreich.\n" +
-                "Ihre Bestellung wurde verbindlich abgeschlossen."
-            );
-
-            // Seite neu laden: Warenkorb und Anzeige aktualisieren
-            window.location.replace(
-                window.location.pathname + window.location.hash
-            );
+            // Zur Danke-Seite weiterleiten
+            window.location.replace("danke.html");
+            return;
 
         } catch (fehler) {
             console.error("Fehler beim PayPal-Capture:", fehler);
