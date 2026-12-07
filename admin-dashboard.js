@@ -60,20 +60,31 @@ function adminHeader() {
     };
 }
 
+
+
 // Bildadresse vervollständigen
 function bildAdresse(bildUrl) {
     if (!bildUrl) return "";
 
-    try {
-        return new URL(
-            bildUrl,
-            "https://casalivr.uber.space/"
-        ).href;
-    } catch (fehler) {
-        console.error("Ungültige Bildadresse:", bildUrl);
-        return "";
+    // Vollständige Bildadresse
+    if (bildUrl.startsWith("http")) {
+        return bildUrl;
     }
+
+    // Ältere Bildpfade
+    if (bildUrl.startsWith("/blumenwelt-api/uploads/")) {
+        return `https://casalivr.uber.space${bildUrl}`;
+    }
+
+    // Neue Bildpfade
+    if (bildUrl.startsWith("/uploads/")) {
+        return `https://casalivr.uber.space/blumenwelt-api${bildUrl}`;
+    }
+
+    return `https://casalivr.uber.space${bildUrl}`;
 }
+
+
 
 // Alle Produkte laden
 async function ladeAlleProdukte() {
