@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#092d24">
-    <meta name="description" content="Bestellung bei ROSEN & BLÄTTER München abschließen.">
+    <meta name="description" content="Demo-Shop ROSEN & BLÄTTER München – Testbestellung, kein echter Kauf.">
     <title>Kasse | ROSEN & BLÄTTER München</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,12 +34,23 @@
     </header>
 
     <main>
+
+        <!-- DEMO-SHOP HINWEIS -->
+        <div class="demo-banner">
+            <strong>DEMO-SHOP – KEIN ECHTER KAUF</strong>
+            <span>
+                Dies ist eine Demonstrationswebsite für ein Webentwicklungsprojekt.
+                Es werden ausschließlich Testbestellungen durchgeführt.
+                Über PayPal Sandbox wird kein echtes Geld abgebucht.
+            </span>
+        </div>
+
         <section class="section checkout-section">
 
             <div class="section-heading">
                 <div>
                     <div class="section-kicker">Fast geschafft</div>
-                    <h2 class="checkout-title">Ihre Bestellung</h2>
+                    <h2 class="checkout-title">Ihre Testbestellung</h2>
                     <p>Bitte geben Sie Ihre Liefer- und Kontaktdaten ein.</p>
                 </div>
             </div>
@@ -57,8 +68,6 @@
                             placeholder="Max Mustermann"
                             required>
                     </div>
-
-
 
                     <div class="checkout-field">
                         <label for="email">E-Mail-Adresse *</label>
@@ -106,8 +115,6 @@
                         </div>
                     </div>
 
-
-
                     <div class="checkout-field">
                         <label for="lieferhinweis">Lieferhinweis (optional)</label>
                         <textarea id="lieferhinweis" name="lieferhinweis"
@@ -121,8 +128,8 @@
                         <label>
                             <input type="radio" name="zahlung" value="paypal" checked>
                             <span>
-                                <strong>PayPal</strong>
-                                <small>Sichere Online-Zahlung</small>
+                                <strong>PayPal Sandbox – Testzahlung</strong>
+                                <small>Es handelt sich ausschließlich um eine simulierte Zahlung.</small>
                             </span>
                         </label>
                     </div>
@@ -130,15 +137,15 @@
                     <p class="checkout-required">* Pflichtfelder</p>
 
                     <p class="checkout-notice">
-                        Ihre Bestellung wird erst nach erfolgreicher Zahlung
-                        über PayPal verbindlich abgeschlossen.
+                        <strong>Wichtiger Hinweis:</strong>
+                        Dies ist eine Testbestellung zu Demonstrationszwecken.
+                        Es kommt kein echter Kauf zustande und es wird kein echtes Geld abgebucht.
+                        Die Weiterleitung erfolgt ausschließlich zur PayPal-Sandbox.
                     </p>
 
                     <button type="submit" class="checkout-submit" id="checkoutSubmit">
-                        Weiter zu PayPal →
+                        Testbestellung fortsetzen →
                     </button>
-
-                    <!-- PayPal wird im nächsten Schritt angebunden -->
 
                 </form>
 

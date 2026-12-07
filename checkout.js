@@ -164,7 +164,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         if (!token || !bestellnummer) {
             alert(
                 "Die PayPal-Rückkehr konnte nicht eindeutig zugeordnet werden.\n\n" +
-                "Bitte wenden Sie sich an Blumenwelt."
+                "Bitte wenden Sie sich an ROSEN & BLÄTTER."
             );
             return;
         }

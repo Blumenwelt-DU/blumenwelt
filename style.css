@@ -970,3 +970,43 @@ img { display: block; max-width: 100%; }
     white-space: nowrap;
     flex: 0 0 170px;
 }
+
+
+
+/* ========================================
+   DEMO-SHOP HINWEIS
+======================================== */
+
+.demo-banner {
+    max-width: 1200px;
+    margin: 30px auto 0;
+    padding: 18px 22px;
+    background: #fff5e5;
+    border: 1px solid #e3bd78;
+    border-left: 5px solid #c58b32;
+    border-radius: 8px;
+    color: #59421f;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    line-height: 1.6;
+}
+
+.demo-banner strong {
+    font-size: 15px;
+    letter-spacing: 0.5px;
+}
+
+.demo-banner span {
+    font-size: 14px;
+}
+
+.checkout-notice {
+    padding: 16px;
+    background: #fff5e5;
+    border: 1px solid #e3bd78;
+    border-radius: 8px;
+    color: #59421f;
+    line-height: 1.6;
+    font-size: 14px;
+}
