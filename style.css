@@ -1010,3 +1010,27 @@ img { display: block; max-width: 100%; }
     line-height: 1.6;
     font-size: 14px;
 }
+
+
+/* PayPal Sandbox Hinweis */
+
+.paypal-sandbox-hinweis {
+    margin: 15px 0;
+    padding: 15px 18px;
+    background: #eef4f0;
+    border: 1px solid #b8cbbf;
+    border-left: 4px solid #28614b;
+    border-radius: 8px;
+    color: #174b3b;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.paypal-sandbox-hinweis strong {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.paypal-sandbox-hinweis p {
+    margin: 0;
+}
