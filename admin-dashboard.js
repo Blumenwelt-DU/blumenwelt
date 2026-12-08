@@ -1,4 +1,3 @@
-
 const API_URL = "https://casalivr.uber.space/blumenwelt-api";
 
 const token = sessionStorage.getItem("bw_admin_token");
@@ -11,33 +10,22 @@ let bearbeitetesProdukt = null;
 // Produktdaten ins Formular laden
 function bearbeiteProdukt(produkt) {
 
-    // Produkt-ID merken
     bearbeiteteProduktId = produkt.id;
     bearbeitetesProdukt = produkt;
 
-    // Vorhandene Daten ins Formular einsetzen
     document.getElementById("produktName").value = produkt.name;
-
     document.getElementById("produktKategorie").value = produkt.kategorie;
-
     document.getElementById("produktBeschreibung").value =
         produkt.beschreibung || "";
-
     document.getElementById("produktPreis").value = produkt.preis;
-
     document.getElementById("produktLagerbestand").value =
         produkt.lagerbestand;
-
     document.getElementById("produktAktiv").checked = produkt.aktiv;
-
-    // Bildfeld leeren: Ein neues Bild ist optional
     document.getElementById("produktBild").value = "";
 
-    // Hinweis anzeigen
     document.getElementById("formularMeldung").textContent =
         "Du bearbeitest jetzt: " + produkt.name;
 
-    // Zum Formular scrollen
     document.getElementById("produktFormular").scrollIntoView({
         behavior: "smooth",
         block: "start"
@@ -61,29 +49,24 @@ function adminHeader() {
 }
 
 
-
 // Bildadresse vervollständigen
 function bildAdresse(bildUrl) {
     if (!bildUrl) return "";
 
-    // Vollständige Bildadresse
     if (bildUrl.startsWith("http")) {
         return bildUrl;
     }
 
-    // Ältere Bildpfade
     if (bildUrl.startsWith("/blumenwelt-api/uploads/")) {
         return `https://casalivr.uber.space${bildUrl}`;
     }
 
-    // Neue Bildpfade
     if (bildUrl.startsWith("/uploads/")) {
         return `https://casalivr.uber.space/blumenwelt-api${bildUrl}`;
     }
 
     return `https://casalivr.uber.space${bildUrl}`;
 }
-
 
 
 // Alle Produkte laden
@@ -161,16 +144,13 @@ async function ladeAlleProdukte() {
             const aktionen = document.createElement("div");
             aktionen.className = "aktion";
 
-
             // Produkt bearbeiten
             const bearbeitenButton = document.createElement("button");
-
             bearbeitenButton.textContent = "Bearbeiten";
 
             bearbeitenButton.addEventListener("click", () => {
                 bearbeiteProdukt(produkt);
             });
-
 
             const statusButton = document.createElement("button");
 
@@ -261,12 +241,12 @@ async function produktLoeschen(id, name) {
     }
 }
 
+
 // Abmelden
 document.getElementById("logoutButton").addEventListener("click", () => {
     sessionStorage.removeItem("bw_admin_token");
     window.location.href = "admin.html";
 });
-
 
 
 // ========================================
@@ -323,12 +303,11 @@ produktFormular.addEventListener("submit", async function (event) {
     formularMeldung.style.color = "#68756d";
 
     try {
-        // Vorhandenes Bild übernehmen
         let bildUrl = bearbeitetesProdukt
             ? bearbeitetesProdukt.bild_url
             : null;
 
-        // 1. Neues Bild hochladen, falls ausgewählt
+        // Neues Bild hochladen
         if (datei) {
             const formData = new FormData();
             formData.append("datei", datei);
@@ -350,7 +329,7 @@ produktFormular.addEventListener("submit", async function (event) {
             bildUrl = uploadDaten.bild_url;
         }
 
-        // 2. Produktdaten vorbereiten
+        // Produktdaten vorbereiten
         const produktDaten = {
             name: name,
             kategorie: kategorie,
@@ -361,7 +340,7 @@ produktFormular.addEventListener("submit", async function (event) {
             lagerbestand: Number(lagerbestand)
         };
 
-        // 3. Entscheiden: Neues Produkt oder Bearbeitung?
+        // Neues Produkt oder Bearbeitung?
         const istBearbeitung = bearbeiteteProduktId !== null;
 
         const url = istBearbeitung
@@ -384,7 +363,7 @@ produktFormular.addEventListener("submit", async function (event) {
             );
         }
 
-        // 4. Bearbeitungsmodus zurücksetzen
+        // Bearbeitungsmodus zurücksetzen
         produktFormular.reset();
 
         bearbeiteteProduktId = null;
@@ -409,7 +388,6 @@ produktFormular.addEventListener("submit", async function (event) {
         speichernButton.textContent = "Produkt speichern";
     }
 });
-
 
 
 async function aendereBestellstatus(bestellungId, neuerStatus) {
@@ -446,22 +424,13 @@ async function aendereBestellstatus(bestellungId, neuerStatus) {
 }
 
 
-
-// Löschbutton
-
-
-
-
 // Produkte beim Öffnen laden
 ladeAlleProdukte();
-
-
 
 
 // ========================================
 // BESTELLUNGEN LADEN
 // ========================================
-
 
 async function ladeAlleBestellungen() {
 
@@ -501,13 +470,11 @@ async function ladeAlleBestellungen() {
 
         bestellListe.replaceChildren();
 
-        // Prüfen, ob überhaupt Bestellungen vorhanden sind
         if (alleBestellungen.length === 0) {
             bestellMeldung.textContent = "Noch keine Bestellungen vorhanden.";
             return;
         }
 
-        // Prüfen, ob der Filter Ergebnisse liefert
         if (gefilterteBestellungen.length === 0) {
             bestellMeldung.textContent =
                 "Keine Bestellungen mit diesem Status gefunden.";
@@ -519,7 +486,6 @@ async function ladeAlleBestellungen() {
 
         // Gefilterte Bestellungen anzeigen
         gefilterteBestellungen.forEach(bestellung => {
-
 
             const karte = document.createElement("article");
             karte.className = "bestellung";
@@ -563,8 +529,6 @@ async function ladeAlleBestellungen() {
                 return block;
             }
 
-
-
             // Bestelldatum und Uhrzeit formatieren
             const zeitpunkt = bestellung.erstellt_am
                 ? new Date(bestellung.erstellt_am)
@@ -580,8 +544,6 @@ async function ladeAlleBestellungen() {
                     : "Nicht verfügbar";
 
             // Kundeninformationen und Bestelldatum
-            
-            // Bestelldatum und Kundeninformationen
             info.append(
                 erstelleInfo("Bestellt am", bestelldatumText),
                 erstelleInfo("Kunde", bestellung.kundenname),
@@ -624,15 +586,12 @@ async function ladeAlleBestellungen() {
                 erstelleKontaktInfo("Telefon", bestellung.telefon, "telefon")
             );
 
-
-            // Lieferhinweis anzeigen, falls vorhanden
+            // Lieferhinweis anzeigen
             if (bestellung.lieferhinweis && bestellung.lieferhinweis.trim()) {
                 info.append(
                     erstelleInfo("Lieferhinweis", bestellung.lieferhinweis)
                 );
             }
-
-
 
             // Bestellte Produkte
             const positionen = document.createElement("div");
@@ -645,7 +604,6 @@ async function ladeAlleBestellungen() {
 
             bestellung.positionen.forEach(position => {
 
-                
                 const zeile = document.createElement("div");
                 zeile.className = "bestellung-position";
 
@@ -669,7 +627,6 @@ async function ladeAlleBestellungen() {
                     `${(Number(position.einzelpreis) * position.menge).toFixed(2).replace(".", ",")} €`;
 
                 zeile.append(bild, name, preis);
-
 
                 positionen.appendChild(zeile);
             });
@@ -712,14 +669,24 @@ async function ladeAlleBestellungen() {
 
             const speichern = document.createElement("button");
             speichern.type = "button";
-            speichern.textContent = "Status speichern";   
+            speichern.textContent = "Status speichern";
             speichern.className = "button bestellung-aktion";
 
-           speichern.addEventListener("click", () => {
+            speichern.addEventListener("click", () => {
                 aendereBestellstatus(
                     bestellung.id,
                     statusAuswahl.value
                 );
+            });
+
+            // NEU: Lieferschein drucken
+            const lieferscheinButton = document.createElement("button");
+            lieferscheinButton.type = "button";
+            lieferscheinButton.textContent = "Lieferschein drucken";
+            lieferscheinButton.className = "button bestellung-aktion";
+
+            lieferscheinButton.addEventListener("click", () => {
+                druckeLieferschein(bestellung);
             });
 
             // Löschbutton
@@ -739,12 +706,9 @@ async function ladeAlleBestellungen() {
                 statusLabel,
                 statusAuswahl,
                 speichern,
+                lieferscheinButton,
                 loeschen
             );
-
-           
-            
-
 
             // Alles zusammensetzen
             karte.append(kopf, info, positionen, steuerung);
@@ -761,17 +725,416 @@ async function ladeAlleBestellungen() {
 }
 
 
-// Filter für Bestellungen aktivieren
+// ========================================
+// LIEFERSCHEIN DRUCKEN
+// ========================================
+
+function druckeLieferschein(bestellung) {
+
+    // Datum formatieren
+    const zeitpunkt = bestellung.erstellt_am
+        ? new Date(bestellung.erstellt_am)
+        : null;
+
+    const bestelldatum = zeitpunkt && !Number.isNaN(zeitpunkt.getTime())
+        ? zeitpunkt.toLocaleDateString("de-DE")
+        : "Nicht verfügbar";
+
+    // Geldbeträge einheitlich formatieren
+    function euroBetrag(wert) {
+        return Number(wert || 0).toLocaleString("de-DE", {
+            style: "currency",
+            currency: "EUR"
+        });
+    }
+
+    // HTML-sichere Ausgabe von Kundendaten und Produktnamen
+    function sichererText(wert) {
+        return String(wert ?? "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+    }
+
+    const positionen = Array.isArray(bestellung.positionen)
+        ? bestellung.positionen
+        : [];
+
+    const produktZeilen = positionen.map(position => {
+        const menge = Number(position.menge || 0);
+        const einzelpreis = Number(position.einzelpreis || 0);
+        const summe = menge * einzelpreis;
+
+        return `
+            <tr>
+                <td>${sichererText(position.produktname || "Artikel")}</td>
+                <td class="zahl">${menge}</td>
+                <td class="betrag">${euroBetrag(einzelpreis)}</td>
+                <td class="betrag">${euroBetrag(summe)}</td>
+            </tr>
+        `;
+    }).join("");
+
+    const adresse = [
+        bestellung.strasse,
+        [bestellung.plz, bestellung.stadt].filter(Boolean).join(" ")
+    ].filter(Boolean).join("<br>");
+
+    const druckFenster = window.open("", "_blank", "width=900,height=700");
+
+    if (!druckFenster) {
+        alert("Das Druckfenster wurde blockiert. Bitte erlaube Pop-ups für diese Website.");
+        return;
+    }
+
+    druckFenster.document.open();
+
+    druckFenster.document.write(`
+        <!DOCTYPE html>
+        <html lang="de">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+            <title>Lieferschein ${sichererText(bestellung.bestellnummer)}</title>
+
+            <style>
+                * {
+                    box-sizing: border-box;
+                }
+
+                body {
+                    margin: 0;
+                    padding: 30px;
+                    font-family: Arial, Helvetica, sans-serif;
+                    color: #26352e;
+                    background: #fff;
+                    font-size: 12px;
+                }
+
+                .blatt {
+                    width: 100%;
+                    max-width: 760px;
+                    margin: 0 auto;
+                }
+
+                .kopf {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: flex-start;
+                    padding-bottom: 22px;
+                    border-bottom: 3px solid #174b3b;
+                }
+
+                .logo {
+                    color: #092d24;
+                    font-size: 23px;
+                    font-weight: bold;
+                    letter-spacing: 1.5px;
+                }
+
+                .logo span {
+                    color: #b58b3b;
+                }
+
+                .untertitel {
+                    margin-top: 5px;
+                    color: #68756d;
+                    font-size: 11px;
+                }
+
+                .dokument-titel {
+                    margin: 28px 0 20px;
+                    color: #092d24;
+                    font-size: 25px;
+                    letter-spacing: 1px;
+                }
+
+                .daten {
+                    display: grid;
+                    grid-template-columns: 1fr 1fr;
+                    gap: 25px;
+                    margin: 20px 0 28px;
+                }
+
+                .feld-titel {
+                    margin-bottom: 8px;
+                    color: #68756d;
+                    font-size: 10px;
+                    font-weight: bold;
+                    text-transform: uppercase;
+                    letter-spacing: .7px;
+                }
+
+                .adresse {
+                    font-size: 13px;
+                    line-height: 1.7;
+                }
+
+                .meta p {
+                    margin: 5px 0;
+                    line-height: 1.5;
+                }
+
+                table {
+                    width: 100%;
+                    margin-top: 12px;
+                    border-collapse: collapse;
+                }
+
+                th {
+                    padding: 11px 9px;
+                    background: #092d24;
+                    color: #fff;
+                    text-align: left;
+                    font-size: 11px;
+                }
+
+                td {
+                    padding: 12px 9px;
+                    border-bottom: 1px solid #e3e8e4;
+                    vertical-align: top;
+                }
+
+                .zahl {
+                    text-align: center;
+                }
+
+                .betrag {
+                    text-align: right;
+                    white-space: nowrap;
+                }
+
+                .gesamt {
+                    display: flex;
+                    justify-content: flex-end;
+                    gap: 25px;
+                    margin-top: 18px;
+                    padding: 14px 9px;
+                    border-top: 2px solid #174b3b;
+                    color: #092d24;
+                    font-size: 16px;
+                    font-weight: bold;
+                }
+
+                .hinweis {
+                    margin-top: 28px;
+                    padding: 13px;
+                    background: #f8f5ed;
+                    border-left: 3px solid #d7b86b;
+                    line-height: 1.6;
+                }
+
+                .fuss {
+                    margin-top: 55px;
+                    padding-top: 12px;
+                    border-top: 1px solid #dfe5e0;
+                    color: #68756d;
+                    font-size: 10px;
+                    text-align: center;
+                }
+
+                .druckaktionen {
+                    margin: 0 auto 20px;
+                    max-width: 760px;
+                    text-align: right;
+                }
+
+                .druckaktionen button {
+                    padding: 10px 18px;
+                    border: 0;
+                    border-radius: 5px;
+                    background: #174b3b;
+                    color: #fff;
+                    cursor: pointer;
+                }
+
+                @page {
+                    size: A4;
+                    margin: 18mm;
+                }
+
+                @media print {
+                    body {
+                        padding: 0;
+                    }
+
+                    .druckaktionen {
+                        display: none;
+                    }
+
+                    .blatt {
+                        max-width: none;
+                    }
+                }
+
+                @media (max-width: 600px) {
+                    body {
+                        padding: 15px;
+                    }
+
+                    .daten {
+                        grid-template-columns: 1fr;
+                    }
+                }
+            </style>
+        </head>
+
+        <body>
+
+            <div class="druckaktionen">
+                <button onclick="window.print()">
+                    Drucken / Als PDF speichern
+                </button>
+            </div>
+
+            <main class="blatt">
+
+                <header class="kopf">
+
+                    <div>
+                        <div class="logo">
+                            ROSEN <span>&amp; BLÄTTER</span>
+                        </div>
+
+                        <div class="untertitel">
+                            Blumen · Pflanzen · Geschenkideen
+                        </div>
+                    </div>
+
+                    <div class="meta">
+
+                        <p>
+                            <strong>Bestellnummer:</strong><br>
+                            ${sichererText(bestellung.bestellnummer || "")}
+                        </p>
+
+                        <p>
+                            <strong>Bestelldatum:</strong><br>
+                            ${sichererText(bestelldatum)}
+                        </p>
+
+                    </div>
+
+                </header>
+
+                <h1 class="dokument-titel">
+                    LIEFERSCHEIN
+                </h1>
+
+                <section class="daten">
+
+                    <div>
+
+                        <div class="feld-titel">
+                            Lieferung an
+                        </div>
+
+                        <div class="adresse">
+
+                            <strong>
+                                ${sichererText(bestellung.kundenname || "")}
+                            </strong>
+
+                            <br>
+
+                            ${adresse || "Keine Lieferadresse angegeben"}
+
+                        </div>
+
+                    </div>
+
+                    <div class="meta">
+
+                        <div class="feld-titel">
+                            Kontaktdaten
+                        </div>
+
+                        <p>
+                            <strong>Telefon:</strong><br>
+                            ${sichererText(bestellung.telefon || "Keine Angabe")}
+                        </p>
+
+                        <p>
+                            <strong>E-Mail:</strong><br>
+                            ${sichererText(bestellung.email || "Keine Angabe")}
+                        </p>
+
+                    </div>
+
+                </section>
+
+                <div class="feld-titel">
+                    Gelieferte Artikel
+                </div>
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Artikel</th>
+                            <th class="zahl">Menge</th>
+                            <th class="betrag">Einzelpreis</th>
+                            <th class="betrag">Gesamt</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        ${produktZeilen || '<tr><td colspan="4">Keine Artikel vorhanden</td></tr>'}
+                    </tbody>
+
+                </table>
+
+                <div class="gesamt">
+
+                    <span>Gesamtbetrag</span>
+
+                    <span>
+                        ${euroBetrag(bestellung.gesamtbetrag)}
+                    </span>
+
+                </div>
+
+                ${bestellung.lieferhinweis && String(bestellung.lieferhinweis).trim()
+                    ? `<div class="hinweis"><strong>Lieferhinweis:</strong><br>${sichererText(bestellung.lieferhinweis)}</div>`
+                    : ""}
+
+                <div class="fuss">
+                    ROSEN &amp; BLÄTTER · Vielen Dank für Ihre Bestellung!
+                </div>
+
+            </main>
+
+            <script>
+                window.onload = function () {
+                    // Druckdialog wird bewusst erst per Klick geöffnet.
+                };
+            <\/script>
+
+        </body>
+        </html>
+    `);
+
+    druckFenster.document.close();
+}
+
+
+// ========================================
+// FILTER FÜR BESTELLUNGEN
+// ========================================
+
 const bestellFilter = document.getElementById("bestellFilter");
 
 if (bestellFilter) {
     bestellFilter.addEventListener("change", ladeAlleBestellungen);
 }
 
+
 // Produkte und Bestellungen beim Öffnen laden
 ladeAlleProdukte();
 ladeAlleBestellungen();
-
 
 
 // ========================================
