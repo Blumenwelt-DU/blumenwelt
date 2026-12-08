@@ -729,9 +729,9 @@ async function ladeAlleBestellungen() {
 // LIEFERSCHEIN DRUCKEN
 // ========================================
 
+
 function druckeLieferschein(bestellung) {
 
-    // Datum formatieren
     const zeitpunkt = bestellung.erstellt_am
         ? new Date(bestellung.erstellt_am)
         : null;
@@ -740,7 +740,6 @@ function druckeLieferschein(bestellung) {
         ? zeitpunkt.toLocaleDateString("de-DE")
         : "Nicht verfügbar";
 
-    // Geldbeträge einheitlich formatieren
     function euroBetrag(wert) {
         return Number(wert || 0).toLocaleString("de-DE", {
             style: "currency",
@@ -748,7 +747,6 @@ function druckeLieferschein(bestellung) {
         });
     }
 
-    // HTML-sichere Ausgabe von Kundendaten und Produktnamen
     function sichererText(wert) {
         return String(wert ?? "")
             .replace(/&/g, "&amp;")
@@ -778,8 +776,11 @@ function druckeLieferschein(bestellung) {
     }).join("");
 
     const adresse = [
-        bestellung.strasse,
-        [bestellung.plz, bestellung.stadt].filter(Boolean).join(" ")
+        sichererText(bestellung.strasse || ""),
+        [bestellung.plz, bestellung.stadt]
+            .filter(Boolean)
+            .map(sichererText)
+            .join(" ")
     ].filter(Boolean).join("<br>");
 
     const druckFenster = window.open("", "_blank", "width=900,height=700");
@@ -797,13 +798,10 @@ function druckeLieferschein(bestellung) {
         <head>
             <meta charset="UTF-8">
             <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
             <title>Lieferschein ${sichererText(bestellung.bestellnummer)}</title>
 
             <style>
-                * {
-                    box-sizing: border-box;
-                }
+                * { box-sizing: border-box; }
 
                 body {
                     margin: 0;
@@ -835,9 +833,7 @@ function druckeLieferschein(bestellung) {
                     letter-spacing: 1.5px;
                 }
 
-                .logo span {
-                    color: #b58b3b;
-                }
+                .logo span { color: #b58b3b; }
 
                 .untertitel {
                     margin-top: 5px;
@@ -890,6 +886,8 @@ function druckeLieferschein(bestellung) {
                     color: #fff;
                     text-align: left;
                     font-size: 11px;
+                    -webkit-print-color-adjust: exact;
+                    print-color-adjust: exact;
                 }
 
                 td {
@@ -898,9 +896,7 @@ function druckeLieferschein(bestellung) {
                     vertical-align: top;
                 }
 
-                .zahl {
-                    text-align: center;
-                }
+                .zahl { text-align: center; }
 
                 .betrag {
                     text-align: right;
@@ -925,6 +921,8 @@ function druckeLieferschein(bestellung) {
                     background: #f8f5ed;
                     border-left: 3px solid #d7b86b;
                     line-height: 1.6;
+                    -webkit-print-color-adjust: exact;
+                    print-color-adjust: exact;
                 }
 
                 .fuss {
@@ -949,6 +947,7 @@ function druckeLieferschein(bestellung) {
                     background: #174b3b;
                     color: #fff;
                     cursor: pointer;
+                    font-size: 14px;
                 }
 
                 @page {
@@ -957,27 +956,17 @@ function druckeLieferschein(bestellung) {
                 }
 
                 @media print {
-                    body {
-                        padding: 0;
-                    }
+                    body { padding: 0; }
 
-                    .druckaktionen {
-                        display: none;
-                    }
+                    .druckaktionen { display: none !important; }
 
-                    .blatt {
-                        max-width: none;
-                    }
+                    .blatt { max-width: none; }
                 }
 
                 @media (max-width: 600px) {
-                    body {
-                        padding: 15px;
-                    }
+                    body { padding: 15px; }
 
-                    .daten {
-                        grid-template-columns: 1fr;
-                    }
+                    .daten { grid-template-columns: 1fr; }
                 }
             </style>
         </head>
@@ -985,7 +974,7 @@ function druckeLieferschein(bestellung) {
         <body>
 
             <div class="druckaktionen">
-                <button onclick="window.print()">
+                <button type="button" id="druckButton">
                     Drucken / Als PDF speichern
                 </button>
             </div>
@@ -993,19 +982,17 @@ function druckeLieferschein(bestellung) {
             <main class="blatt">
 
                 <header class="kopf">
-
                     <div>
                         <div class="logo">
                             ROSEN <span>&amp; BLÄTTER</span>
                         </div>
 
                         <div class="untertitel">
-                             ROSEN · BLUMEN · GESCHENKE
+                            ROSEN · BLUMEN · GESCHENKE
                         </div>
                     </div>
 
                     <div class="meta">
-
                         <p>
                             <strong>Bestellnummer:</strong><br>
                             ${sichererText(bestellung.bestellnummer || "")}
@@ -1015,42 +1002,24 @@ function druckeLieferschein(bestellung) {
                             <strong>Bestelldatum:</strong><br>
                             ${sichererText(bestelldatum)}
                         </p>
-
                     </div>
-
                 </header>
 
-                <h1 class="dokument-titel">
-                    LIEFERSCHEIN
-                </h1>
+                <h1 class="dokument-titel">LIEFERSCHEIN</h1>
 
                 <section class="daten">
-
                     <div>
-
-                        <div class="feld-titel">
-                            Lieferung an
-                        </div>
+                        <div class="feld-titel">Lieferung an</div>
 
                         <div class="adresse">
-
-                            <strong>
-                                ${sichererText(bestellung.kundenname || "")}
-                            </strong>
-
+                            <strong>${sichererText(bestellung.kundenname || "")}</strong>
                             <br>
-
                             ${adresse || "Keine Lieferadresse angegeben"}
-
                         </div>
-
                     </div>
 
                     <div class="meta">
-
-                        <div class="feld-titel">
-                            Kontaktdaten
-                        </div>
+                        <div class="feld-titel">Kontaktdaten</div>
 
                         <p>
                             <strong>Telefon:</strong><br>
@@ -1061,17 +1030,12 @@ function druckeLieferschein(bestellung) {
                             <strong>E-Mail:</strong><br>
                             ${sichererText(bestellung.email || "Keine Angabe")}
                         </p>
-
                     </div>
-
                 </section>
 
-                <div class="feld-titel">
-                    Gelieferte Artikel
-                </div>
+                <div class="feld-titel">Gelieferte Artikel</div>
 
                 <table>
-
                     <thead>
                         <tr>
                             <th>Artikel</th>
@@ -1084,17 +1048,11 @@ function druckeLieferschein(bestellung) {
                     <tbody>
                         ${produktZeilen || '<tr><td colspan="4">Keine Artikel vorhanden</td></tr>'}
                     </tbody>
-
                 </table>
 
                 <div class="gesamt">
-
                     <span>Gesamtbetrag</span>
-
-                    <span>
-                        ${euroBetrag(bestellung.gesamtbetrag)}
-                    </span>
-
+                    <span>${euroBetrag(bestellung.gesamtbetrag)}</span>
                 </div>
 
                 ${bestellung.lieferhinweis && String(bestellung.lieferhinweis).trim()
@@ -1108,9 +1066,10 @@ function druckeLieferschein(bestellung) {
             </main>
 
             <script>
-                window.onload = function () {
-                    // Druckdialog wird bewusst erst per Klick geöffnet.
-                };
+                document.getElementById("druckButton").addEventListener("click", function () {
+                    window.focus();
+                    window.print();
+                });
             <\/script>
 
         </body>
@@ -1119,6 +1078,7 @@ function druckeLieferschein(bestellung) {
 
     druckFenster.document.close();
 }
+
 
 
 // ========================================
