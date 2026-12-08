@@ -1000,7 +1000,7 @@ function druckeLieferschein(bestellung) {
                         </div>
 
                         <div class="untertitel">
-                            Blumen · Pflanzen · Geschenkideen
+                             ROSEN · BLUMEN · GESCHENKE
                         </div>
                     </div>
 
