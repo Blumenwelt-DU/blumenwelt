@@ -107,6 +107,16 @@ async function ladeAlleProdukte() {
         }
 
         const produkte = await antwort.json();
+        // Gewählte Kategorie auslesen
+        const filterWert =
+            document.getElementById("produktListenFilter")?.value || "alle";
+
+        // Produkte nach Kategorie filtern
+        const gefilterteProdukte = filterWert === "alle"
+            ? produkte
+            : produkte.filter(
+                produkt => produkt.kategorie === filterWert
+            );
 
         produktListe.replaceChildren();
 
@@ -115,7 +125,13 @@ async function ladeAlleProdukte() {
             return;
         }
 
-        produkte.forEach(produkt => {
+        if (gefilterteProdukte.length === 0) {
+            meldung.textContent =
+                `Keine Produkte in "${filterWert}" gefunden.`;
+            return;
+        }
+
+        gefilterteProdukte.forEach(produkt => {
             const artikel = document.createElement("article");
             artikel.className = "produkt";
 
@@ -198,13 +214,29 @@ async function ladeAlleProdukte() {
             produktListe.appendChild(artikel);
         });
 
-        meldung.textContent = `${produkte.length} Produkte gefunden.`;
+        meldung.textContent = filterWert === "alle"
+            ? `${produkte.length} Produkte gefunden.`
+            : `${gefilterteProdukte.length} Produkte in "${filterWert}" gefunden.`;
 
-    } catch (fehler) {
-        console.error(fehler);
-        meldung.textContent = fehler.message;
-    }
-}
+            } catch (fehler) {
+                console.error(fehler);
+                meldung.textContent = fehler.message;
+            }
+        }
+
+        // ========================================
+        // PRODUKTFILTER
+        // ========================================
+
+        const produktListenFilter =
+            document.getElementById("produktListenFilter");
+
+        if (produktListenFilter) {
+            produktListenFilter.addEventListener(
+                "change",
+                ladeAlleProdukte
+            );
+        }
 
 
 // Produkt aktivieren oder deaktivieren

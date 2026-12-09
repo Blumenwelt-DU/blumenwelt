@@ -630,7 +630,54 @@
     }
 }
 
-    </style>
+
+/* ========================================
+   PRODUKTFILTER
+======================================== */
+
+.produkt-filter {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 15px 0 20px;
+    flex-wrap: wrap;
+}
+
+.produkt-filter label {
+    font-size: 14px;
+    font-weight: bold;
+    color: #20332b;
+}
+
+.produkt-filter select {
+    min-width: 220px;
+    padding: 11px 14px;
+    border: 1px solid #d8ded9;
+    border-radius: 6px;
+    background: white;
+    color: #174b3b;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.produkt-filter select:focus {
+    outline: none;
+    border-color: #174b3b;
+}
+
+@media (max-width: 600px) {
+    .produkt-filter {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .produkt-filter select {
+        width: 100%;
+    }
+}
+
+</style>
 </head>
 
 <body>
@@ -697,12 +744,29 @@
 
 
     <section class="bereich">
-        <h3>Meine Produkte</h3>
+    <h3>Meine Produkte</h3>
 
-        <p id="meldung" role="status">Produkte werden geladen...</p>
+    <div class="produkt-filter">
 
-        <div id="produktListe" class="produkt-liste"></div>
-    </section>
+        <label for="produktListenFilter">
+            Kategorie auswählen:
+        </label>
+
+        <select id="produktListenFilter">
+            <option value="alle">Alle Kategorien</option>
+            <option value="Blumensträuße">Blumensträuße</option>
+            <option value="Pflanzen">Pflanzen</option>
+            <option value="Geschenkideen">Geschenkideen</option>
+        </select>
+
+    </div>
+
+    <p id="meldung" role="status">
+        Produkte werden geladen...
+    </p>
+
+    <div id="produktListe" class="produkt-liste"></div>
+</section>
 
     
 <section class="bereich" id="produktFormularBereich">
