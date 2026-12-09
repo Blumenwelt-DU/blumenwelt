@@ -7,6 +7,24 @@ const token = sessionStorage.getItem("bw_admin_token");
 let bearbeiteteProduktId = null;
 let bearbeitetesProdukt = null;
 
+
+// ========================================
+// BESTELLUNGSKALENDER
+// ========================================
+
+let kalenderBestellungen = [];
+
+let kalenderAusgewaehltesDatum = new Date();
+
+let kalenderAngezeigtesJahr =
+    kalenderAusgewaehltesDatum.getFullYear();
+
+let kalenderAngezeigterMonat =
+    kalenderAusgewaehltesDatum.getMonth();
+
+let kalenderDatumAusgewaehlt = false;
+
+
 // Produktdaten ins Formular laden
 function bearbeiteProdukt(produkt) {
 
@@ -148,7 +166,7 @@ async function ladeAlleProdukte() {
             const bearbeitenButton = document.createElement("button");
             bearbeitenButton.textContent = "Bearbeiten";
 
-            bearbeitenButton.addEventListener("click", () => {
+           bearbeitenButton.addEventListener("click", () => {
                 bearbeiteProdukt(produkt);
             });
 
@@ -457,27 +475,63 @@ async function ladeAlleBestellungen() {
 
         const alleBestellungen = await antwort.json();
 
-        // Gewählten Filter auslesen
-        const filterWert =
-            document.getElementById("bestellFilter")?.value || "alle";
 
-        // Bestellungen entsprechend filtern
-        const gefilterteBestellungen = filterWert === "alle"
+        // Bestellungen auch dem Kalender zur Verfügung stellen
+        kalenderBestellungen = Array.isArray(alleBestellungen)
             ? alleBestellungen
-            : alleBestellungen.filter(
-                bestellung => bestellung.bestellstatus === filterWert
-            );
+            : [];
 
-        bestellListe.replaceChildren();
+        kalenderRendern();
 
-        if (alleBestellungen.length === 0) {
-            bestellMeldung.textContent = "Noch keine Bestellungen vorhanden.";
-            return;
-        }
+
+
+       
+        
+    // Bestellliste zunächst leeren
+    bestellListe.replaceChildren();
+
+    // Prüfen, ob überhaupt Bestellungen existieren
+    if (alleBestellungen.length === 0) {
+        bestellMeldung.textContent = "Noch keine Bestellungen vorhanden.";
+        return;
+    }
+
+    // Ohne ausgewähltes Datum keine Bestellungen anzeigen
+    if (!kalenderDatumAusgewaehlt) {
+        bestellMeldung.textContent =
+            `${alleBestellungen.length} Bestellungen vorhanden. Bitte wähle im Kalender einen Tag aus.`;
+        return;
+    }
+
+    // Gewähltes Datum ermitteln
+    const ausgewaehlterTag =
+        kalenderDatumSchluessel(kalenderAusgewaehltesDatum);
+
+    // Nur Bestellungen dieses Tages herausfiltern
+    const bestellungenDesTages = alleBestellungen.filter(bestellung => {
+
+        const datum = kalenderBestellDatum(bestellung);
+
+        return datum &&
+            kalenderDatumSchluessel(datum) === ausgewaehlterTag;
+
+    });
+
+
+// Zusätzlich den bisherigen Bestellstatus-Filter berücksichtigen
+const filterWert =
+    document.getElementById("bestellFilter")?.value || "alle";
+
+const gefilterteBestellungen = filterWert === "alle"
+    ? bestellungenDesTages
+    : bestellungenDesTages.filter(
+        bestellung => bestellung.bestellstatus === filterWert
+    );
+
 
         if (gefilterteBestellungen.length === 0) {
             bestellMeldung.textContent =
-                "Keine Bestellungen mit diesem Status gefunden.";
+                "Für diesen Tag liegen keine Bestellungen vor.";
             return;
         }
 
@@ -489,6 +543,8 @@ async function ladeAlleBestellungen() {
 
             const karte = document.createElement("article");
             karte.className = "bestellung";
+
+            karte.dataset.bestellungId = String(bestellung.id);
 
             // Bestellkopf
             const kopf = document.createElement("div");
@@ -1146,3 +1202,556 @@ async function bestellungLoeschen(bestellungId, bestellnummer) {
 
     }
 }
+
+
+
+
+
+// ========================================
+// BESTELLUNGSKALENDER – FUNKTIONEN
+// ========================================
+
+
+// Datum einheitlich als JJJJ-MM-TT formatieren
+function kalenderDatumSchluessel(datum) {
+
+    const jahr = datum.getFullYear();
+
+    const monat = String(
+        datum.getMonth() + 1
+    ).padStart(2, "0");
+
+    const tag = String(
+        datum.getDate()
+    ).padStart(2, "0");
+
+    return `${jahr}-${monat}-${tag}`;
+}
+
+
+// Datum einer Bestellung ermitteln
+function kalenderBestellDatum(bestellung) {
+
+    if (!bestellung.erstellt_am) {
+        return null;
+    }
+
+    const datum = new Date(bestellung.erstellt_am);
+
+    if (Number.isNaN(datum.getTime())) {
+        return null;
+    }
+
+    return datum;
+}
+
+
+// Kalender zeichnen und Bestellungen anzeigen
+function kalenderRendern() {
+
+    const kalenderTage = document.getElementById("kalenderTage");
+
+    if (!kalenderTage) {
+        return;
+    }
+
+    const jahr = kalenderAngezeigtesJahr;
+    const monat = kalenderAngezeigterMonat;
+
+    const ausgewaehlterSchluessel =
+        kalenderDatumSchluessel(kalenderAusgewaehltesDatum);
+
+    const heuteSchluessel =
+        kalenderDatumSchluessel(new Date());
+
+
+    // Monatsüberschrift
+    const monatTitel = new Date(jahr, monat, 1)
+        .toLocaleDateString("de-DE", {
+            month: "long",
+            year: "numeric"
+        });
+
+    document.getElementById("kalenderMonatTitel")
+        .textContent =
+            monatTitel.charAt(0).toUpperCase() +
+            monatTitel.slice(1);
+
+
+    // Ausgewähltes Datum oben anzeigen
+    document.getElementById("kalenderWochentag")
+        .textContent =
+            kalenderAusgewaehltesDatum.toLocaleDateString(
+                "de-DE",
+                { weekday: "long" }
+            );
+
+    document.getElementById("kalenderAusgewaehltesDatum")
+        .textContent =
+            kalenderAusgewaehltesDatum.toLocaleDateString(
+                "de-DE",
+                {
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric"
+                }
+            );
+
+
+    // Anzahl der Bestellungen pro Kalendertag ermitteln
+    const bestellungenProTag = new Map();
+
+    kalenderBestellungen.forEach(bestellung => {
+
+        const datum = kalenderBestellDatum(bestellung);
+
+        if (!datum) {
+            return;
+        }
+
+        const schluessel = kalenderDatumSchluessel(datum);
+
+        bestellungenProTag.set(
+            schluessel,
+            (bestellungenProTag.get(schluessel) || 0) + 1
+        );
+
+    });
+
+
+    // Kalender leeren
+    kalenderTage.replaceChildren();
+
+
+    // Erster Wochentag des Monats
+    const ersterTag = new Date(jahr, monat, 1);
+
+    // Montag = 0, Dienstag = 1 ... Sonntag = 6
+    const startVersatz = (ersterTag.getDay() + 6) % 7;
+
+    // Anzahl der Tage im Monat
+    const tageImMonat = new Date(jahr, monat + 1, 0).getDate();
+
+
+    // Leere Felder vor dem ersten Monatstag
+    for (let i = 0; i < startVersatz; i++) {
+
+        const leer = document.createElement("div");
+
+        leer.className = "kalender-leer";
+
+        kalenderTage.appendChild(leer);
+
+    }
+
+
+    // Alle Tage des Monats erzeugen
+    for (let tag = 1; tag <= tageImMonat; tag++) {
+
+        const datum = new Date(jahr, monat, tag);
+
+        const schluessel =
+            kalenderDatumSchluessel(datum);
+
+        const anzahl =
+            bestellungenProTag.get(schluessel) || 0;
+
+
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.className = "kalender-tag";
+
+        button.textContent = tag;
+
+
+        // Heute markieren
+        if (schluessel === heuteSchluessel) {
+            button.classList.add("heute");
+        }
+
+
+        // Ausgewählten Tag markieren
+        if (schluessel === ausgewaehlterSchluessel) {
+            button.classList.add("ausgewaehlt");
+        }
+
+
+        // Tage mit Bestellungen markieren
+        if (anzahl > 0) {
+
+            button.classList.add("hat-bestellungen");
+
+            button.title = `${anzahl} Bestellung(en)`;
+
+        } else {
+
+            button.title = "Keine Bestellungen";
+
+        }
+
+
+        // Barrierefreie Beschreibung
+        button.setAttribute(
+            "aria-label",
+            `${datum.toLocaleDateString("de-DE")}: ${
+                anzahl
+                    ? anzahl + " Bestellung(en)"
+                    : "keine Bestellungen"
+            }`
+        );
+
+
+        // Tag anklicken
+        button.addEventListener("click", () => {
+
+            kalenderAusgewaehltesDatum =
+                new Date(jahr, monat, tag);
+
+            kalenderDatumAusgewaehlt = true;
+
+            kalenderRendern();
+
+            // Nur Bestellungen dieses Tages anzeigen
+            ladeAlleBestellungen();
+
+        });
+
+
+        kalenderTage.appendChild(button);
+
+    }
+
+
+    // Bestellungen des ausgewählten Tages anzeigen
+    kalenderTagesBestellungenAnzeigen();
+
+}
+
+
+
+// ========================================
+// BESTELLUNGEN DES AUSGEWÄHLTEN TAGES
+// ========================================
+
+function kalenderTagesBestellungenAnzeigen() {
+
+    const titel =
+        document.getElementById("kalenderBestellungenTitel");
+
+    const hinweis =
+        document.getElementById("kalenderBestellungenHinweis");
+
+    const liste =
+        document.getElementById("kalenderBestellungenListe");
+
+
+    const ausgewaehlterSchluessel =
+        kalenderDatumSchluessel(kalenderAusgewaehltesDatum);
+
+
+    // Bestellungen des ausgewählten Tages herausfiltern
+    const tagesBestellungen = kalenderBestellungen
+        .filter(bestellung => {
+
+            const datum = kalenderBestellDatum(bestellung);
+
+            if (!datum) {
+                return false;
+            }
+
+            return kalenderDatumSchluessel(datum) ===
+                ausgewaehlterSchluessel;
+
+        })
+        .sort((a, b) => {
+
+            return new Date(a.erstellt_am) -
+                new Date(b.erstellt_am);
+
+        });
+
+
+    const datumText =
+        kalenderAusgewaehltesDatum.toLocaleDateString(
+            "de-DE",
+            {
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+            }
+        );
+
+
+    titel.textContent =
+        `Bestellungen am ${datumText}`;
+
+
+    liste.replaceChildren();
+
+
+    // Keine Bestellung vorhanden
+    if (tagesBestellungen.length === 0) {
+
+        hinweis.textContent = "Keine Bestellungen gefunden.";
+
+        const leer = document.createElement("div");
+
+        leer.className = "kalender-keine-bestellung";
+
+        leer.textContent =
+            "Für diesen Tag liegen keine Bestellungen vor.";
+
+        liste.appendChild(leer);
+
+        return;
+
+    }
+
+
+    hinweis.textContent =
+        `${tagesBestellungen.length} Bestellung(en) gefunden.`;
+
+
+    // Jede Bestellung anzeigen
+    tagesBestellungen.forEach(bestellung => {
+
+        const karte = document.createElement("article");
+
+        karte.className = "kalender-bestellung";
+
+
+        // Kundenname
+        const kundenname = document.createElement("h4");
+
+        kundenname.textContent =
+            bestellung.kundenname || "Unbekannter Kunde";
+
+
+        // Bestellnummer und Uhrzeit
+        const datum = kalenderBestellDatum(bestellung);
+
+        const uhrzeit = datum
+            ? datum.toLocaleTimeString("de-DE", {
+                hour: "2-digit",
+                minute: "2-digit",
+                hourCycle: "h23"
+            }) + " Uhr"
+            : "Uhrzeit nicht verfügbar";
+
+
+        const bestellnummer = document.createElement("p");
+
+        bestellnummer.textContent =
+            `Bestellung ${bestellung.bestellnummer} · ${uhrzeit}`;
+
+
+        // Artikel anzeigen
+        const artikel = document.createElement("p");
+
+        const artikelListe = Array.isArray(bestellung.positionen)
+            ? bestellung.positionen
+            : [];
+
+        artikel.textContent = artikelListe
+            .map(position =>
+                `${position.menge} × ${position.produktname}`
+            )
+            .join(", ") || "Keine Artikel angegeben";
+
+
+        // Gesamtbetrag
+        const betrag = document.createElement("p");
+
+        betrag.textContent =
+            "Gesamtbetrag: " +
+            Number(bestellung.gesamtbetrag || 0)
+                .toLocaleString("de-DE", {
+                    style: "currency",
+                    currency: "EUR"
+                });
+
+
+        // Bestell- und Zahlungsstatus
+        const status = document.createElement("p");
+
+        const statusTexte = {
+            neu: "Neu",
+            in_bearbeitung: "In Bearbeitung",
+            geliefert: "Geliefert",
+            storniert: "Storniert"
+        };
+
+        status.textContent =
+            `Bestellstatus: ${
+                statusTexte[bestellung.bestellstatus] ||
+                bestellung.bestellstatus
+            } · Zahlung: ${bestellung.zahlungsstatus}`;
+
+
+        // Zur Bestellung in der normalen Liste springen
+        const button = document.createElement("button");
+
+        button.type = "button";
+
+        button.textContent = "In Bestellliste anzeigen";
+
+        button.addEventListener("click", () => {
+
+            const ziel = Array.from(
+                document.querySelectorAll(
+                    "#bestellListe .bestellung"
+                )
+            ).find(element =>
+                element.dataset.bestellungId ===
+                String(bestellung.id)
+            );
+
+            if (ziel) {
+
+                kalenderSchliessen();
+
+                ziel.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+
+                ziel.style.outline = "3px solid #d7b86b";
+
+                setTimeout(() => {
+                    ziel.style.outline = "";
+                }, 2000);
+
+            }
+
+        });
+
+
+        karte.append(
+            kundenname,
+            bestellnummer,
+            artikel,
+            betrag,
+            status,
+            button
+        );
+
+        liste.appendChild(karte);
+
+    });
+
+}
+
+
+
+// ========================================
+// MONAT WECHSELN
+// ========================================
+
+function kalenderMonatWechseln(richtung) {
+
+    const neuerMonat = new Date(
+        kalenderAngezeigtesJahr,
+        kalenderAngezeigterMonat + richtung,
+        1
+    );
+
+    kalenderAngezeigtesJahr =
+        neuerMonat.getFullYear();
+
+    kalenderAngezeigterMonat =
+        neuerMonat.getMonth();
+
+    kalenderRendern();
+
+}
+
+
+
+// ========================================
+// KALENDER ÖFFNEN UND SCHLIESSEN
+// ========================================
+
+function kalenderOeffnen() {
+
+    const panel =
+        document.getElementById("kalenderPanel");
+
+    const overlay =
+        document.getElementById("kalenderOverlay");
+
+    panel.classList.add("offen");
+
+    overlay.classList.add("aktiv");
+
+    panel.setAttribute("aria-hidden", "false");
+
+    document.body.style.overflow = "hidden";
+
+    kalenderRendern();
+
+}
+
+
+function kalenderSchliessen() {
+
+    const panel =
+        document.getElementById("kalenderPanel");
+
+    const overlay =
+        document.getElementById("kalenderOverlay");
+
+    panel.classList.remove("offen");
+
+    overlay.classList.remove("aktiv");
+
+    panel.setAttribute("aria-hidden", "true");
+
+    document.body.style.overflow = "";
+
+}
+
+
+
+// ========================================
+// KALENDER EREIGNISSE
+// ========================================
+
+document.getElementById("kalenderOeffnen")
+    .addEventListener("click", kalenderOeffnen);
+
+
+document.getElementById("kalenderSchliessen")
+    .addEventListener("click", kalenderSchliessen);
+
+
+document.getElementById("kalenderOverlay")
+    .addEventListener("click", kalenderSchliessen);
+
+
+document.getElementById("kalenderVorherigerMonat")
+    .addEventListener("click", () => {
+
+        kalenderMonatWechseln(-1);
+
+    });
+
+
+document.getElementById("kalenderNaechsterMonat")
+    .addEventListener("click", () => {
+
+        kalenderMonatWechseln(1);
+
+    });
+
+
+// Kalender mit Escape schließen
+document.addEventListener("keydown", event => {
+
+    if (event.key === "Escape") {
+
+        kalenderSchliessen();
+
+    }
+
+});
