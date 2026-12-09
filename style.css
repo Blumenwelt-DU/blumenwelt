@@ -288,6 +288,7 @@ img { display: block; max-width: 100%; }
   color: var(--green-2);
   font-size: 18px;
   font-weight: 700;
+  margin-bottom: 24px;
 }
 
 .catalog-note {
@@ -334,6 +335,7 @@ img { display: block; max-width: 100%; }
 
   .catalog-info strong {
     font-size: 16px;
+    margin-bottom: 18px;
   }
 }
 
