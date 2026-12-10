@@ -148,8 +148,14 @@ img { display: block; max-width: 100%; }
   .brand-name { font-size: 19px; }
   .brand-mark { font-size: 29px; }
   .brand-sub { font-size: 9px; }
-  .hero { min-height: 540px; }
-  .hero-banner { object-position: center; }
+  .hero {
+    min-height: 540px;
+    background: var(--green);
+}
+  .hero-banner {
+    object-fit: contain;
+    object-position: center;
+}
   .hero-shade { background: linear-gradient(90deg, #06241fdc, #06241f78); }
   .hero-content { padding: 60px 25px; }
   .hero h1 { font-size: clamp(42px, 12vw, 59px); }
